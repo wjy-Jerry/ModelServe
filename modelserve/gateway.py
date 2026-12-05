@@ -5,9 +5,10 @@ import json
 import logging
 import os
 import secrets
+import socket
 import time
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
 from typing import Any
 
 import anyio
@@ -19,6 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .admission import Admission, Circuit
 from .config import Settings
+from .distributed import distributed_from_env
 from .state import Ledger, Rejected
 
 log = logging.getLogger("modelserve")
@@ -114,7 +116,7 @@ def configure_tracing(app, client):
     return provider
 
 
-def create_app(settings, client=None, keys=None):
+def create_app(settings, client=None, keys=None, distributed=None):
     metrics = Metrics()
     admissions = {
         name: Admission(model.concurrency, model.queue) for name, model in settings.models.items()
@@ -126,7 +128,8 @@ def create_app(settings, client=None, keys=None):
     for name, gate in admissions.items():
         metrics.active.labels(name).set_function(lambda gate=gate: gate.active)
         metrics.waiting.labels(name).set_function(lambda gate=gate: len(gate.waiters))
-    ledger = Ledger(settings.db, settings)
+    ledger = None if distributed else Ledger(settings.db, settings)
+    instance = os.getenv("MODELSERVE_INSTANCE", socket.gethostname())
     api_keys = keys if keys is not None else json.loads(os.getenv("MODELSERVE_KEYS_JSON", "{}"))
     if not isinstance(api_keys, dict) or any(
         not isinstance(user, str) or not user or not isinstance(key, str) or not key.isascii()
@@ -141,9 +144,25 @@ def create_app(settings, client=None, keys=None):
 
     @asynccontextmanager
     async def lifespan(_app):
+        async def maintain():
+            while True:
+                try:
+                    await distributed.sweep()
+                except distributed.errors:
+                    log.warning("Distributed lease reconciliation deferred")
+                await asyncio.sleep(10)
+
+        maintenance = None
         try:
+            if distributed:
+                await distributed.open()
+                maintenance = asyncio.create_task(maintain())
             yield
         finally:
+            if maintenance:
+                maintenance.cancel()
+                await asyncio.gather(maintenance, return_exceptions=True)
+                await distributed.close()
             if client is None:
                 await upstream.aclose()
             if provider:
@@ -151,6 +170,11 @@ def create_app(settings, client=None, keys=None):
 
     app = FastAPI(title="ModelServe", lifespan=lifespan)
     provider = configure_tracing(app, upstream) if os.getenv("MODELSERVE_OTLP") == "1" else None
+    tracer = provider.get_tracer("modelserve.state") if provider else None
+
+    def state_span(name, alias):
+        return (tracer.start_as_current_span(name, attributes={"modelserve.model": alias})
+                if tracer else nullcontext())
 
     def identify(authorization):
         if not api_keys:
@@ -186,7 +210,12 @@ def create_app(settings, client=None, keys=None):
             return name, any(results)
 
         states = dict(await asyncio.gather(*(check(*entry) for entry in settings.models.items())))
-        return JSONResponse({"models": states}, status_code=200 if all(states.values()) else 503)
+        payload = {"models": states}
+        ok = all(states.values())
+        if distributed:
+            payload["distributed_state"] = await distributed.health()
+            ok = ok and payload["distributed_state"]
+        return JSONResponse(payload, status_code=200 if ok else 503)
 
     @app.get("/metrics")
     async def scrape():
@@ -247,11 +276,21 @@ def create_app(settings, client=None, keys=None):
         if body.stream:
             payload["stream_options"] = {**(payload.get("stream_options") or {}), "include_usage": True}
         digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
-        day, replay = ledger.start(user, idempotency_key, digest, budget)
-        if replay is not None:
-            return JSONResponse(replay, headers={"x-idempotency-replayed": "true"})
-
         request_id = uuid.uuid4().hex
+        headers = {"x-request-id": request_id}
+        if distributed:
+            headers["x-modelserve-instance"] = instance
+            try:
+                with state_span("shared_state.reserve", body.model):
+                    day, replay = await distributed.start(user, idempotency_key, digest, budget,
+                                                          body.model, request_id)
+            except distributed.errors as exc:
+                raise Rejected(503, "Shared request state is unavailable") from exc
+        else:
+            day, replay = ledger.start(user, idempotency_key, digest, budget)
+        if replay is not None:
+            return JSONResponse(replay, headers={**headers, "x-idempotency-replayed": "true"})
+
         started = time.perf_counter()
         gate = admissions[body.model]
         admitted = False
@@ -262,12 +301,13 @@ def create_app(settings, client=None, keys=None):
         result = None
         outcome = "cancelled"
         billed = 0
+        input_tokens = None
         queue_time = 0.0
-        headers = {"x-request-id": request_id}
+        shared_attempt = False
         accounted = False
 
         def account(usage):
-            nonlocal accounted, billed
+            nonlocal accounted, billed, input_tokens
             if accounted or not isinstance(usage, dict):
                 return
             accounted = True
@@ -277,20 +317,38 @@ def create_app(settings, client=None, keys=None):
                     metrics.tokens.labels(body.model, direction).inc(value)
             if type(usage.get("completion_tokens")) is int and usage["completion_tokens"] >= 0:
                 billed = usage["completion_tokens"]
+            if type(usage.get("prompt_tokens")) is int and usage["prompt_tokens"] >= 0:
+                input_tokens = usage["prompt_tokens"]
 
         async def cleanup():
             if circuit:
                 circuit.complete(ticket, circuit_outcome)
             if admitted:
                 gate.release()
-            ledger.finish(user, day, idempotency_key, budget, billed, result)
+            if response is not None:
+                try:
+                    await response.aclose()
+                except httpx.HTTPError:
+                    log.warning("Closing upstream transport failed for request %s", request_id)
+            if distributed:
+                if shared_attempt:
+                    try:
+                        await distributed.exit(body.model, request_id)
+                    except distributed.errors:
+                        log.warning("Shared admission token %s will expire", request_id)
+                try:
+                    with state_span("postgres.settle", body.model):
+                        await distributed.finish(user, day, idempotency_key, budget, billed, result,
+                                                 request_id, outcome, input_tokens)
+                except distributed.errors:
+                    log.warning("Settlement deferred for request %s", request_id)
+            else:
+                ledger.finish(user, day, idempotency_key, budget, billed, result)
             metrics.requests.labels(body.model, outcome).inc()
             if admitted:
                 metrics.latency.labels(body.model).observe(time.perf_counter() - started - queue_time)
             log.info(json.dumps({"request_id": request_id, "model": body.model, "outcome": outcome,
                                  "queue_ms": round(queue_time * 1000, 3), "billed_output": billed}))
-            if response is not None:
-                await response.aclose()
 
         async def prepare_stream():
             nonlocal response, circuit, ticket
@@ -366,9 +424,17 @@ def create_app(settings, client=None, keys=None):
         streaming = False
         try:
             async def admit():
-                nonlocal admitted
+                nonlocal admitted, shared_attempt
                 await gate.acquire(settings.queue_timeout)
                 admitted = True
+                if distributed:
+                    shared_attempt = True
+                    left = settings.queue_timeout - (time.perf_counter() - started)
+                    try:
+                        with state_span("redis.admission", body.model):
+                            await distributed.enter(body.model, request_id, left)
+                    except distributed.errors as exc:
+                        raise Rejected(503, "Shared admission is unavailable") from exc
 
             await until_disconnect(request, admit())
             queue_time = time.perf_counter() - started
@@ -411,4 +477,9 @@ def create_app(settings, client=None, keys=None):
 
 
 def from_env():
-    return create_app(Settings.load(os.getenv("MODELSERVE_CONFIG", "config/local.json")))
+    return configured_app(os.getenv("MODELSERVE_CONFIG", "config/local.json"))
+
+
+def configured_app(config):
+    settings = Settings.load(config)
+    return create_app(settings, distributed=distributed_from_env(settings, os.getenv))

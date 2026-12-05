@@ -1,0 +1,17 @@
+{
+  "models": {
+    "qwen-local": {
+      "revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775/FP16",
+      "concurrency": 4,
+      "queue": 12,
+      "max_output": 256,
+      "endpoints": [
+        {"base_url": "http://host.docker.internal:18092", "model": "qwen-local", "kind": "vllm"}
+      ]
+    }
+  },
+  "requests_per_minute": 60,
+  "daily_output_limit": 20000,
+  "queue_timeout": 5,
+  "request_timeout": 40
+}

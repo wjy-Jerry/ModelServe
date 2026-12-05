@@ -5,8 +5,7 @@ import os
 
 import uvicorn
 
-from .config import Settings
-from .gateway import create_app
+from .gateway import configured_app
 from .sdk import ModelServe
 
 
@@ -25,7 +24,7 @@ def main():
     chat.add_argument("--stream", action="store_true")
     options = parser.parse_args()
     if options.command == "serve":
-        uvicorn.run(create_app(Settings.load(options.config)), host=options.host, port=options.port)
+        uvicorn.run(configured_app(options.config), host=options.host, port=options.port)
         return
     messages = [{"role": "user", "content": options.prompt}]
     with ModelServe(options.url, os.getenv("MODELSERVE_API_KEY")) as client:
