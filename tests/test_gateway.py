@@ -176,11 +176,14 @@ def test_client_disconnect_closes_upstream_and_releases_slot(tmp_path):
                 return {"type": "http.disconnect"}
 
             async def send(message):
+                if message["type"] == "http.response.start":
+                    assert message["status"] == 200
                 if message["type"] == "http.response.body" and message.get("body"):
                     disconnect.set()
 
             scope = {"type": "http", "asgi": {"spec_version": "2.3"}, "http_version": "1.1",
-                     "method": "POST", "path": "/v1/chat/completions", "headers": [],
+                     "method": "POST", "path": "/v1/chat/completions",
+                     "headers": [(b"content-type", b"application/json")],
                      "query_string": b"", "scheme": "http"}
             await asyncio.wait_for(app(scope, receive, send), timeout=1)
             assert body.closed
