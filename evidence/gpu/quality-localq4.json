@@ -1,0 +1,118 @@
+{
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775/F16-to-Q4_K_M",
+  "passed": 8,
+  "rows": [
+    {
+      "question": "What is 2 + 3? Answer with only the number.",
+      "expected": "5",
+      "answer": "5",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 43,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the capital of France? Answer with the city name only.",
+      "expected": "Paris",
+      "answer": "Paris",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 43,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 26
+        }
+      },
+      "exact_match": true
+    },
+    {
+      "question": "How many days are in one week? Answer with only the number.",
+      "expected": "7",
+      "answer": "7",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 43,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 24
+        }
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Return exactly the word apple.",
+      "expected": "apple",
+      "answer": "apple",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 35,
+        "total_tokens": 37,
+        "prompt_tokens_details": {
+          "cached_tokens": 24
+        }
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the opposite of hot? Answer in one word.",
+      "expected": "cold",
+      "answer": "Cold.",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 41,
+        "total_tokens": 44,
+        "prompt_tokens_details": {
+          "cached_tokens": 24
+        }
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is 9 - 3? Answer with only the number.",
+      "expected": "6",
+      "answer": "6",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 43,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 26
+        }
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the largest planet? Answer with the planet name only.",
+      "expected": "Jupiter",
+      "answer": "Jupiter",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 42,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 26
+        }
+      },
+      "exact_match": true
+    },
+    {
+      "question": "How many sides does a triangle have? Answer with only the number.",
+      "expected": "3",
+      "answer": "3",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 43,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 24
+        }
+      },
+      "exact_match": true
+    }
+  ]
+}

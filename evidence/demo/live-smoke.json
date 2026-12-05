@@ -1,0 +1,29 @@
+{
+  "readyz": {
+    "models": {
+      "qwen-local": true
+    }
+  },
+  "registered_model": "qwen-local",
+  "answer": "5",
+  "usage": {
+    "completion_tokens": 2,
+    "prompt_tokens": 43,
+    "total_tokens": 45,
+    "prompt_tokens_details": {
+      "cached_tokens": 24
+    }
+  },
+  "idempotent_replay": true,
+  "disconnect_released_slot": true,
+  "oversized_prompt_status": 400,
+  "metrics": [
+    "modelserve_requests_total{model=\"qwen-local\",outcome=\"ok\"} 66.0",
+    "modelserve_requests_total{model=\"qwen-local\",outcome=\"503\"} 12.0",
+    "modelserve_requests_total{model=\"qwen-local\",outcome=\"cancelled\"} 1.0",
+    "modelserve_tokens_total{direction=\"input\",model=\"qwen-local\"} 10394.0",
+    "modelserve_tokens_total{direction=\"output\",model=\"qwen-local\"} 4012.0",
+    "modelserve_active{model=\"qwen-local\"} 0.0",
+    "modelserve_waiting{model=\"qwen-local\"} 0.0"
+  ]
+}

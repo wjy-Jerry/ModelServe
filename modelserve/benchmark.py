@@ -169,7 +169,11 @@ async def run(options):
             await asyncio.gather(probe, return_exceptions=True)
         if not gpu:
             gpu.append({"t_s": elapsed, "devices": await asyncio.to_thread(sample_gpu, binary)})
-    data = {"parameters": {key: value for key, value in vars(options).items() if key != "api_key"},
+    parameters = {key: value for key, value in vars(options).items() if key != "api_key"}
+    if options.mode == "gateway":
+        parameters["cache"] = "backend_default"
+        parameters["input_tokens_exact"] = False
+    data = {"parameters": parameters,
             "environment": {"platform": platform.platform(), "python": platform.python_version()},
             "prompt_sha256": hashlib.sha256(json.dumps(prompts).encode()).hexdigest(),
             "summary": report(rows, gpu, elapsed), "gpu_samples": gpu,
@@ -194,7 +198,8 @@ def main():
     parser.add_argument("--input-tokens", type=int, default=128)
     parser.add_argument("--output-tokens", type=int, default=64)
     parser.add_argument("--warmup", type=int, default=4)
-    parser.add_argument("--cache", choices=["on", "off"], default="off")
+    parser.add_argument("--cache", choices=["on", "off"], default="off",
+                        help="Prefix reuse for native mode; chat uses the upstream default")
     parser.add_argument("--timeout", type=float, default=90)
     parser.add_argument("--out", required=True)
     options = parser.parse_args()

@@ -1,0 +1,42 @@
+# Research and backend decision
+
+## Internship evidence
+
+Employer postings reviewed on 2026-12-05. A posting is evidence of the work and qualifications described on that date.
+
+| Posting | Skills in the posting | Evidence to bring from this repository |
+|---|---|---|
+| NVIDIA China LLM Inference Intern, JR2026173 | C/C++ design and debugging, inference optimization, performance analysis and test design | Inspect native engine source, reproduce cache and concurrency experiments, and explain the limits of the Python implementation. [Posting](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/AI-Computing-Software-Development-Intern--LLM-Inference---2027_JR2026173) |
+| NVIDIA Canada AI Inference Systems Intern, JR2030447 | vLLM profiling, speculative decoding, parallelism and disaggregation, CI and observability | Show the latency/throughput curves, bounded admission tests and live metrics. Discuss parallelism conceptually. [Posting](https://nvidia.wd5.myworkdayjobs.com/en-US/nvidiaexternalcareersite/job/Canada-Toronto/Software-Engineering-Intern--AI-Inference-Systems---Summer-2027_JR2030447) |
+| Etched Inference Architecture Intern | Transformer internals and serving systems such as vLLM and SGLang | Explain KV sizing and cache reuse, then locate where each engine makes the decision. [Posting](https://jobs.ashbyhq.com/Etched/6f23713f-5409-45b7-aae8-adb8710cdbc3/) |
+| ShyftLabs AI Engineer Intern | Agent application APIs and backend services, LLM fundamentals and production readiness | Show strict-mode app integration, dedicated tenants, cancellation and usage accounting. [Posting](https://jobs.lever.co/shyftlabs/4f389ea7-9b98-4ed0-99c2-b25ea8cc2dcd) |
+| GeoComply Infrastructure & Platform Intern | Containers, CI, networking and debugging deployed services | Walk through readiness, transient failover, Prometheus and GitHub Actions. [Posting](https://jobs.lever.co/geocomply-2/4e25633d-46b5-4d0b-982a-49d75de27e3d) |
+
+## Official documentation and source entry points
+
+| Project | Source path and implication |
+|---|---|
+| vLLM | The v1 scheduler tracks computed tokens for live requests and allocates each step's token budget with the KV manager. A large prefill can span multiple steps. This is a candidate for a deeper WSL experiment once its runtime is provisioned. [GPU installation](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/) · [Scheduler source](https://github.com/vllm-project/vllm/blob/main/vllm/v1/core/sched/scheduler.py) |
+| SGLang | `RadixCache.match_prefix` finds the longest matching token prefix in a namespace. Locks protect live references during eviction. [Docs](https://docs.sglang.io/) · [Radix cache source](https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/mem_cache/radix_cache.py) |
+| llama.cpp | The server coordinates multiple slots, reuses prior prompt state when requested and invokes the model on batches assembled from active work. The native completion endpoint exposes token IDs and prompt/cache timings. [b13004 server docs](https://github.com/ggml-org/llama.cpp/blob/b13004/tools/server/README.md) · [Server context](https://github.com/ggml-org/llama.cpp/blob/b13004/tools/server/server-context.cpp) |
+| Transformers | The generation utilities manage input preparation, autoregressive decoding, cache positions and stopping criteria. `generate` with a fixed tensor batch offers a readable numerical baseline. [Cache guide](https://huggingface.co/docs/transformers/en/kv_cache) · [v4.57.6 generation source](https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/generation/utils.py) |
+| TensorRT-LLM | The executor's public configuration exposes KV policy and batching knobs. It is useful for following NVIDIA-specific optimization and memory management. [Docs](https://docs.nvidia.com/tensorrt-llm/) · [Executor interface](https://github.com/NVIDIA/TensorRT-LLM/blob/main/cpp/include/tensorrt_llm/executor/executor.h) |
+| LiteLLM | Its router handles provider/model aliases, retry/fallback and cooldown. A study reference for application routing semantics. [Routing docs](https://docs.litellm.ai/docs/routing) · [Router source](https://github.com/BerriAI/litellm/blob/main/litellm/router.py) |
+| Ray Serve | Its router tracks requests and replica availability, useful for thinking about admission beyond one process. [Serve LLM docs](https://docs.ray.io/en/latest/serve/llm/index.html) · [Router source](https://github.com/ray-project/ray/blob/master/python/ray/serve/_private/router.py) |
+| NVIDIA Triton Inference Server | The dynamic batch scheduler groups compatible requests using queue delay and preferred batch settings; autoregressive iteration-level scheduling requires backend integration. [Batcher docs](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html) · [Scheduler source](https://github.com/triton-inference-server/core/blob/main/src/dynamic_batch_scheduler.cc) |
+
+Prefill builds a KV cache for the input sequence and can use larger matrix multiplications. Decode reads the growing cache while predicting one token per iteration per active sequence. For homogeneous attention, KV bytes per token are approximately `2 × layers × kv_heads × head_dim × bytes_per_element`. Add allocator, page, and layout overhead when setting a memory budget. Grouped-query attention reduces the number of KV heads. Weights, KV, activations and backend workspaces all draw from the same device memory on this laptop.
+
+PagedAttention stores logical KV blocks in noncontiguous physical memory to improve utilization and make sharing possible. Continuous batching changes membership between model steps. Prefix caching reuses KV for identical token prefixes. Chunked prefill limits prompt work per step and trades prefill latency against interference with decode. Speculative decoding proposes several tokens and verifies them together. Draft cost and acceptance rate determine the benefit. Weight quantization compresses model storage and changes numeric behavior; KV quantization is a separate choice. [PagedAttention paper](https://arxiv.org/abs/2309.06180) · [Chunked prefill paper](https://arxiv.org/abs/2403.02310) · [Speculative decoding paper](https://arxiv.org/abs/2211.17192)
+
+## Local compatibility
+
+- Windows reports RTX 4060 Laptop GPU, 8,188 MiB, driver 572.83, compute capability 8.9. The global PyTorch 2.6.0 install is CPU-only. A local environment with PyTorch 2.9.1+cu128 ran a CUDA tensor reduction and the Qwen Transformers baseline.
+- Ubuntu 24.04.2 is registered as WSL 2. Its NVIDIA utility saw the same RTX. The distro's system Python was 3.12.3 and had no pip. The probe found no uv, Docker or nvcc there. The vLLM and SGLang processes were not launched. No driver or system Python changes were needed for the Windows experiment.
+- llama.cpp b13004 / CUDA 12.4 ships a native Windows build. Its device probe enumerated CUDA0. Qwen2.5-0.5B-Instruct was chosen for its compact weights, documented tokenizer and Apache 2.0 licensing. [llama.cpp build](https://github.com/ggml-org/llama.cpp/releases/tag/b13004) · [Qwen model](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) · [GGUF model](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF)
+
+The GPU experiment uses llama.cpp's CUDA kernels and scheduling. ModelServe owns the HTTP API, admission and telemetry. For multiple replicas, the SQLite ledger and process-local admission would need a shared implementation and per-device capacity model. Redis could enforce per-tenant limits across workers and PostgreSQL could persist a multi-node usage ledger. SQLite WAL already provides the transactions needed here. The in-memory FIFO intentionally loses queued work on restart because each item is attached to a live HTTP request.
+
+## Contribution review
+
+The server documentation and source were used to verify prefix reuse, stream event shape, and native timing semantics. The b13004 source clone at the deeply nested Windows workspace path reported three Svelte checkout paths over the Git for Windows length limit. The inference and conversion source files checked out. A short clone path or Git's per-invocation `-c core.longpaths=true` setting addresses this Git checkout constraint. The GGUF converter also requires SentencePiece for its tokenizer probe before it falls back to Qwen's GPT-2-style BPE. It is supplied by the upstream conversion requirements. No upstream pull request was submitted.

@@ -1,0 +1,1 @@
+KV (Key-Value) cache is a data structure designed to store and retrieve key-value pairs efficiently, utilizing hash maps and other data structures to map keys to

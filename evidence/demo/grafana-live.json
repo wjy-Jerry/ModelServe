@@ -1,0 +1,22 @@
+{
+  "dashboard": "ModelServe",
+  "observed_gateway_counter": [
+    {
+      "metric": {},
+      "value": [
+        1796465765.098,
+        "81"
+      ]
+    }
+  ],
+  "grafana_version": "12.1.1",
+  "panels": [
+    "Requests by result",
+    "P95 gateway queue",
+    "P95 first content",
+    "P95 admitted request time",
+    "Tokens by direction",
+    "Gateway and engine load"
+  ],
+  "uid": "modelserve"
+}

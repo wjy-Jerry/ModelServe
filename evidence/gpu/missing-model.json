@@ -1,0 +1,20 @@
+{
+  "log": [
+    "0.00.002.343 I srv  llama_server: initializing ...",
+    "0.00.123.006 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)",
+    "0.00.123.692 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)",
+    "0.00.141.601 I srv    load_model: loading model 'missing-model.gguf'",
+    "0.00.142.641 E gguf_init_from_file: failed to open GGUF file 'missing-model.gguf' (No such file or directory)",
+    "0.00.144.543 E llama_model_load: error loading model: llama_model_loader: failed to load model from missing-model.gguf",
+    "0.00.144.553 E llama_model_load_from_file_impl: failed to load model",
+    "0.00.144.623 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model",
+    "0.00.144.774 E gguf_init_from_file: failed to open GGUF file 'missing-model.gguf' (No such file or directory)",
+    "0.00.144.791 E llama_model_load: error loading model: llama_model_loader: failed to load model from missing-model.gguf",
+    "0.00.144.795 E llama_model_load_from_file_impl: failed to load model",
+    "0.00.144.797 E cmn  common_init_: failed to load model 'missing-model.gguf'",
+    "0.00.144.800 E srv    load_model: failed to load model, 'missing-model.gguf'",
+    "0.00.144.822 I srv    operator(): operator(): cleaning up before exit...",
+    "0.00.146.228 E srv  server_run_i: exiting due to model loading error"
+  ],
+  "missing_model_exit_code": 1
+}

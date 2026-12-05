@@ -1,0 +1,8 @@
+{
+  "allocator_limit_fraction": 0.01,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "error_type": "OutOfMemoryError",
+  "error_message": "CUDA out of memory. Tried to allocate 260.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 6.93 GiB is free. 81.88 MiB allowed; Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+  "stage": "move Qwen FP16 weights to CUDA"
+}

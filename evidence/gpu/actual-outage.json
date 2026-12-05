@@ -1,0 +1,6 @@
+{
+  "inference_when_engine_stopped": 503,
+  "readiness_when_engine_stopped": 503,
+  "readiness_after_restart": 200,
+  "inference_after_restart": 200
+}

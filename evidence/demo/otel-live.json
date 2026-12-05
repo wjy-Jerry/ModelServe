@@ -1,0 +1,40 @@
+{
+  "answer": "Sure, here are five:\n\n1.",
+  "spans": [
+    {
+      "name": "POST /v1/chat/completions http receive",
+      "kind": 1,
+      "trace_id": "d24bec4462f7b95022e2205460ce7dc3"
+    },
+    {
+      "name": "POST /v1/chat/completions http receive",
+      "kind": 1,
+      "trace_id": "d24bec4462f7b95022e2205460ce7dc3"
+    },
+    {
+      "name": "POST",
+      "kind": 3,
+      "trace_id": "d24bec4462f7b95022e2205460ce7dc3"
+    },
+    {
+      "name": "POST /v1/chat/completions http receive",
+      "kind": 1,
+      "trace_id": "d24bec4462f7b95022e2205460ce7dc3"
+    },
+    {
+      "name": "POST /v1/chat/completions http send",
+      "kind": 1,
+      "trace_id": "d24bec4462f7b95022e2205460ce7dc3"
+    },
+    {
+      "name": "POST /v1/chat/completions http send",
+      "kind": 1,
+      "trace_id": "d24bec4462f7b95022e2205460ce7dc3"
+    },
+    {
+      "name": "POST /v1/chat/completions",
+      "kind": 2,
+      "trace_id": "d24bec4462f7b95022e2205460ce7dc3"
+    }
+  ]
+}

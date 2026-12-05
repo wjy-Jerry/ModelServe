@@ -1,0 +1,646 @@
+{
+  "parameters": {
+    "mode": "gateway",
+    "url": "http://127.0.0.1:8000",
+    "model": "qwen-local",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67/Q4_K_M",
+    "backend_log": "evidence/gpu/llama-q4-startup.log",
+    "concurrency": 32,
+    "requests": 32,
+    "input_tokens": 128,
+    "output_tokens": 64,
+    "warmup": 4,
+    "cache": "backend_default",
+    "timeout": 90,
+    "out": "evidence\\gpu\\q4\\gateway-c32.json",
+    "input_tokens_exact": false
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.1"
+  },
+  "prompt_sha256": "074c79b0f07ea475450ab897e2bb2f08cd0a4145b6edb83cd2d4c6a6f41c2b14",
+  "summary": {
+    "requests": 32,
+    "successful": 20,
+    "error_rate": 0.375,
+    "timeout_rate": 0.0,
+    "oom_rate": 0.0,
+    "output_tokens_per_second": 365.1964788436464,
+    "requests_per_second": 5.706194981931975,
+    "duration_s": 3.504962600003637,
+    "median_sampled_gpu_utilization_pct": 44.0,
+    "peak_sampled_gpu_memory_mib": 727,
+    "itl_ms": {},
+    "ttft_ms": {
+      "p50": 1999.3313000013586,
+      "p95": 3227.156400003878,
+      "p99": 3227.798399995663
+    },
+    "e2e_ms": {
+      "p50": 2278.3367999945767,
+      "p95": 3497.11660000321,
+      "p99": 3500.1673999940977
+    },
+    "tpot_ms": {
+      "p50": 4.2463269840929625,
+      "p95": 4.409517460324365,
+      "p99": 4.417146031748474
+    },
+    "queue_ms": {
+      "p50": 1645.925,
+      "p95": 2689.657,
+      "p99": 2700.931
+    },
+    "prefill_ms": {},
+    "cached_tokens": {}
+  },
+  "gpu_samples": [
+    {
+      "t_s": 9.470000077271834e-05,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 31,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 0.2483557000014116,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 31,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 0.4892230000041309,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 0,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 0.7497098000021651,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 0,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 0.9881599000000278,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 0,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 1.2371293000032892,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 0,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 1.4985921000043163,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 57,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 1.760727600005339,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 57,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 2.0200216000012006,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 57,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 2.2765286000067135,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 57,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 2.5399963000018033,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 70,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 2.7939217000021017,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 70,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 3.100854400006938,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 70,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 3.3394349000009242,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 0,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "index": 0,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 562.2034000043641,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 1,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 561.8767000050866,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 2,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 561.8782000019564,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 3,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 561.7519000006723,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 4,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 561.6302999987965,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 5,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 898.8660999966669,
+      "itl_ms": [],
+      "tpot_ms": 4.232480952475545,
+      "e2e_ms": 1169.3446999997832,
+      "queue_ms": 384.696,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 6,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 898.3923999985564,
+      "itl_ms": [],
+      "tpot_ms": 4.225976190586123,
+      "e2e_ms": 1165.9091000037733,
+      "queue_ms": 372.722,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 7,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 899.0112999963458,
+      "itl_ms": [],
+      "tpot_ms": 4.235036507972317,
+      "e2e_ms": 1170.5228999999235,
+      "queue_ms": 361.061,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 8,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 898.0177999983425,
+      "itl_ms": [],
+      "tpot_ms": 4.217944444376155,
+      "e2e_ms": 1165.4842999996617,
+      "queue_ms": 349.068,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 9,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 1515.6525999991572,
+      "itl_ms": [],
+      "tpot_ms": 4.234061904768053,
+      "e2e_ms": 1783.630499994615,
+      "queue_ms": 1099.732,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 10,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 1515.430200000992,
+      "itl_ms": [],
+      "tpot_ms": 4.229839682617846,
+      "e2e_ms": 1783.1555000011576,
+      "queue_ms": 1089.906,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 11,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 1515.8874999979162,
+      "itl_ms": [],
+      "tpot_ms": 4.228220634912658,
+      "e2e_ms": 1783.415400001104,
+      "queue_ms": 1077.625,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 12,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 1516.0823000042,
+      "itl_ms": [],
+      "tpot_ms": 4.239253968296994,
+      "e2e_ms": 1786.8414000040502,
+      "queue_ms": 1066.919,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 13,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 2000.3183000007994,
+      "itl_ms": [],
+      "tpot_ms": 4.417146031748474,
+      "e2e_ms": 2282.8404999963823,
+      "queue_ms": 1670.957,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 14,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 1999.771900002088,
+      "itl_ms": [],
+      "tpot_ms": 4.407512698399221,
+      "e2e_ms": 2278.657100003329,
+      "queue_ms": 1658.953,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 15,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 1999.3313000013586,
+      "itl_ms": [],
+      "tpot_ms": 4.405273015898216,
+      "e2e_ms": 2278.1217000010656,
+      "queue_ms": 1645.925,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 16,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 1999.2882999940775,
+      "itl_ms": [],
+      "tpot_ms": 4.409517460324365,
+      "e2e_ms": 2278.3367999945767,
+      "queue_ms": 1637.289,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 17,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 2633.2629999960773,
+      "itl_ms": [],
+      "tpot_ms": 4.268225396882617,
+      "e2e_ms": 2903.277599994908,
+      "queue_ms": 2123.598,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 18,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 2633.4281000017654,
+      "itl_ms": [],
+      "tpot_ms": 4.283699999971773,
+      "e2e_ms": 2906.2334000045666,
+      "queue_ms": 2111.26,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 19,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 2633.1033000024036,
+      "itl_ms": [],
+      "tpot_ms": 4.273280952359542,
+      "e2e_ms": 2905.8081000039238,
+      "queue_ms": 2098.5,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 20,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 2633.5920999990776,
+      "itl_ms": [],
+      "tpot_ms": 4.278728571426611,
+      "e2e_ms": 2906.0097000037786,
+      "queue_ms": 2087.934,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 21,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 3227.798399995663,
+      "itl_ms": [],
+      "tpot_ms": 4.248909523806697,
+      "e2e_ms": 3500.1673999940977,
+      "queue_ms": 2700.931,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 22,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 3227.156400003878,
+      "itl_ms": [],
+      "tpot_ms": 4.246711111114737,
+      "e2e_ms": 3497.11660000321,
+      "queue_ms": 2689.657,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 23,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 3226.922599998943,
+      "itl_ms": [],
+      "tpot_ms": 4.23948253973365,
+      "e2e_ms": 3494.9857000028715,
+      "queue_ms": 2675.926,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 24,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 3227.0264999970095,
+      "itl_ms": [],
+      "tpot_ms": 4.2463269840929625,
+      "e2e_ms": 3497.0889999967767,
+      "queue_ms": 2662.025,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 25,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 557.2696000017459,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 26,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 557.546199997887,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 27,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 557.9120000038529,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 28,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 557.801399998425,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 29,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 557.6843999951961,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 30,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 557.561200002965,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 31,
+      "status": "http_503",
+      "error": "{\"error\":{\"message\":\"Inference queue is full\",\"type\":\"modelserve_error\",\"code\":\"503\"}}",
+      "tokens": 0,
+      "ttft_ms": null,
+      "itl_ms": [],
+      "tpot_ms": null,
+      "e2e_ms": 557.2702999998,
+      "queue_ms": null,
+      "prefill_ms": null,
+      "cached_tokens": null
+    }
+  ]
+}

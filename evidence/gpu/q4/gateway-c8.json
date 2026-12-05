@@ -1,0 +1,646 @@
+{
+  "parameters": {
+    "mode": "gateway",
+    "url": "http://127.0.0.1:8000",
+    "model": "qwen-local",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67/Q4_K_M",
+    "backend_log": "evidence/gpu/llama-q4-startup.log",
+    "concurrency": 8,
+    "requests": 32,
+    "input_tokens": 128,
+    "output_tokens": 64,
+    "warmup": 4,
+    "cache": "backend_default",
+    "timeout": 90,
+    "out": "evidence\\gpu\\q4\\gateway-c8.json",
+    "input_tokens_exact": false
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.1"
+  },
+  "prompt_sha256": "074c79b0f07ea475450ab897e2bb2f08cd0a4145b6edb83cd2d4c6a6f41c2b14",
+  "summary": {
+    "requests": 32,
+    "successful": 32,
+    "error_rate": 0.0,
+    "timeout_rate": 0.0,
+    "oom_rate": 0.0,
+    "output_tokens_per_second": 554.4239825841681,
+    "requests_per_second": 8.662874727877627,
+    "duration_s": 3.693923899998481,
+    "median_sampled_gpu_utilization_pct": 33.5,
+    "peak_sampled_gpu_memory_mib": 727,
+    "itl_ms": {},
+    "ttft_ms": {
+      "p50": 662.3437000016565,
+      "p95": 715.3862999984995,
+      "p99": 716.154000001552
+    },
+    "e2e_ms": {
+      "p50": 915.7038999983342,
+      "p95": 980.489800000214,
+      "p99": 982.5492999952985
+    },
+    "tpot_ms": {
+      "p50": 4.193858730090257,
+      "p95": 4.293869841185081,
+      "p99": 4.300314285732354
+    },
+    "queue_ms": {
+      "p50": 479.262,
+      "p95": 505.396,
+      "p99": 506.087
+    },
+    "prefill_ms": {},
+    "cached_tokens": {}
+  },
+  "gpu_samples": [
+    {
+      "t_s": 0.0001005000012810342,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 82,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 0.2462465999997221,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 82,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 0.5349553999985801,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 82,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 0.8221486000038567,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 42,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 1.0706081000025733,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 42,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 1.3170475000006263,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 42,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 1.5650276000014856,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 42,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 1.81630210000003,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 12,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 2.064888599998085,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 12,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 2.3233751000007032,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 12,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 2.6221761999986484,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 25,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 2.88005030000204,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 25,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 3.119305500003975,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 25,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    },
+    {
+      "t_s": 3.4219129999983124,
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "driver": "572.83",
+          "utilization_pct": 25,
+          "used_mib": 727,
+          "total_mib": 8188
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "index": 0,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 200.0107999992906,
+      "itl_ms": [],
+      "tpot_ms": 4.285082539671936,
+      "e2e_ms": 471.0655000017141,
+      "queue_ms": 70.562,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 200.45160000154283,
+      "itl_ms": [],
+      "tpot_ms": 4.2789714285708405,
+      "e2e_ms": 473.44219999649795,
+      "queue_ms": 58.492,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 200.67810000182362,
+      "itl_ms": [],
+      "tpot_ms": 4.293869841185081,
+      "e2e_ms": 474.7239999996964,
+      "queue_ms": 47.553,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 565.1299000019208,
+      "itl_ms": [],
+      "tpot_ms": 4.1770492063646785,
+      "e2e_ms": 828.9330000043265,
+      "queue_ms": 424.946,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 4,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 566.1027999958606,
+      "itl_ms": [],
+      "tpot_ms": 4.16537142859491,
+      "e2e_ms": 830.5275999955484,
+      "queue_ms": 437.661,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 5,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 565.3476999941631,
+      "itl_ms": [],
+      "tpot_ms": 4.174496825495255,
+      "e2e_ms": 830.1200999994762,
+      "queue_ms": 426.076,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 6,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 566.5963000064949,
+      "itl_ms": [],
+      "tpot_ms": 4.173846031739635,
+      "e2e_ms": 833.5779000044568,
+      "queue_ms": 414.653,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 7,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 199.9800999983563,
+      "itl_ms": [],
+      "tpot_ms": 4.300314285732354,
+      "e2e_ms": 473.72509999695467,
+      "queue_ms": 83.232,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 8,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 576.3678999937838,
+      "itl_ms": [],
+      "tpot_ms": 4.2753777777848185,
+      "e2e_ms": 848.9964999971562,
+      "queue_ms": 371.381,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 9,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 573.0393000048934,
+      "itl_ms": [],
+      "tpot_ms": 4.255546031691622,
+      "e2e_ms": 844.4004999983008,
+      "queue_ms": 359.378,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 10,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 571.1765000014566,
+      "itl_ms": [],
+      "tpot_ms": 4.243553968239761,
+      "e2e_ms": 839.1308999998728,
+      "queue_ms": 346.516,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 11,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 571.0472999999183,
+      "itl_ms": [],
+      "tpot_ms": 4.256073015904616,
+      "e2e_ms": 841.9743999984348,
+      "queue_ms": 347.994,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 12,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 716.154000001552,
+      "itl_ms": [],
+      "tpot_ms": 4.165060317424673,
+      "e2e_ms": 980.3143000026466,
+      "queue_ms": 488.428,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 13,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 714.6340000035707,
+      "itl_ms": [],
+      "tpot_ms": 4.160960317387926,
+      "e2e_ms": 977.820400003111,
+      "queue_ms": 505.396,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 14,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 715.3862999984995,
+      "itl_ms": [],
+      "tpot_ms": 4.182096825388726,
+      "e2e_ms": 982.5492999952985,
+      "queue_ms": 492.474,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 15,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 711.5233000004082,
+      "itl_ms": [],
+      "tpot_ms": 4.180307936506338,
+      "e2e_ms": 978.5416000013356,
+      "queue_ms": 494.754,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 16,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 713.5508999999729,
+      "itl_ms": [],
+      "tpot_ms": 4.193858730090257,
+      "e2e_ms": 980.489800000214,
+      "queue_ms": 506.087,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 17,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 709.0679999964777,
+      "itl_ms": [],
+      "tpot_ms": 4.210877777834881,
+      "e2e_ms": 974.9242999969283,
+      "queue_ms": 489.241,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 18,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 709.5880999986548,
+      "itl_ms": [],
+      "tpot_ms": 4.208501587281861,
+      "e2e_ms": 977.7524000019184,
+      "queue_ms": 502.468,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 19,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 707.6706000007107,
+      "itl_ms": [],
+      "tpot_ms": 4.245325396787227,
+      "e2e_ms": 977.2917000009329,
+      "queue_ms": 488.525,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 20,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 700.4186999984086,
+      "itl_ms": [],
+      "tpot_ms": 4.179596825408572,
+      "e2e_ms": 964.6052999960375,
+      "queue_ms": 494.218,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 21,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 699.4288999994751,
+      "itl_ms": [],
+      "tpot_ms": 4.18654285715006,
+      "e2e_ms": 966.1682000005385,
+      "queue_ms": 493.954,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 22,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 696.8666000029771,
+      "itl_ms": [],
+      "tpot_ms": 4.194777777777904,
+      "e2e_ms": 964.4098000062513,
+      "queue_ms": 491.362,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 23,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 696.8781000032322,
+      "itl_ms": [],
+      "tpot_ms": 4.183349206291568,
+      "e2e_ms": 964.2683000056422,
+      "queue_ms": 479.262,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 24,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 707.0506000018213,
+      "itl_ms": [],
+      "tpot_ms": 4.260080952441231,
+      "e2e_ms": 979.1139000008116,
+      "queue_ms": 495.877,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 25,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 705.0877000001492,
+      "itl_ms": [],
+      "tpot_ms": 4.252920634855169,
+      "e2e_ms": 976.829799998086,
+      "queue_ms": 495.934,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 26,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 703.0129999984638,
+      "itl_ms": [],
+      "tpot_ms": 4.254147619085704,
+      "e2e_ms": 973.7978000048315,
+      "queue_ms": 498.802,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 27,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 701.3741999980994,
+      "itl_ms": [],
+      "tpot_ms": 4.250366666672071,
+      "e2e_ms": 969.90740000183,
+      "queue_ms": 486.954,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 28,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 662.3437000016565,
+      "itl_ms": [],
+      "tpot_ms": 4.000160317417116,
+      "e2e_ms": 915.3769000040484,
+      "queue_ms": 481.619,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 29,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 660.3067999967607,
+      "itl_ms": [],
+      "tpot_ms": 4.0085253968422805,
+      "e2e_ms": 915.7038999983342,
+      "queue_ms": 469.882,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 30,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 658.3771000005072,
+      "itl_ms": [],
+      "tpot_ms": 4.002973015881181,
+      "e2e_ms": 911.3643999953638,
+      "queue_ms": 458.416,
+      "prefill_ms": null,
+      "cached_tokens": null
+    },
+    {
+      "index": 31,
+      "status": "ok",
+      "error": null,
+      "tokens": 64,
+      "ttft_ms": 658.4040999950957,
+      "itl_ms": [],
+      "tpot_ms": 4.00746507939258,
+      "e2e_ms": 913.84829999879,
+      "queue_ms": 443.512,
+      "prefill_ms": null,
+      "cached_tokens": null
+    }
+  ]
+}
