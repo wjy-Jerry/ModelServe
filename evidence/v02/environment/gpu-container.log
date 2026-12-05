@@ -1,0 +1,9 @@
+24.04: Pulling from docker/library/ubuntu
+245c91b0e5fd: Pulling fs layer
+245c91b0e5fd: Verifying Checksum
+245c91b0e5fd: Download complete
+245c91b0e5fd: Pull complete
+Digest: sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+Status: Downloaded newer image for public.ecr.aws/docker/library/ubuntu:24.04
+d45d31618eeb2c8253acda11227441b6b3337e30ee02efbae760bd1e727d9624
+curl: (22) The requested URL returned error: 503

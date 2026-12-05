@@ -21,18 +21,20 @@ x-gateway: &gateway
     MODELSERVE_NAMESPACE: modelserve
     MODELSERVE_KEYS_JSON: ${MODELSERVE_DISTRIBUTED_KEYS_JSON:?Set MODELSERVE_DISTRIBUTED_KEYS_JSON}
     MODELSERVE_OTLP: ${MODELSERVE_OTLP:-0}
-    OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel:4318/v1/traces
+    OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${MODELSERVE_OTLP_ENDPOINT:-http://otel:4318/v1/traces}
 services:
   gateway-a:
     <<: *gateway
     environment:
       <<: *gateway-env
       MODELSERVE_INSTANCE: gateway-a
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=gateway-a
   gateway-b:
     <<: *gateway
     environment:
       <<: *gateway-env
       MODELSERVE_INSTANCE: gateway-b
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=gateway-b
   redis:
     image: redis:7.4.5-alpine
     command: ["redis-server", "--appendonly", "yes"]

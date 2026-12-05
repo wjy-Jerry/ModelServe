@@ -1,0 +1,1359 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "kv_bytes_per_token": 12288,
+  "records": {
+    "128": {
+      "prefill_cuda_ms_median": 26.54924774169922,
+      "decode_cuda_ms_median": 22.90065574645996,
+      "prefill_wall_ms_median": 26.582149999740068,
+      "decode_wall_ms_median": 22.931099996640114,
+      "theoretical_prefill_kv_bytes": 1572864,
+      "rounds": [
+        {
+          "prefill": {
+            "cuda_ms": 28.804096221923828,
+            "synchronized_wall_ms": 28.86930000386201
+          },
+          "decode": [
+            {
+              "cuda_ms": 26.606592178344727,
+              "synchronized_wall_ms": 26.66470000258414
+            },
+            {
+              "cuda_ms": 34.783233642578125,
+              "synchronized_wall_ms": 34.89890000491869
+            },
+            {
+              "cuda_ms": 67.631103515625,
+              "synchronized_wall_ms": 67.69229999918025
+            },
+            {
+              "cuda_ms": 24.722431182861328,
+              "synchronized_wall_ms": 24.757099999987986
+            },
+            {
+              "cuda_ms": 23.26425552368164,
+              "synchronized_wall_ms": 23.293800004466902
+            },
+            {
+              "cuda_ms": 24.420352935791016,
+              "synchronized_wall_ms": 24.447800002235454
+            },
+            {
+              "cuda_ms": 23.50694465637207,
+              "synchronized_wall_ms": 23.53660000517266
+            },
+            {
+              "cuda_ms": 23.06867218017578,
+              "synchronized_wall_ms": 23.12089999759337
+            },
+            {
+              "cuda_ms": 22.73676872253418,
+              "synchronized_wall_ms": 22.76769999298267
+            },
+            {
+              "cuda_ms": 25.71776008605957,
+              "synchronized_wall_ms": 25.761700002476573
+            },
+            {
+              "cuda_ms": 27.610111236572266,
+              "synchronized_wall_ms": 27.706200002285186
+            },
+            {
+              "cuda_ms": 23.90006446838379,
+              "synchronized_wall_ms": 23.954899996169843
+            },
+            {
+              "cuda_ms": 24.09779167175293,
+              "synchronized_wall_ms": 24.13179999712156
+            },
+            {
+              "cuda_ms": 23.157760620117188,
+              "synchronized_wall_ms": 23.189500003354624
+            },
+            {
+              "cuda_ms": 23.67078399658203,
+              "synchronized_wall_ms": 23.70290000544628
+            },
+            {
+              "cuda_ms": 22.589439392089844,
+              "synchronized_wall_ms": 22.615899993979838
+            },
+            {
+              "cuda_ms": 23.97590446472168,
+              "synchronized_wall_ms": 24.002599995583296
+            },
+            {
+              "cuda_ms": 23.186431884765625,
+              "synchronized_wall_ms": 23.21959999972023
+            },
+            {
+              "cuda_ms": 22.526975631713867,
+              "synchronized_wall_ms": 22.553700000571553
+            },
+            {
+              "cuda_ms": 22.43062400817871,
+              "synchronized_wall_ms": 22.456400001829024
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 1572864,
+            "tensor_storage_bytes": 1572864,
+            "first_k_shape": [
+              1,
+              2,
+              128,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 1818624,
+            "tensor_storage_bytes": 1818624,
+            "first_k_shape": [
+              1,
+              2,
+              148,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1013215744,
+          "torch_reserved_bytes": 1069547520
+        },
+        {
+          "prefill": {
+            "cuda_ms": 25.425920486450195,
+            "synchronized_wall_ms": 25.454300004639663
+          },
+          "decode": [
+            {
+              "cuda_ms": 22.348735809326172,
+              "synchronized_wall_ms": 22.376799999619834
+            },
+            {
+              "cuda_ms": 22.915935516357422,
+              "synchronized_wall_ms": 22.94909999909578
+            },
+            {
+              "cuda_ms": 22.431583404541016,
+              "synchronized_wall_ms": 22.458499995991588
+            },
+            {
+              "cuda_ms": 25.13100814819336,
+              "synchronized_wall_ms": 25.164400001813192
+            },
+            {
+              "cuda_ms": 24.450048446655273,
+              "synchronized_wall_ms": 24.48700000240933
+            },
+            {
+              "cuda_ms": 24.234880447387695,
+              "synchronized_wall_ms": 24.28939999663271
+            },
+            {
+              "cuda_ms": 24.551424026489258,
+              "synchronized_wall_ms": 24.589900000137277
+            },
+            {
+              "cuda_ms": 24.672256469726562,
+              "synchronized_wall_ms": 24.709299999813084
+            },
+            {
+              "cuda_ms": 24.30156707763672,
+              "synchronized_wall_ms": 24.336999995284714
+            },
+            {
+              "cuda_ms": 24.381439208984375,
+              "synchronized_wall_ms": 24.412800004938617
+            },
+            {
+              "cuda_ms": 23.517183303833008,
+              "synchronized_wall_ms": 23.547400000097696
+            },
+            {
+              "cuda_ms": 23.572479248046875,
+              "synchronized_wall_ms": 23.59969999815803
+            },
+            {
+              "cuda_ms": 24.007583618164062,
+              "synchronized_wall_ms": 24.03700000286335
+            },
+            {
+              "cuda_ms": 24.09267234802246,
+              "synchronized_wall_ms": 24.120699999912176
+            },
+            {
+              "cuda_ms": 25.12281608581543,
+              "synchronized_wall_ms": 25.153100003080908
+            },
+            {
+              "cuda_ms": 24.576000213623047,
+              "synchronized_wall_ms": 24.609799998870585
+            },
+            {
+              "cuda_ms": 23.758848190307617,
+              "synchronized_wall_ms": 23.787300000549294
+            },
+            {
+              "cuda_ms": 23.590911865234375,
+              "synchronized_wall_ms": 23.625400004675612
+            },
+            {
+              "cuda_ms": 24.681472778320312,
+              "synchronized_wall_ms": 24.72009999473812
+            },
+            {
+              "cuda_ms": 24.558591842651367,
+              "synchronized_wall_ms": 24.590099994384218
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 1572864,
+            "tensor_storage_bytes": 1572864,
+            "first_k_shape": [
+              1,
+              2,
+              128,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 1818624,
+            "tensor_storage_bytes": 1818624,
+            "first_k_shape": [
+              1,
+              2,
+              148,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1013215744,
+          "torch_reserved_bytes": 1069547520
+        },
+        {
+          "prefill": {
+            "cuda_ms": 26.565631866455078,
+            "synchronized_wall_ms": 26.60219999961555
+          },
+          "decode": [
+            {
+              "cuda_ms": 24.350719451904297,
+              "synchronized_wall_ms": 24.382999996305443
+            },
+            {
+              "cuda_ms": 23.854080200195312,
+              "synchronized_wall_ms": 23.895400001492817
+            },
+            {
+              "cuda_ms": 22.643552780151367,
+              "synchronized_wall_ms": 22.67099999880884
+            },
+            {
+              "cuda_ms": 22.787071228027344,
+              "synchronized_wall_ms": 22.820900005172007
+            },
+            {
+              "cuda_ms": 22.806528091430664,
+              "synchronized_wall_ms": 22.834299998066854
+            },
+            {
+              "cuda_ms": 22.401023864746094,
+              "synchronized_wall_ms": 22.426800001994707
+            },
+            {
+              "cuda_ms": 22.403072357177734,
+              "synchronized_wall_ms": 22.431400000641588
+            },
+            {
+              "cuda_ms": 22.69183921813965,
+              "synchronized_wall_ms": 22.717600004398264
+            },
+            {
+              "cuda_ms": 22.440927505493164,
+              "synchronized_wall_ms": 22.465999994892627
+            },
+            {
+              "cuda_ms": 22.156288146972656,
+              "synchronized_wall_ms": 22.181000000273343
+            },
+            {
+              "cuda_ms": 21.390335083007812,
+              "synchronized_wall_ms": 21.414099996036384
+            },
+            {
+              "cuda_ms": 21.693376541137695,
+              "synchronized_wall_ms": 21.716799994464964
+            },
+            {
+              "cuda_ms": 22.391807556152344,
+              "synchronized_wall_ms": 22.417300002416596
+            },
+            {
+              "cuda_ms": 22.227968215942383,
+              "synchronized_wall_ms": 22.253800001635682
+            },
+            {
+              "cuda_ms": 23.423967361450195,
+              "synchronized_wall_ms": 23.44910000101663
+            },
+            {
+              "cuda_ms": 22.623231887817383,
+              "synchronized_wall_ms": 22.651899998891167
+            },
+            {
+              "cuda_ms": 22.51571273803711,
+              "synchronized_wall_ms": 22.54269999684766
+            },
+            {
+              "cuda_ms": 22.92019271850586,
+              "synchronized_wall_ms": 22.947899997234344
+            },
+            {
+              "cuda_ms": 22.938623428344727,
+              "synchronized_wall_ms": 22.97030000045197
+            },
+            {
+              "cuda_ms": 22.626304626464844,
+              "synchronized_wall_ms": 22.652999999991152
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 1572864,
+            "tensor_storage_bytes": 1572864,
+            "first_k_shape": [
+              1,
+              2,
+              128,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 1818624,
+            "tensor_storage_bytes": 1818624,
+            "first_k_shape": [
+              1,
+              2,
+              148,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1013215744,
+          "torch_reserved_bytes": 1069547520
+        },
+        {
+          "prefill": {
+            "cuda_ms": 26.53286361694336,
+            "synchronized_wall_ms": 26.562099999864586
+          },
+          "decode": [
+            {
+              "cuda_ms": 22.605663299560547,
+              "synchronized_wall_ms": 22.63400000083493
+            },
+            {
+              "cuda_ms": 22.433792114257812,
+              "synchronized_wall_ms": 22.462199995061383
+            },
+            {
+              "cuda_ms": 22.113279342651367,
+              "synchronized_wall_ms": 22.14040000399109
+            },
+            {
+              "cuda_ms": 22.226943969726562,
+              "synchronized_wall_ms": 22.252700000535697
+            },
+            {
+              "cuda_ms": 22.07948875427246,
+              "synchronized_wall_ms": 22.10489999561105
+            },
+            {
+              "cuda_ms": 22.08665657043457,
+              "synchronized_wall_ms": 22.113599996373523
+            },
+            {
+              "cuda_ms": 22.2740478515625,
+              "synchronized_wall_ms": 22.300900003756396
+            },
+            {
+              "cuda_ms": 22.334463119506836,
+              "synchronized_wall_ms": 22.362499999871943
+            },
+            {
+              "cuda_ms": 21.983232498168945,
+              "synchronized_wall_ms": 22.011400003975723
+            },
+            {
+              "cuda_ms": 21.973983764648438,
+              "synchronized_wall_ms": 22.00050000101328
+            },
+            {
+              "cuda_ms": 22.2728328704834,
+              "synchronized_wall_ms": 22.299599993857555
+            },
+            {
+              "cuda_ms": 22.8853759765625,
+              "synchronized_wall_ms": 22.914299996045884
+            },
+            {
+              "cuda_ms": 22.331392288208008,
+              "synchronized_wall_ms": 22.35859999927925
+            },
+            {
+              "cuda_ms": 22.451200485229492,
+              "synchronized_wall_ms": 22.49850000225706
+            },
+            {
+              "cuda_ms": 22.49932861328125,
+              "synchronized_wall_ms": 22.526799999468494
+            },
+            {
+              "cuda_ms": 22.445056915283203,
+              "synchronized_wall_ms": 22.472500000731088
+            },
+            {
+              "cuda_ms": 22.346752166748047,
+              "synchronized_wall_ms": 22.373300002072938
+            },
+            {
+              "cuda_ms": 22.11942481994629,
+              "synchronized_wall_ms": 22.146300005260855
+            },
+            {
+              "cuda_ms": 22.636415481567383,
+              "synchronized_wall_ms": 22.662199997284915
+            },
+            {
+              "cuda_ms": 23.27244758605957,
+              "synchronized_wall_ms": 23.29920000192942
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 1572864,
+            "tensor_storage_bytes": 1572864,
+            "first_k_shape": [
+              1,
+              2,
+              128,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 1818624,
+            "tensor_storage_bytes": 1818624,
+            "first_k_shape": [
+              1,
+              2,
+              148,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1013215744,
+          "torch_reserved_bytes": 1069547520
+        }
+      ]
+    },
+    "512": {
+      "prefill_cuda_ms_median": 36.17476844787598,
+      "decode_cuda_ms_median": 22.188032150268555,
+      "prefill_wall_ms_median": 36.205549997248454,
+      "decode_wall_ms_median": 22.2254000036628,
+      "theoretical_prefill_kv_bytes": 6291456,
+      "rounds": [
+        {
+          "prefill": {
+            "cuda_ms": 38.32831954956055,
+            "synchronized_wall_ms": 38.38990000076592
+          },
+          "decode": [
+            {
+              "cuda_ms": 58.646400451660156,
+              "synchronized_wall_ms": 58.72319999616593
+            },
+            {
+              "cuda_ms": 56.002559661865234,
+              "synchronized_wall_ms": 56.03200000041397
+            },
+            {
+              "cuda_ms": 21.972991943359375,
+              "synchronized_wall_ms": 21.998399999574758
+            },
+            {
+              "cuda_ms": 21.808128356933594,
+              "synchronized_wall_ms": 21.834999999555293
+            },
+            {
+              "cuda_ms": 22.252544403076172,
+              "synchronized_wall_ms": 22.282099998847116
+            },
+            {
+              "cuda_ms": 21.994495391845703,
+              "synchronized_wall_ms": 22.019099997123703
+            },
+            {
+              "cuda_ms": 22.094623565673828,
+              "synchronized_wall_ms": 22.118399996543303
+            },
+            {
+              "cuda_ms": 21.994495391845703,
+              "synchronized_wall_ms": 22.019299998646602
+            },
+            {
+              "cuda_ms": 22.08563232421875,
+              "synchronized_wall_ms": 22.11130000068806
+            },
+            {
+              "cuda_ms": 21.988351821899414,
+              "synchronized_wall_ms": 22.01220000279136
+            },
+            {
+              "cuda_ms": 21.756736755371094,
+              "synchronized_wall_ms": 21.78700000513345
+            },
+            {
+              "cuda_ms": 21.96169662475586,
+              "synchronized_wall_ms": 21.996499999659136
+            },
+            {
+              "cuda_ms": 21.912384033203125,
+              "synchronized_wall_ms": 21.938400001090486
+            },
+            {
+              "cuda_ms": 22.55548858642578,
+              "synchronized_wall_ms": 22.58159999473719
+            },
+            {
+              "cuda_ms": 22.967296600341797,
+              "synchronized_wall_ms": 22.999000000709202
+            },
+            {
+              "cuda_ms": 25.076736450195312,
+              "synchronized_wall_ms": 25.110499998845626
+            },
+            {
+              "cuda_ms": 24.02604866027832,
+              "synchronized_wall_ms": 24.058499999227934
+            },
+            {
+              "cuda_ms": 24.227840423583984,
+              "synchronized_wall_ms": 24.261899998236913
+            },
+            {
+              "cuda_ms": 23.04921531677246,
+              "synchronized_wall_ms": 23.085000000719447
+            },
+            {
+              "cuda_ms": 23.027616500854492,
+              "synchronized_wall_ms": 23.056100006215274
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 6291456,
+            "tensor_storage_bytes": 6291456,
+            "first_k_shape": [
+              1,
+              2,
+              512,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 6537216,
+            "tensor_storage_bytes": 6537216,
+            "first_k_shape": [
+              1,
+              2,
+              532,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1057954816,
+          "torch_reserved_bytes": 1105199104
+        },
+        {
+          "prefill": {
+            "cuda_ms": 36.12160110473633,
+            "synchronized_wall_ms": 36.153199995169416
+          },
+          "decode": [
+            {
+              "cuda_ms": 22.46656036376953,
+              "synchronized_wall_ms": 22.502100000565406
+            },
+            {
+              "cuda_ms": 21.936128616333008,
+              "synchronized_wall_ms": 21.95910000591539
+            },
+            {
+              "cuda_ms": 22.23103904724121,
+              "synchronized_wall_ms": 22.25709999765968
+            },
+            {
+              "cuda_ms": 22.013952255249023,
+              "synchronized_wall_ms": 22.042399999918416
+            },
+            {
+              "cuda_ms": 22.055936813354492,
+              "synchronized_wall_ms": 22.09230000153184
+            },
+            {
+              "cuda_ms": 22.051712036132812,
+              "synchronized_wall_ms": 22.09420000144746
+            },
+            {
+              "cuda_ms": 22.04764747619629,
+              "synchronized_wall_ms": 22.072300002037082
+            },
+            {
+              "cuda_ms": 21.934080123901367,
+              "synchronized_wall_ms": 21.95910000591539
+            },
+            {
+              "cuda_ms": 22.6712646484375,
+              "synchronized_wall_ms": 22.69759999762755
+            },
+            {
+              "cuda_ms": 22.136831283569336,
+              "synchronized_wall_ms": 22.164499998325482
+            },
+            {
+              "cuda_ms": 22.731679916381836,
+              "synchronized_wall_ms": 22.761000000173226
+            },
+            {
+              "cuda_ms": 21.97382354736328,
+              "synchronized_wall_ms": 21.999199998390395
+            },
+            {
+              "cuda_ms": 21.838848114013672,
+              "synchronized_wall_ms": 21.86500000243541
+            },
+            {
+              "cuda_ms": 22.039424896240234,
+              "synchronized_wall_ms": 22.06869999645278
+            },
+            {
+              "cuda_ms": 22.187007904052734,
+              "synchronized_wall_ms": 22.225500004424248
+            },
+            {
+              "cuda_ms": 22.189056396484375,
+              "synchronized_wall_ms": 22.246100001211744
+            },
+            {
+              "cuda_ms": 22.022048950195312,
+              "synchronized_wall_ms": 22.049799998058006
+            },
+            {
+              "cuda_ms": 22.614015579223633,
+              "synchronized_wall_ms": 22.644899996521417
+            },
+            {
+              "cuda_ms": 23.96246337890625,
+              "synchronized_wall_ms": 24.002199999813456
+            },
+            {
+              "cuda_ms": 23.50182342529297,
+              "synchronized_wall_ms": 23.568600001453888
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 6291456,
+            "tensor_storage_bytes": 6291456,
+            "first_k_shape": [
+              1,
+              2,
+              512,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 6537216,
+            "tensor_storage_bytes": 6537216,
+            "first_k_shape": [
+              1,
+              2,
+              532,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1057954816,
+          "torch_reserved_bytes": 1105199104
+        },
+        {
+          "prefill": {
+            "cuda_ms": 34.85798263549805,
+            "synchronized_wall_ms": 34.91809999832185
+          },
+          "decode": [
+            {
+              "cuda_ms": 23.48841667175293,
+              "synchronized_wall_ms": 23.579799999424722
+            },
+            {
+              "cuda_ms": 22.817792892456055,
+              "synchronized_wall_ms": 22.848100001283456
+            },
+            {
+              "cuda_ms": 23.0328311920166,
+              "synchronized_wall_ms": 23.066800000378862
+            },
+            {
+              "cuda_ms": 23.3308162689209,
+              "synchronized_wall_ms": 23.3624000029522
+            },
+            {
+              "cuda_ms": 22.808576583862305,
+              "synchronized_wall_ms": 22.8421000065282
+            },
+            {
+              "cuda_ms": 22.27507209777832,
+              "synchronized_wall_ms": 22.30060000147205
+            },
+            {
+              "cuda_ms": 22.29964828491211,
+              "synchronized_wall_ms": 22.327400001813658
+            },
+            {
+              "cuda_ms": 21.984256744384766,
+              "synchronized_wall_ms": 22.014499998476822
+            },
+            {
+              "cuda_ms": 22.30681610107422,
+              "synchronized_wall_ms": 22.3483000008855
+            },
+            {
+              "cuda_ms": 22.4532470703125,
+              "synchronized_wall_ms": 22.49590000428725
+            },
+            {
+              "cuda_ms": 23.646207809448242,
+              "synchronized_wall_ms": 23.672700001043268
+            },
+            {
+              "cuda_ms": 25.9520320892334,
+              "synchronized_wall_ms": 25.98020000004908
+            },
+            {
+              "cuda_ms": 34.781185150146484,
+              "synchronized_wall_ms": 34.83760000381153
+            },
+            {
+              "cuda_ms": 23.86534309387207,
+              "synchronized_wall_ms": 23.900200001662597
+            },
+            {
+              "cuda_ms": 22.10095977783203,
+              "synchronized_wall_ms": 22.126999996544328
+            },
+            {
+              "cuda_ms": 22.41414451599121,
+              "synchronized_wall_ms": 22.437499996158294
+            },
+            {
+              "cuda_ms": 22.387712478637695,
+              "synchronized_wall_ms": 22.414899998693727
+            },
+            {
+              "cuda_ms": 22.27507209777832,
+              "synchronized_wall_ms": 22.303300000203308
+            },
+            {
+              "cuda_ms": 22.517759323120117,
+              "synchronized_wall_ms": 22.54679999896325
+            },
+            {
+              "cuda_ms": 22.040447235107422,
+              "synchronized_wall_ms": 22.064499993575737
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 6291456,
+            "tensor_storage_bytes": 6291456,
+            "first_k_shape": [
+              1,
+              2,
+              512,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 6537216,
+            "tensor_storage_bytes": 6537216,
+            "first_k_shape": [
+              1,
+              2,
+              532,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1057954816,
+          "torch_reserved_bytes": 1105199104
+        },
+        {
+          "prefill": {
+            "cuda_ms": 36.227935791015625,
+            "synchronized_wall_ms": 36.25789999932749
+          },
+          "decode": [
+            {
+              "cuda_ms": 22.182880401611328,
+              "synchronized_wall_ms": 22.22059999621706
+            },
+            {
+              "cuda_ms": 22.07539176940918,
+              "synchronized_wall_ms": 22.101899994595442
+            },
+            {
+              "cuda_ms": 21.65350341796875,
+              "synchronized_wall_ms": 21.68119999987539
+            },
+            {
+              "cuda_ms": 21.8470401763916,
+              "synchronized_wall_ms": 21.876099999644794
+            },
+            {
+              "cuda_ms": 21.89311981201172,
+              "synchronized_wall_ms": 21.931299997959286
+            },
+            {
+              "cuda_ms": 21.97804832458496,
+              "synchronized_wall_ms": 22.00829999492271
+            },
+            {
+              "cuda_ms": 22.10304069519043,
+              "synchronized_wall_ms": 22.127299998828676
+            },
+            {
+              "cuda_ms": 22.0446720123291,
+              "synchronized_wall_ms": 22.07260000432143
+            },
+            {
+              "cuda_ms": 21.936128616333008,
+              "synchronized_wall_ms": 21.962499995424878
+            },
+            {
+              "cuda_ms": 22.199296951293945,
+              "synchronized_wall_ms": 22.22530000290135
+            },
+            {
+              "cuda_ms": 21.988351821899414,
+              "synchronized_wall_ms": 22.020700002030935
+            },
+            {
+              "cuda_ms": 21.995487213134766,
+              "synchronized_wall_ms": 22.02199999737786
+            },
+            {
+              "cuda_ms": 22.30067253112793,
+              "synchronized_wall_ms": 22.327799997583497
+            },
+            {
+              "cuda_ms": 21.95350456237793,
+              "synchronized_wall_ms": 21.979299999657087
+            },
+            {
+              "cuda_ms": 21.800960540771484,
+              "synchronized_wall_ms": 21.826800002600066
+            },
+            {
+              "cuda_ms": 21.95952033996582,
+              "synchronized_wall_ms": 21.98599999974249
+            },
+            {
+              "cuda_ms": 22.01702308654785,
+              "synchronized_wall_ms": 22.042699994926807
+            },
+            {
+              "cuda_ms": 22.26278305053711,
+              "synchronized_wall_ms": 22.29020000231685
+            },
+            {
+              "cuda_ms": 22.99283218383789,
+              "synchronized_wall_ms": 23.019699998258147
+            },
+            {
+              "cuda_ms": 22.27916717529297,
+              "synchronized_wall_ms": 22.308200001134537
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 6291456,
+            "tensor_storage_bytes": 6291456,
+            "first_k_shape": [
+              1,
+              2,
+              512,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 6537216,
+            "tensor_storage_bytes": 6537216,
+            "first_k_shape": [
+              1,
+              2,
+              532,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1057954816,
+          "torch_reserved_bytes": 1105199104
+        }
+      ]
+    },
+    "1536": {
+      "prefill_cuda_ms_median": 220.45337677001953,
+      "decode_cuda_ms_median": 22.517248153686523,
+      "prefill_wall_ms_median": 220.54975000355626,
+      "decode_wall_ms_median": 22.549350000190316,
+      "theoretical_prefill_kv_bytes": 18874368,
+      "rounds": [
+        {
+          "prefill": {
+            "cuda_ms": 234.73049926757812,
+            "synchronized_wall_ms": 234.80890000064392
+          },
+          "decode": [
+            {
+              "cuda_ms": 23.634944915771484,
+              "synchronized_wall_ms": 23.723400001472328
+            },
+            {
+              "cuda_ms": 22.658048629760742,
+              "synchronized_wall_ms": 22.68430000549415
+            },
+            {
+              "cuda_ms": 23.412736892700195,
+              "synchronized_wall_ms": 23.450799999409355
+            },
+            {
+              "cuda_ms": 25.773056030273438,
+              "synchronized_wall_ms": 25.848299999779556
+            },
+            {
+              "cuda_ms": 33.20934295654297,
+              "synchronized_wall_ms": 33.24849999626167
+            },
+            {
+              "cuda_ms": 22.48396873474121,
+              "synchronized_wall_ms": 22.512100003950763
+            },
+            {
+              "cuda_ms": 22.509376525878906,
+              "synchronized_wall_ms": 22.54199999879347
+            },
+            {
+              "cuda_ms": 22.627168655395508,
+              "synchronized_wall_ms": 22.665199998300523
+            },
+            {
+              "cuda_ms": 22.94476890563965,
+              "synchronized_wall_ms": 22.97779999935301
+            },
+            {
+              "cuda_ms": 23.202816009521484,
+              "synchronized_wall_ms": 23.245500000484753
+            },
+            {
+              "cuda_ms": 22.520832061767578,
+              "synchronized_wall_ms": 22.54959999845596
+            },
+            {
+              "cuda_ms": 22.48908805847168,
+              "synchronized_wall_ms": 22.524499996507075
+            },
+            {
+              "cuda_ms": 22.336511611938477,
+              "synchronized_wall_ms": 22.361499999533407
+            },
+            {
+              "cuda_ms": 23.431167602539062,
+              "synchronized_wall_ms": 23.460199998226017
+            },
+            {
+              "cuda_ms": 23.649280548095703,
+              "synchronized_wall_ms": 23.68729999579955
+            },
+            {
+              "cuda_ms": 25.040895462036133,
+              "synchronized_wall_ms": 25.07579999655718
+            },
+            {
+              "cuda_ms": 24.230911254882812,
+              "synchronized_wall_ms": 24.266699998406693
+            },
+            {
+              "cuda_ms": 24.051712036132812,
+              "synchronized_wall_ms": 24.089399994409177
+            },
+            {
+              "cuda_ms": 24.90163230895996,
+              "synchronized_wall_ms": 24.948499994934537
+            },
+            {
+              "cuda_ms": 23.612415313720703,
+              "synchronized_wall_ms": 23.683799998252653
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 18874368,
+            "tensor_storage_bytes": 18874368,
+            "first_k_shape": [
+              1,
+              2,
+              1536,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 19120128,
+            "tensor_storage_bytes": 19120128,
+            "first_k_shape": [
+              1,
+              2,
+              1556,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1370190848,
+          "torch_reserved_bytes": 1434451968
+        },
+        {
+          "prefill": {
+            "cuda_ms": 221.1717071533203,
+            "synchronized_wall_ms": 221.2859000064782
+          },
+          "decode": [
+            {
+              "cuda_ms": 24.662015914916992,
+              "synchronized_wall_ms": 24.803799999062903
+            },
+            {
+              "cuda_ms": 23.443456649780273,
+              "synchronized_wall_ms": 23.476099995605182
+            },
+            {
+              "cuda_ms": 23.766016006469727,
+              "synchronized_wall_ms": 23.81479999894509
+            },
+            {
+              "cuda_ms": 23.997440338134766,
+              "synchronized_wall_ms": 24.02550000260817
+            },
+            {
+              "cuda_ms": 23.69024085998535,
+              "synchronized_wall_ms": 23.72740000282647
+            },
+            {
+              "cuda_ms": 24.08140754699707,
+              "synchronized_wall_ms": 24.11190000566421
+            },
+            {
+              "cuda_ms": 24.585023880004883,
+              "synchronized_wall_ms": 24.61369999946328
+            },
+            {
+              "cuda_ms": 23.421951293945312,
+              "synchronized_wall_ms": 23.45989999594167
+            },
+            {
+              "cuda_ms": 22.391807556152344,
+              "synchronized_wall_ms": 22.420799999963492
+            },
+            {
+              "cuda_ms": 23.070720672607422,
+              "synchronized_wall_ms": 23.10120000038296
+            },
+            {
+              "cuda_ms": 22.382591247558594,
+              "synchronized_wall_ms": 22.41390000563115
+            },
+            {
+              "cuda_ms": 22.206464767456055,
+              "synchronized_wall_ms": 22.23529999901075
+            },
+            {
+              "cuda_ms": 22.511552810668945,
+              "synchronized_wall_ms": 22.54910000192467
+            },
+            {
+              "cuda_ms": 22.189056396484375,
+              "synchronized_wall_ms": 22.23470000171801
+            },
+            {
+              "cuda_ms": 22.107135772705078,
+              "synchronized_wall_ms": 22.132300000521354
+            },
+            {
+              "cuda_ms": 22.380544662475586,
+              "synchronized_wall_ms": 22.405900002922863
+            },
+            {
+              "cuda_ms": 22.24844741821289,
+              "synchronized_wall_ms": 22.274599999946076
+            },
+            {
+              "cuda_ms": 22.288320541381836,
+              "synchronized_wall_ms": 22.315700000035577
+            },
+            {
+              "cuda_ms": 22.203392028808594,
+              "synchronized_wall_ms": 22.23000000230968
+            },
+            {
+              "cuda_ms": 22.30678367614746,
+              "synchronized_wall_ms": 22.33420000266051
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 18874368,
+            "tensor_storage_bytes": 18874368,
+            "first_k_shape": [
+              1,
+              2,
+              1536,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 19120128,
+            "tensor_storage_bytes": 19120128,
+            "first_k_shape": [
+              1,
+              2,
+              1556,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1370190848,
+          "torch_reserved_bytes": 1434451968
+        },
+        {
+          "prefill": {
+            "cuda_ms": 219.73504638671875,
+            "synchronized_wall_ms": 219.81360000063432
+          },
+          "decode": [
+            {
+              "cuda_ms": 22.38038444519043,
+              "synchronized_wall_ms": 22.468200004368555
+            },
+            {
+              "cuda_ms": 21.991424560546875,
+              "synchronized_wall_ms": 22.019199997885153
+            },
+            {
+              "cuda_ms": 21.785600662231445,
+              "synchronized_wall_ms": 21.813100000144914
+            },
+            {
+              "cuda_ms": 22.366207122802734,
+              "synchronized_wall_ms": 22.391499995137565
+            },
+            {
+              "cuda_ms": 21.421920776367188,
+              "synchronized_wall_ms": 21.445300000777934
+            },
+            {
+              "cuda_ms": 21.201919555664062,
+              "synchronized_wall_ms": 21.22599999711383
+            },
+            {
+              "cuda_ms": 22.06208038330078,
+              "synchronized_wall_ms": 22.09720000246307
+            },
+            {
+              "cuda_ms": 21.8089599609375,
+              "synchronized_wall_ms": 21.83309999963967
+            },
+            {
+              "cuda_ms": 24.09267234802246,
+              "synchronized_wall_ms": 24.11779999965802
+            },
+            {
+              "cuda_ms": 22.391584396362305,
+              "synchronized_wall_ms": 22.42590000241762
+            },
+            {
+              "cuda_ms": 23.007232666015625,
+              "synchronized_wall_ms": 23.03350000147475
+            },
+            {
+              "cuda_ms": 21.8787841796875,
+              "synchronized_wall_ms": 21.904000001086388
+            },
+            {
+              "cuda_ms": 22.28326416015625,
+              "synchronized_wall_ms": 22.309399995720014
+            },
+            {
+              "cuda_ms": 22.0631046295166,
+              "synchronized_wall_ms": 22.089099998993333
+            },
+            {
+              "cuda_ms": 22.146047592163086,
+              "synchronized_wall_ms": 22.17199999722652
+            },
+            {
+              "cuda_ms": 22.89356803894043,
+              "synchronized_wall_ms": 22.920999996131286
+            },
+            {
+              "cuda_ms": 22.07948875427246,
+              "synchronized_wall_ms": 22.10660000127973
+            },
+            {
+              "cuda_ms": 22.31500816345215,
+              "synchronized_wall_ms": 22.342199998092838
+            },
+            {
+              "cuda_ms": 22.432767868041992,
+              "synchronized_wall_ms": 22.470799995062407
+            },
+            {
+              "cuda_ms": 22.66214370727539,
+              "synchronized_wall_ms": 22.690200006763916
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 18874368,
+            "tensor_storage_bytes": 18874368,
+            "first_k_shape": [
+              1,
+              2,
+              1536,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 19120128,
+            "tensor_storage_bytes": 19120128,
+            "first_k_shape": [
+              1,
+              2,
+              1556,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1370190848,
+          "torch_reserved_bytes": 1434451968
+        },
+        {
+          "prefill": {
+            "cuda_ms": 219.55072021484375,
+            "synchronized_wall_ms": 219.6475999953691
+          },
+          "decode": [
+            {
+              "cuda_ms": 47.5781135559082,
+              "synchronized_wall_ms": 47.67149999679532
+            },
+            {
+              "cuda_ms": 24.053695678710938,
+              "synchronized_wall_ms": 24.099100002786145
+            },
+            {
+              "cuda_ms": 22.53705596923828,
+              "synchronized_wall_ms": 22.56150000175694
+            },
+            {
+              "cuda_ms": 22.353919982910156,
+              "synchronized_wall_ms": 22.380900001735426
+            },
+            {
+              "cuda_ms": 22.312959671020508,
+              "synchronized_wall_ms": 22.350599996570963
+            },
+            {
+              "cuda_ms": 22.027103424072266,
+              "synchronized_wall_ms": 22.053399996366352
+            },
+            {
+              "cuda_ms": 22.51366424560547,
+              "synchronized_wall_ms": 22.540300000400748
+            },
+            {
+              "cuda_ms": 23.68921661376953,
+              "synchronized_wall_ms": 23.719400000118185
+            },
+            {
+              "cuda_ms": 22.71129608154297,
+              "synchronized_wall_ms": 22.753900004317984
+            },
+            {
+              "cuda_ms": 22.618112564086914,
+              "synchronized_wall_ms": 22.66290000261506
+            },
+            {
+              "cuda_ms": 22.87820816040039,
+              "synchronized_wall_ms": 22.90549999452196
+            },
+            {
+              "cuda_ms": 22.09280014038086,
+              "synchronized_wall_ms": 22.120000001450535
+            },
+            {
+              "cuda_ms": 22.196224212646484,
+              "synchronized_wall_ms": 22.222399995371234
+            },
+            {
+              "cuda_ms": 22.396928787231445,
+              "synchronized_wall_ms": 22.422900001402013
+            },
+            {
+              "cuda_ms": 22.61180877685547,
+              "synchronized_wall_ms": 22.637599999143276
+            },
+            {
+              "cuda_ms": 22.161407470703125,
+              "synchronized_wall_ms": 22.18670000002021
+            },
+            {
+              "cuda_ms": 23.552000045776367,
+              "synchronized_wall_ms": 23.579599997901823
+            },
+            {
+              "cuda_ms": 22.205440521240234,
+              "synchronized_wall_ms": 22.235900003579445
+            },
+            {
+              "cuda_ms": 23.139328002929688,
+              "synchronized_wall_ms": 23.185399993963074
+            },
+            {
+              "cuda_ms": 22.803455352783203,
+              "synchronized_wall_ms": 22.836599993752316
+            }
+          ],
+          "after_prefill": {
+            "logical_bytes": 18874368,
+            "tensor_storage_bytes": 18874368,
+            "first_k_shape": [
+              1,
+              2,
+              1536,
+              64
+            ]
+          },
+          "after_decode": {
+            "logical_bytes": 19120128,
+            "tensor_storage_bytes": 19120128,
+            "first_k_shape": [
+              1,
+              2,
+              1556,
+              64
+            ]
+          },
+          "torch_peak_allocator_bytes": 1370190848,
+          "torch_reserved_bytes": 1434451968
+        }
+      ]
+    }
+  },
+  "profiler": {
+    "operator_table": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                     modelserve::decode         0.00%       0.000us         0.00%       0.000us       0.000us     141.691ms       248.75%     141.691ms      35.423ms             4  \n                                    modelserve::prefill         0.00%       0.000us         0.00%       0.000us       0.000us      47.103ms        82.69%      47.103ms      47.103ms             1  \n                                               aten::mm         4.19%       8.016ms         7.05%      13.473ms      27.780us      30.941ms        54.32%      30.941ms      63.796us           485  \n_ZN8internal5gemvx6kernelIii6__halfS2_S2_fLb0ELb1ELb...         0.00%       0.000us         0.00%       0.000us       0.000us      11.488ms        20.17%      11.488ms      39.888us           288  \n         ampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn         0.00%       0.000us         0.00%       0.000us       0.000us       8.026ms        14.09%       8.026ms     167.207us            48  \n_ZN7cutlass7Kernel2I66cutlass_80_wmma_tensorop_f16_s...         0.00%       0.000us         0.00%       0.000us       0.000us       5.754ms        10.10%       5.754ms       1.151ms             5  \n                                              aten::bmm         2.23%       4.254ms         3.48%       6.658ms      27.176us       5.292ms         9.29%       5.292ms      21.599us           245  \nampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_3...         0.00%       0.000us         0.00%       0.000us       0.000us       4.602ms         8.08%       4.602ms      95.869us            48  \n                                            aten::copy_         3.12%       5.968ms         8.84%      16.891ms      11.920us       3.849ms         6.76%       3.849ms       2.717us          1417  \n                                            aten::addmm         4.10%       7.837ms         6.32%      12.077ms      33.548us       3.068ms         5.39%       3.068ms       8.522us           360  \n                                ampere_sgemm_128x128_nn         0.00%       0.000us         0.00%       0.000us       0.000us       2.969ms         5.21%       2.969ms     123.723us            24  \n                                              aten::mul         4.85%       9.280ms         9.77%      18.670ms      13.933us       2.878ms         5.05%       2.878ms       2.147us          1340  \n_ZN8internal5gemvx6kernelIii6__halfS2_S2_fLb0ELb1ELb...         0.00%       0.000us         0.00%       0.000us       0.000us       2.754ms         4.84%       2.754ms       7.173us           384  \n                                             aten::add_         0.08%     157.600us         0.18%     336.500us      14.021us       2.378ms         4.17%       2.378ms      99.077us            24  \n_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us       2.378ms         4.17%       2.378ms      99.077us            24  \n                                ampere_sgemm_128x128_tn         0.00%       0.000us         0.00%       0.000us       0.000us       1.526ms         2.68%       1.526ms      63.590us            24  \n_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23...         0.00%       0.000us         0.00%       0.000us       0.000us       1.432ms         2.51%       1.432ms       2.347us           610  \n                                         aten::_softmax         0.35%     670.500us         0.75%       1.427ms      11.892us       1.432ms         2.51%       1.432ms      11.930us           120  \n_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us       1.257ms         2.21%       1.257ms       5.237us           240  \n                                              aten::cat         1.73%       3.300ms         3.63%       6.933ms      14.295us       1.215ms         2.13%       1.215ms       2.505us           485  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 191.172ms\nSelf CUDA time total: 56.961ms\n",
+    "cuda_events": 6929
+  }
+}

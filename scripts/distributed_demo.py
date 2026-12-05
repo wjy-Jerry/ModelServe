@@ -4,6 +4,7 @@ import concurrent.futures
 import json
 import os
 from pathlib import Path
+import time
 import uuid
 
 import httpx
@@ -13,6 +14,7 @@ PROMPT = {"model": "qwen-local", "messages": [{"role": "user", "content": "What 
 
 
 def call(url, key, payload=None, idem=None):
+    started = time.perf_counter()
     headers = {"Authorization": f"Bearer {key}"}
     if idem:
         headers["Idempotency-Key"] = idem
@@ -21,9 +23,14 @@ def call(url, key, payload=None, idem=None):
             response = client.post("/v1/chat/completions", json=payload)
         else:
             response = client.get("/readyz")
+    try:
+        data = response.json()
+    except ValueError:
+        data = {"non_json_body": response.text[:300]}
     return {"status": response.status_code, "instance": response.headers.get("x-modelserve-instance"),
             "replayed": response.headers.get("x-idempotency-replayed") == "true",
-            "queue_ms": response.headers.get("x-modelserve-queue-ms"), "response": response.json()}
+            "queue_ms": response.headers.get("x-modelserve-queue-ms"),
+            "wall_ms": (time.perf_counter()-started)*1000, "response": data}
 
 
 def stream(url, key):
@@ -44,7 +51,8 @@ def main():
     parser.add_argument("--b", default="http://127.0.0.1:18082")
     parser.add_argument("--proxy", default="http://127.0.0.1:18080")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--mode", choices=["normal", "failover", "replay", "redis-down", "quota", "rate"],
+    parser.add_argument("--mode", choices=["normal", "failover", "replay", "redis-down", "quota",
+                                           "rate", "pressure"],
                         default="normal")
     parser.add_argument("--idem", default="modelserve-v02-stable-smoke")
     key = os.environ.get("MODELSERVE_API_KEY")
@@ -72,9 +80,21 @@ def main():
                   "replay": replay, "mismatched_payload": changed, "load_balancing": rounds,
                   "stream": stream(args.proxy, key)}
     elif args.mode == "failover":
-        rounds = [call(args.proxy, key, PROMPT) for _ in range(4)]
-        assert all(row["status"] == 200 for row in rounds) and len({row["instance"] for row in rounds}) == 1
-        result = {"surviving_instance_requests": rounds}
+        rounds = []
+        started = time.perf_counter()
+        while time.perf_counter() - started < 20:
+            try:
+                rounds.append(call(args.proxy, key, PROMPT))
+            except httpx.HTTPError as exc:
+                rounds.append({"status": None, "error": type(exc).__name__})
+            window = rounds[-4:]
+            if len(window) == 4 and all(row["status"] == 200 for row in window):
+                if len({row["instance"] for row in window}) == 1:
+                    break
+            time.sleep(0.25)
+        else:
+            raise RuntimeError(f"Proxy did not stabilize after losing one gateway: {rounds}")
+        result = {"attempts": rounds, "verification_wall_ms": (time.perf_counter()-started)*1000}
     elif args.mode == "replay":
         rounds = [call(url, key, PROMPT, args.idem) for url in [args.a, args.b]]
         assert all(row["status"] == 200 and row["replayed"] for row in rounds)
@@ -85,6 +105,16 @@ def main():
         ready = call(args.b, key)
         assert request["status"] == ready["status"] == 503 and not ready["response"]["distributed_state"]
         result = {"request": request, "readyz": ready}
+    elif args.mode == "pressure":
+        with concurrent.futures.ThreadPoolExecutor(max_workers=40) as pool:
+            payload = {**PROMPT, "max_tokens": 192}
+            pending = [pool.submit(call, url, key, payload) for url in [args.a, args.b] * 20]
+            rows = [{k: v for k, v in f.result().items() if k != "response"} for f in pending]
+        assert any(row["status"] == 200 for row in rows)
+        assert any(row["status"] in (503, 504) for row in rows)
+        result = {"results": rows, "successful": sum(row["status"] == 200 for row in rows),
+                  "rejected_full": sum(row["status"] == 503 for row in rows),
+                  "timed_out_waiting": sum(row["status"] == 504 for row in rows)}
     else:
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
             payload = {**PROMPT, "max_tokens": 1} if args.mode == "rate" else PROMPT

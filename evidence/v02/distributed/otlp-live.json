@@ -1,0 +1,146 @@
+[
+  [
+    {
+      "name": "POST /v1/chat/completions http receive",
+      "trace_id": "0ca21dfd669d3f155f33ba772e73ceca",
+      "kind": 1,
+      "span_id": "95312f6074292ba3",
+      "parent": "185bf4f93c8257b4"
+    },
+    {
+      "name": "POST /v1/chat/completions http receive",
+      "trace_id": "0ca21dfd669d3f155f33ba772e73ceca",
+      "kind": 1,
+      "span_id": "2befaa2a1d08ca5d",
+      "parent": "185bf4f93c8257b4"
+    },
+    {
+      "name": "POST /v1/chat/completions http receive",
+      "trace_id": "0ca21dfd669d3f155f33ba772e73ceca",
+      "kind": 1,
+      "span_id": "16af2b2b35ffb66f",
+      "parent": "185bf4f93c8257b4"
+    },
+    {
+      "name": "POST /v1/chat/completions http send",
+      "trace_id": "0ca21dfd669d3f155f33ba772e73ceca",
+      "kind": 1,
+      "span_id": "80517cae6c86945d",
+      "parent": "185bf4f93c8257b4"
+    },
+    {
+      "name": "POST /v1/chat/completions http send",
+      "trace_id": "0ca21dfd669d3f155f33ba772e73ceca",
+      "kind": 1,
+      "span_id": "ff8cfe72e6e9c736",
+      "parent": "185bf4f93c8257b4"
+    },
+    {
+      "name": "POST /v1/chat/completions",
+      "trace_id": "0ca21dfd669d3f155f33ba772e73ceca",
+      "kind": 2,
+      "span_id": "185bf4f93c8257b4",
+      "parent": ""
+    },
+    {
+      "name": "POST",
+      "trace_id": "0ca21dfd669d3f155f33ba772e73ceca",
+      "kind": 3,
+      "span_id": "8e62cc4f60779ffd",
+      "parent": "185bf4f93c8257b4"
+    },
+    {
+      "name": "shared_state.reserve",
+      "trace_id": "0ca21dfd669d3f155f33ba772e73ceca",
+      "kind": 1,
+      "span_id": "4fc7a06578acf5a4",
+      "parent": "185bf4f93c8257b4"
+    },
+    {
+      "name": "redis.admission",
+      "trace_id": "0ca21dfd669d3f155f33ba772e73ceca",
+      "kind": 1,
+      "span_id": "a3afb7988cbf57d2",
+      "parent": "185bf4f93c8257b4"
+    },
+    {
+      "name": "postgres.settle",
+      "trace_id": "0ca21dfd669d3f155f33ba772e73ceca",
+      "kind": 1,
+      "span_id": "8ea6eec741b4c5a2",
+      "parent": "185bf4f93c8257b4"
+    }
+  ],
+  [
+    {
+      "name": "POST",
+      "trace_id": "a9a05d235fdfed9a27457549ede855a0",
+      "kind": 3,
+      "span_id": "f3931aa04f1a2abf",
+      "parent": "5bd107f211506f9a"
+    },
+    {
+      "name": "POST /v1/chat/completions http receive",
+      "trace_id": "a9a05d235fdfed9a27457549ede855a0",
+      "kind": 1,
+      "span_id": "a8583b57b7d40907",
+      "parent": "5bd107f211506f9a"
+    },
+    {
+      "name": "POST /v1/chat/completions http receive",
+      "trace_id": "a9a05d235fdfed9a27457549ede855a0",
+      "kind": 1,
+      "span_id": "13248eb60e485f57",
+      "parent": "5bd107f211506f9a"
+    },
+    {
+      "name": "POST /v1/chat/completions http receive",
+      "trace_id": "a9a05d235fdfed9a27457549ede855a0",
+      "kind": 1,
+      "span_id": "be3c2cd3e4983447",
+      "parent": "5bd107f211506f9a"
+    },
+    {
+      "name": "POST /v1/chat/completions http send",
+      "trace_id": "a9a05d235fdfed9a27457549ede855a0",
+      "kind": 1,
+      "span_id": "4f6335fae829adbe",
+      "parent": "5bd107f211506f9a"
+    },
+    {
+      "name": "POST /v1/chat/completions http send",
+      "trace_id": "a9a05d235fdfed9a27457549ede855a0",
+      "kind": 1,
+      "span_id": "7014d3f08b4a40b8",
+      "parent": "5bd107f211506f9a"
+    },
+    {
+      "name": "POST /v1/chat/completions",
+      "trace_id": "a9a05d235fdfed9a27457549ede855a0",
+      "kind": 2,
+      "span_id": "5bd107f211506f9a",
+      "parent": ""
+    },
+    {
+      "name": "shared_state.reserve",
+      "trace_id": "a9a05d235fdfed9a27457549ede855a0",
+      "kind": 1,
+      "span_id": "eeee244637f38ab1",
+      "parent": "5bd107f211506f9a"
+    },
+    {
+      "name": "redis.admission",
+      "trace_id": "a9a05d235fdfed9a27457549ede855a0",
+      "kind": 1,
+      "span_id": "79c440c677572c1b",
+      "parent": "5bd107f211506f9a"
+    },
+    {
+      "name": "postgres.settle",
+      "trace_id": "a9a05d235fdfed9a27457549ede855a0",
+      "kind": 1,
+      "span_id": "0089ea0461d99381",
+      "parent": "5bd107f211506f9a"
+    }
+  ]
+]

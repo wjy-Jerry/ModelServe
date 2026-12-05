@@ -1,0 +1,18 @@
+{
+  "host_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "device_memory_mib": 8188,
+  "windows_nvidia_driver": "572.83",
+  "wsl_kernel": "5.15.167.4-microsoft-standard-WSL2",
+  "wsl_distribution": "Ubuntu 24.04.2 LTS",
+  "wsl_python": "3.12.3",
+  "wsl_vllm": "0.10.2",
+  "wsl_pytorch": "2.8.0",
+  "wsl_cuda": "12.8",
+  "windows_pytorch": "2.9.1+cu128",
+  "transformers": "4.57.6",
+  "llama_cpp": "b13004",
+  "docker": "28.5.2",
+  "gpu_model_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "sglang": "0.5.4 dependency resolution failed for apache-tvm-ffi==0.1.0b15",
+  "grafana": "12.1.1 Windows-native connected to container Prometheus. Linux archive transfer hit its timeout."
+}

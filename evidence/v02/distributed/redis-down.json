@@ -1,0 +1,29 @@
+{
+  "request": {
+    "status": 503,
+    "instance": null,
+    "replayed": false,
+    "queue_ms": null,
+    "wall_ms": 50.505137000072864,
+    "response": {
+      "error": {
+        "message": "Shared request state is unavailable",
+        "type": "modelserve_error",
+        "code": "503"
+      }
+    }
+  },
+  "readyz": {
+    "status": 503,
+    "instance": null,
+    "replayed": false,
+    "queue_ms": null,
+    "wall_ms": 21.840438000253926,
+    "response": {
+      "models": {
+        "qwen-local": true
+      },
+      "distributed_state": false
+    }
+  }
+}

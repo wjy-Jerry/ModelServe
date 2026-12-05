@@ -1,20 +1,31 @@
 # ModelServe
 
-ModelServe is a single-host LLM inference gateway and GPU benchmarking project. It serves Qwen locally through llama.cpp, exposes an OpenAI-compatible chat endpoint, and records a Transformers CUDA baseline with serial and fixed-batch generation.
+ModelServe runs and measures local language models on a single RTX 4060 Laptop GPU. The v0.2 candidate adds two FastAPI gateway replicas, a PostgreSQL usage and replay ledger, Redis rate limits and shared admission, a repeated GPU load generator, and a fixed 60-case quality evaluation.
+
+| v0.2 experiment | Measured result |
+|---|---|
+| WSL2 vLLM 0.10.2 CUDA | **382 output tokens/s** at four clients and **4.29 SLO-qualified requests/s** on the fixed-arrival mixed workload. |
+| vLLM KV sizing | An explicit 256 MiB KV pool cut sampled peak VRAM **4,763 → 1,447 MiB** with **382 → 385 output tok/s** in the four-client repeats. |
+| Same-checkpoint mixed load at 5 arrivals/s | Windows llama.cpp F16 delivered **4.89 SLO-qualified requests/s** and the serial Transformers FP16 HTTP baseline delivered **0.06**. SLO thresholds were 300 ms TTFT and 1,500 ms end to end. |
+| CUDA profiler and cache | PyTorch captured **6,929 CUDA events**. The observed cache storage matched **12,288 bytes/token**. Prefill grew from 26.55 ms at 128 tokens to 220.45 ms at 1,536. |
+| Frozen quality checks | F16 **13/60**, derived Q8_0 **12/60**, derived Q4_K_M **9/60**. Full responses and format failures are published. |
+| Shared serving | Two Compose gateways competed for one GPU admission budget. The live checks exercised duplicate-key races, cross-instance replay, shared limits, and overload. |
+
+[v0.2 performance and profiling](docs/v02-performance.md) · [Architecture and shared state](docs/v02-serving.md) · [Quality suite](docs/v02-quality.md) · [Bilingual résumé and interview notes](docs/v02-career.zh-en.md) · [v0.1 release and experiments](https://github.com/wjy-Jerry/ModelServe/releases/tag/v0.1.0-rc.1)
+
+For the two-gateway topology, run `docker compose -f compose.distributed.yaml up --build` after configuring the credentials and WSL engine endpoint described in the [shared serving guide](docs/v02-serving.md). The examples below use the standalone gateway.
 
 ```mermaid
 flowchart LR
-    A[CLI · SDK · Agent apps] -->|Chat Completions / SSE| G[FastAPI gateway]
-    G --> Q[Bounded per-model FIFO]
-    G --> S[(SQLite WAL: limits, quota, replay)]
-    Q --> R[Endpoint routing and circuit breakers]
-    R --> E[llama.cpp CUDA server]
-    E --> GPU[RTX 4060 Laptop GPU]
-    L[GPU load generator] --> G
-    L --> E
-    G --> P[Prometheus / Grafana]
-    E --> P
-    G -. Optional OTLP spans .-> O[Local OTLP collector]
+    A[CLI · SDK · Agent apps] -->|Chat Completions / SSE| N[Nginx]
+    N --> GA[FastAPI gateway A]
+    N --> GB[FastAPI gateway B]
+    GA & GB --> R[(Redis: rate and slot leases)]
+    GA & GB --> S[(PostgreSQL: registry, quotas and replay)]
+    GA & GB --> E[OpenAI-compatible inference engine]
+    E --> GPU[One RTX 4060 Laptop GPU]
+    B[Benchmark client] --> E
+    GA & GB & E --> P[Prometheus / Grafana]
 ```
 
 ## Quick start

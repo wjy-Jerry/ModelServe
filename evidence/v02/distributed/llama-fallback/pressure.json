@@ -1,0 +1,287 @@
+{
+  "results": [
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "4339.933",
+      "wall_ms": 6202.1139650000805
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5439.647613999568
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "1367.005",
+      "wall_ms": 3250.6208780000634
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5456.325540999842
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "2837.199",
+      "wall_ms": 4728.472522000175
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5468.905570000061
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "2876.891",
+      "wall_ms": 4778.690923999875
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 509.2601090000244
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "1405.055",
+      "wall_ms": 3290.228627000033
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5430.090941000344
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5474.465190000046
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "2895.155",
+      "wall_ms": 4785.2839529996345
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 501.1624590001702
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5397.166854000261
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5469.339222000144
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 494.7093370001312
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 516.131533999669
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5402.620794000086
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.485",
+      "wall_ms": 1742.919676999918
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5453.029583999978
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5396.349800999815
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5406.839118999869
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 482.3914879998483
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "1427.604",
+      "wall_ms": 3308.510753000064
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "2.716",
+      "wall_ms": 1804.8446630000399
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5441.0159819999535
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "4333.643",
+      "wall_ms": 6199.221056999704
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5453.512987000067
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "4299.964",
+      "wall_ms": 6165.690215999803
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5436.8254109999725
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "2891.093",
+      "wall_ms": 4775.5200900001
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "4360.996",
+      "wall_ms": 6201.3959740002065
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 496.9990079998752
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5431.440529000156
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "1415.829",
+      "wall_ms": 3294.759294999949
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5453.638589999628
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "2.473",
+      "wall_ms": 1801.9710300000042
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 509.9262240000826
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.464",
+      "wall_ms": 1781.5686510002706
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 486.8572029999996
+    }
+  ],
+  "successful": 16,
+  "rejected_full": 8,
+  "timed_out_waiting": 16
+}

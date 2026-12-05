@@ -1,0 +1,100 @@
+INFO 12-05 22:29:29 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:31 [api_server.py:1896] vLLM API server version 0.10.2
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:31 [utils.py:328] non-default args: {'model_tag': '<pinned-qwen-checkpoint>', 'host': '0.0.0.0', 'port': 18092, 'model': '<pinned-qwen-checkpoint>', 'dtype': 'half', 'max_model_len': 3072, 'enforce_eager': True, 'served_model_name': ['qwen-local'], 'generation_config': 'vllm', 'gpu_memory_utilization': 0.56, 'kv_cache_memory_bytes': 268435456, 'enable_prefix_caching': False, 'max_num_batched_tokens': 512, 'max_num_seqs': 4, 'enable_chunked_prefill': True}
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:31 [arg_utils.py:486] HF_HUB_OFFLINE is True, replace model_id [<pinned-qwen-checkpoint>] to model_path [<pinned-qwen-checkpoint>]
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:37 [__init__.py:742] Resolved architecture: Qwen2ForCausalLM
+[1;36m(APIServer pid=48621)[0;0m `torch_dtype` is deprecated! Use `dtype` instead!
+[1;36m(APIServer pid=48621)[0;0m WARNING 12-05 22:29:37 [__init__.py:2767] Casting torch.bfloat16 to torch.float16.
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:37 [__init__.py:1815] Using max model len 3072
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:37 [scheduler.py:222] Chunked prefill is enabled with max_num_batched_tokens=512.
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:37 [__init__.py:3400] Cudagraph is disabled under eager mode
+INFO 12-05 22:29:39 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:41 [core.py:654] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:41 [core.py:76] Initializing a V1 LLM engine (v0.10.2) with config: model='<pinned-qwen-checkpoint>', speculative_config=None, tokenizer='<pinned-qwen-checkpoint>', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=3072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=qwen-local, enable_prefix_caching=False, chunked_prefill_enabled=True, use_async_output_proc=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"pass_config":{},"max_capture_size":0,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=48920)[0;0m WARNING 12-05 22:29:41 [interface.py:391] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+[W1205 22:29:42.581605398 ProcessGroupNCCL.cpp:981] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:42 [parallel_state.py:1165] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=48920)[0;0m WARNING 12-05 22:29:42 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:42 [gpu_model_runner.py:2338] Starting to load model <pinned-qwen-checkpoint>...
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:42 [gpu_model_runner.py:2370] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:43 [cuda.py:362] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=48920)[0;0m
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[1;36m(EngineCore_DP0 pid=48920)[0;0m
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:11<00:00, 11.03s/it]
+[1;36m(EngineCore_DP0 pid=48920)[0;0m
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:11<00:00, 11.03s/it]
+[1;36m(EngineCore_DP0 pid=48920)[0;0m
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:54 [default_loader.py:268] Loading weights took 11.12 seconds
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:54 [gpu_model_runner.py:2392] Model loading took 0.9277 GiB and 11.253740 seconds
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:55 [gpu_worker.py:251] Initial free memory 6.9208984375 GiB, reserved 0.25GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:55 [kv_cache_utils.py:864] GPU KV cache size: 21,840 tokens
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:55 [kv_cache_utils.py:868] Maximum concurrency for 3,072 tokens per request: 7.11x
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:55 [core.py:218] init engine (profile, create kv cache, warmup model) took 0.86 seconds
+[1;36m(EngineCore_DP0 pid=48920)[0;0m INFO 12-05 22:29:55 [__init__.py:3400] Cudagraph is disabled under eager mode
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:56 [loggers.py:142] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 1365
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:56 [async_llm.py:180] Torch profiler disabled. AsyncLLM CPU traces will not be collected.
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:56 [api_server.py:1692] Supported_tasks: ['generate']
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:56 [api_server.py:1971] Starting vLLM API server 0 on http://0.0.0.0:18092
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:56 [launcher.py:36] Available routes are:
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:56 [launcher.py:44] Route: /openapi.json, Methods: HEAD, GET
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:56 [launcher.py:44] Route: /docs, Methods: HEAD, GET
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:56 [launcher.py:44] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:56 [launcher.py:44] Route: /redoc, Methods: HEAD, GET
+[1;36m(APIServer pid=48621)[0;0m INFO 12-05 22:29:56 [launcher.py:44] Route: /metrics, Methods: GET
+[1;36m(APIServer pid=48621)[0;0m INFO:     Started server process [48621]
+[1;36m(APIServer pid=48621)[0;0m INFO:     Waiting for application startup.
+[1;36m(APIServer pid=48621)[0;0m INFO:     Application startup complete.
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58838 - "GET /health HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58844 - "GET /v1/models HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     172.18.0.4:55954 - "GET /metrics HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58856 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(EngineCore_DP0 pid=48920)[0;0m WARNING 12-05 22:29:57 [cudagraph_dispatcher.py:102] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58858 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58862 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58870 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58874 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58882 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58890 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58894 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58898 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58906 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58916 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58924 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58932 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58944 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58950 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58954 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58956 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58964 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58980 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58992 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:58996 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:59004 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:59006 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:59014 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:59028 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:59036 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:59052 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:59066 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55288 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55302 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55310 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55322 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55328 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55342 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55356 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55368 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     172.18.0.4:55954 - "GET /metrics HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55378 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55388 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55394 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55406 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55412 - "POST /v1/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=48621)[0;0m INFO:     127.0.0.1:55416 - "POST /v1/completions HTTP/1.1" 200 OK

@@ -1,0 +1,45 @@
+curl: (22) The requested URL returned error: 403
+In file included from /tmp/modelserve-v02-1000/python-include/usr/include/python3.12/Python.h:12,
+                 from /tmp/tmpjyrn0svk/cuda_utils.c:5:
+/tmp/modelserve-v02-1000/python-include/usr/include/python3.12/pyconfig.h:3:12: fatal error: x86_64-linux-gnu/python3.12/pyconfig.h: No such file or directory
+    3 | #  include <x86_64-linux-gnu/python3.12/pyconfig.h>
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<repo>/scripts/rmsnorm_triton.py", line 69, in <module>
+    main()
+  File "<repo>/scripts/rmsnorm_triton.py", line 56, in main
+    triton_call()
+  File "<repo>/scripts/rmsnorm_triton.py", line 54, in triton_call
+    rmsnorm[(rows,)](value, weight, output, width, triton.next_power_of_2(width), eps)
+  File "/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/runtime/jit.py", line 390, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/runtime/jit.py", line 551, in run
+    device = driver.active.get_current_device()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/runtime/driver.py", line 30, in __getattr__
+    return getattr(self._initialize_obj(), name)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/runtime/driver.py", line 26, in _initialize_obj
+    self._obj = self._init_fn()
+                ^^^^^^^^^^^^^^^
+  File "/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/runtime/driver.py", line 12, in _create_driver
+    return active_drivers[0]()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/backends/nvidia/driver.py", line 715, in __init__
+    self.utils = CudaUtils()  # TODO: make static
+                 ^^^^^^^^^^^
+  File "/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/backends/nvidia/driver.py", line 62, in __init__
+    mod = compile_module_from_src(
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/runtime/build.py", line 88, in compile_module_from_src
+    so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/runtime/build.py", line 51, in _build
+    subprocess.check_call(cc_cmd, stdout=subprocess.DEVNULL)
+  File "/usr/lib/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/usr/bin/gcc', '/tmp/tmpjyrn0svk/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmpjyrn0svk/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-lcuda', '-L/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/usr/lib/wsl/lib', '-I/tmp/modelserve-v02-1000/vllm/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/tmpjyrn0svk', '-I/usr/include/python3.12']' returned non-zero exit status 1.

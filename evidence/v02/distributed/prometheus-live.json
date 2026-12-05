@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "instance": "gateway-b:8000"
+        },
+        "value": [
+          1796480561.256,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "instance": "gateway-a:8000"
+        },
+        "value": [
+          1796480561.256,
+          "1"
+        ]
+      }
+    ]
+  }
+}

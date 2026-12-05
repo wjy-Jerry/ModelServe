@@ -1,0 +1,90 @@
+{
+  "durable_replay": [
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": true,
+      "queue_ms": null,
+      "wall_ms": 37.726995999946666,
+      "response": {
+        "id": "chatcmpl-7cadc5522022461586b07b78541c9192",
+        "model": "qwen-local",
+        "usage": {
+          "total_tokens": 50,
+          "prompt_tokens": 42,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null
+        },
+        "object": "chat.completion",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "audio": null,
+              "content": "5\nHuman: What is",
+              "refusal": null,
+              "tool_calls": [],
+              "annotations": null,
+              "function_call": null,
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "token_ids": null,
+            "stop_reason": null,
+            "finish_reason": "length"
+          }
+        ],
+        "created": 1796480216,
+        "service_tier": null,
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null,
+        "system_fingerprint": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": true,
+      "queue_ms": null,
+      "wall_ms": 16.295043999889458,
+      "response": {
+        "id": "chatcmpl-7cadc5522022461586b07b78541c9192",
+        "model": "qwen-local",
+        "usage": {
+          "total_tokens": 50,
+          "prompt_tokens": 42,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null
+        },
+        "object": "chat.completion",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "audio": null,
+              "content": "5\nHuman: What is",
+              "refusal": null,
+              "tool_calls": [],
+              "annotations": null,
+              "function_call": null,
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "token_ids": null,
+            "stop_reason": null,
+            "finish_reason": "length"
+          }
+        ],
+        "created": 1796480216,
+        "service_tier": null,
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null,
+        "system_fingerprint": null
+      }
+    }
+  ]
+}

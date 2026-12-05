@@ -1,0 +1,2642 @@
+{
+  "results": [
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.502",
+      "wall_ms": 123.30880299987257,
+      "response": {
+        "id": "chatcmpl-fb2470d6d2a04c8688028427a7400965",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.842",
+      "wall_ms": 183.91259400004856,
+      "response": {
+        "id": "chatcmpl-4b503bcd05914eea99cb9322a6cf87d1",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.316",
+      "wall_ms": 121.57829799980391,
+      "response": {
+        "id": "chatcmpl-9a5dd44c1b42488bb3fe9a4c4cf69644",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.653",
+      "wall_ms": 122.01536500015209,
+      "response": {
+        "id": "chatcmpl-a5b4b2b5904b43e89be60abf648bc0af",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.468",
+      "wall_ms": 78.03106800020032,
+      "response": {
+        "id": "chatcmpl-a0fa22ff98894f3c972da99e1f2e2707",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.432",
+      "wall_ms": 42.26010499996846,
+      "response": {
+        "id": "chatcmpl-6bb86d60e38e4a749ac9f032b61f2f0e",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.312",
+      "wall_ms": 48.805510999955004,
+      "response": {
+        "id": "chatcmpl-beef2b8f82a849a1b1a6e8c595908dee",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.340",
+      "wall_ms": 53.23658199995407,
+      "response": {
+        "id": "chatcmpl-44a06d0dc8044cfbbb481349c5c106ae",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.501",
+      "wall_ms": 59.643835999850126,
+      "response": {
+        "id": "chatcmpl-ae4a9065545e4c758790559ccc4b3ab1",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.501",
+      "wall_ms": 41.76152299987734,
+      "response": {
+        "id": "chatcmpl-0b1ec5af2178485582a39d7dd9414339",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.367",
+      "wall_ms": 48.21627299997999,
+      "response": {
+        "id": "chatcmpl-ae477c4a40a2444eb0c4f32690bb5c84",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.341",
+      "wall_ms": 55.97355999998399,
+      "response": {
+        "id": "chatcmpl-9987ba2f4650446492acbb4f85e183ba",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.516",
+      "wall_ms": 48.82309100003113,
+      "response": {
+        "id": "chatcmpl-5fd2eabdef2e4fb786f0facf830f6c0c",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.392",
+      "wall_ms": 50.780580999798985,
+      "response": {
+        "id": "chatcmpl-86ca248bf2d847d9928499a7818c818f",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.409",
+      "wall_ms": 55.86644499999238,
+      "response": {
+        "id": "chatcmpl-fa1266db0d604430b529dc696362c6e7",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.299",
+      "wall_ms": 53.69676499958587,
+      "response": {
+        "id": "chatcmpl-347bd5af48f6403dad06dee015a46ebd",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.509",
+      "wall_ms": 48.2764559997122,
+      "response": {
+        "id": "chatcmpl-14280883c86145319452b50895b4ee9f",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.356",
+      "wall_ms": 48.492133999843645,
+      "response": {
+        "id": "chatcmpl-0802d631211a46f8a7bbb632b47249a3",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.452",
+      "wall_ms": 37.649023000085435,
+      "response": {
+        "id": "chatcmpl-b1ceacab547343d3a8f91331aaea1856",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.360",
+      "wall_ms": 58.465154000259645,
+      "response": {
+        "id": "chatcmpl-905f938fa6b44c0a8ee1d709b5a451bc",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.383",
+      "wall_ms": 53.81371199973728,
+      "response": {
+        "id": "chatcmpl-4868bdf51eb24722bb24e2ec2841e5e3",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.412",
+      "wall_ms": 49.332423000123526,
+      "response": {
+        "id": "chatcmpl-dd82bc8bad304e3fa5c7990eb31f0e76",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.307",
+      "wall_ms": 54.97239800024545,
+      "response": {
+        "id": "chatcmpl-87322c8c95a448d78f8416dcd9935892",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.426",
+      "wall_ms": 43.91215299983742,
+      "response": {
+        "id": "chatcmpl-19ddb1a5e0fb4dba8b345fc4627dd93c",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.500",
+      "wall_ms": 50.106392999623495,
+      "response": {
+        "id": "chatcmpl-fa52eab899524a6288d753d36800b85e",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.420",
+      "wall_ms": 46.62213799974779,
+      "response": {
+        "id": "chatcmpl-ec22e71de5294616b093c9f2686ec666",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.413",
+      "wall_ms": 39.94876299975658,
+      "response": {
+        "id": "chatcmpl-c8d0647c943b4dd78430e784cf95d5e6",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.407",
+      "wall_ms": 56.3439410002502,
+      "response": {
+        "id": "chatcmpl-c0f664878bf448e3beaf266164371d47",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.415",
+      "wall_ms": 42.92272399970898,
+      "response": {
+        "id": "chatcmpl-aeaaf8cc915e4855b63b9f8fe2370c14",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.437",
+      "wall_ms": 44.888406000154646,
+      "response": {
+        "id": "chatcmpl-3fd9f13e1a5c4abd8ba17a9f39541d17",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.398",
+      "wall_ms": 58.07338099975823,
+      "response": {
+        "id": "chatcmpl-71fa39c540b94ae58e7c69752fe64313",
+        "object": "chat.completion",
+        "created": 1796480222,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.503",
+      "wall_ms": 44.744096000158606,
+      "response": {
+        "id": "chatcmpl-020715bae3364138bb2a60ece00a3d7f",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.386",
+      "wall_ms": 43.22816700005205,
+      "response": {
+        "id": "chatcmpl-f7a11dbb991f4b21aec474c8b9ab8e3e",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.406",
+      "wall_ms": 58.983859999898414,
+      "response": {
+        "id": "chatcmpl-9c1b4623c09a46cda435093a4261f2e8",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.453",
+      "wall_ms": 51.795673000015086,
+      "response": {
+        "id": "chatcmpl-2d38016aae1444beb218ce7aae034ebb",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.388",
+      "wall_ms": 45.257522000156314,
+      "response": {
+        "id": "chatcmpl-5675a1680a5e4d9ea6b6d312f4dec603",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.459",
+      "wall_ms": 54.777089999788586,
+      "response": {
+        "id": "chatcmpl-55c01153593e4418bf8fbaab5444ebbb",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.371",
+      "wall_ms": 45.98610399989411,
+      "response": {
+        "id": "chatcmpl-a7ac7232691d491d8ac609b17ba891c2",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.446",
+      "wall_ms": 46.89669999970647,
+      "response": {
+        "id": "chatcmpl-998e3d8a7be848ba92e21a97d58c585a",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.357",
+      "wall_ms": 37.775774000238016,
+      "response": {
+        "id": "chatcmpl-9c57073259cf41bf9b87a1b3b58bf20e",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.466",
+      "wall_ms": 42.35083000003215,
+      "response": {
+        "id": "chatcmpl-d9908eb27e1a43bf8bbcd0f04b33d31f",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.714",
+      "wall_ms": 37.050318000183324,
+      "response": {
+        "id": "chatcmpl-0d7a9c12eef04b58a79a455199bd4ced",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.441",
+      "wall_ms": 48.77861799968741,
+      "response": {
+        "id": "chatcmpl-f2e4230119984b7fae016ad8135ac682",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.435",
+      "wall_ms": 43.157754999811004,
+      "response": {
+        "id": "chatcmpl-f2f4c640863541838d42719416612981",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.283",
+      "wall_ms": 47.62712299998384,
+      "response": {
+        "id": "chatcmpl-3750b1c2103d40ae978e06e9f7d86253",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.440",
+      "wall_ms": 59.89430700037701,
+      "response": {
+        "id": "chatcmpl-4b9426603a7b41c5bd2f1c35183f0408",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.391",
+      "wall_ms": 55.12189599994599,
+      "response": {
+        "id": "chatcmpl-b6a2ac4d5822463a8354a8750090883b",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.451",
+      "wall_ms": 61.65890300007959,
+      "response": {
+        "id": "chatcmpl-6e1b99c96d81487ca46834d890da97e8",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.353",
+      "wall_ms": 46.861987999818666,
+      "response": {
+        "id": "chatcmpl-90466f78a0e844fabf88639742b4e301",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.423",
+      "wall_ms": 49.21768499980317,
+      "response": {
+        "id": "chatcmpl-3d55ed632be143d1b5f3d4caa58f7a5a",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.425",
+      "wall_ms": 39.72004699971876,
+      "response": {
+        "id": "chatcmpl-0e02073d53db44c4a24946fb764d3130",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.382",
+      "wall_ms": 40.080579000004946,
+      "response": {
+        "id": "chatcmpl-0c23f57ab81e42edb9ffe9d45298e63f",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.474",
+      "wall_ms": 37.28859200009538,
+      "response": {
+        "id": "chatcmpl-591f81610951421796fcc7a1cce891b2",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "1.888",
+      "wall_ms": 49.646031000065705,
+      "response": {
+        "id": "chatcmpl-d1c98b5f97dc40a8806f437c2858feb3",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.347",
+      "wall_ms": 62.09306100026879,
+      "response": {
+        "id": "chatcmpl-6b7dc32fd000484e91098b31aaddc423",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.352",
+      "wall_ms": 39.94703099988328,
+      "response": {
+        "id": "chatcmpl-9cf44cead68f4e18a849289ce0e1b7cc",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.732",
+      "wall_ms": 44.066625999676035,
+      "response": {
+        "id": "chatcmpl-c39603b7a9084c7d9f0e872bbb869446",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.457",
+      "wall_ms": 38.21383800004696,
+      "response": {
+        "id": "chatcmpl-5fbff71a46f44e87bd807ac69df4d381",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.326",
+      "wall_ms": 50.24133500000971,
+      "response": {
+        "id": "chatcmpl-9d2b9094176c4dc3987915dd51440e9b",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.720",
+      "wall_ms": 44.03506400012702,
+      "response": {
+        "id": "chatcmpl-076adbae1be14f3ab6616de13e9831e8",
+        "object": "chat.completion",
+        "created": 1796480223,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 43,
+          "completion_tokens": 1,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 429,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 15.060876999996253,
+      "response": {
+        "error": {
+          "message": "Request rate limit exceeded",
+          "type": "modelserve_error",
+          "code": "429"
+        }
+      }
+    },
+    {
+      "status": 429,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 15.502124999784428,
+      "response": {
+        "error": {
+          "message": "Request rate limit exceeded",
+          "type": "modelserve_error",
+          "code": "429"
+        }
+      }
+    },
+    {
+      "status": 429,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 16.03301700015436,
+      "response": {
+        "error": {
+          "message": "Request rate limit exceeded",
+          "type": "modelserve_error",
+          "code": "429"
+        }
+      }
+    },
+    {
+      "status": 429,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 14.34053999992102,
+      "response": {
+        "error": {
+          "message": "Request rate limit exceeded",
+          "type": "modelserve_error",
+          "code": "429"
+        }
+      }
+    }
+  ],
+  "allowed": 60,
+  "rejected": 4
+}

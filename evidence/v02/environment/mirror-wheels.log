@@ -1,0 +1,23 @@
+vllm-0.10.2-cp38-abi3-manylinux1_x86_64.whl 436413211
+torch-2.8.0-cp312-cp312-manylinux_2_28_x86_64.whl 887913624
+nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl 706758467
+nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl 594346921
+nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl 193118695
+nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl 267506905
+nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl 288216466
+nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl 287193691
+nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl 322364134
+nvidia-cufft-cu12 2 verified metadata mirror URLs
+nvidia-cusparse-cu12 2 verified metadata mirror URLs
+vllm 2 verified metadata mirror URLs
+nvidia-nccl-cu12 2 verified metadata mirror URLs
+nvidia-cusolver-cu12 2 verified metadata mirror URLs
+nvidia-cusparselt-cu12 2 verified metadata mirror URLs
+nvidia-cublas-cu12 2 verified metadata mirror URLs
+nvidia-cudnn-cu12 2 verified metadata mirror URLs
+torch 2 verified metadata mirror URLs
+verified vllm-0.10.2-cp38-abi3-manylinux1_x86_64.whl
+verified torch-2.8.0-cp312-cp312-manylinux_2_28_x86_64.whl
+verified nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl
+verified nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl
+verified nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl

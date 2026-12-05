@@ -1,0 +1,4 @@
+# Preserve the bytes used in the v0.2 workload and dataset digests.
+eval/quality-v02.jsonl text eol=lf
+evidence/v02/benchmark/workload.json -text
+evidence/v02/benchmark/*.log -text

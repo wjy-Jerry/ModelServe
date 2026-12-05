@@ -1,0 +1,32 @@
+{
+  "runtime": "Grafana Windows native, Prometheus WSL container",
+  "targets": [
+    {
+      "metric": {
+        "instance": "gateway-b:8000"
+      },
+      "value": [
+        1796480561.325,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "instance": "gateway-a:8000"
+      },
+      "value": [
+        1796480561.325,
+        "1"
+      ]
+    }
+  ],
+  "panels": [
+    "Request rate by instance and outcome",
+    "P95 gateway wait by instance",
+    "Gateway admissions and waiting",
+    "Tokens by instance and direction",
+    "vLLM running and waiting",
+    "vLLM KV-cache utilization"
+  ],
+  "uid": "modelserve-v02"
+}

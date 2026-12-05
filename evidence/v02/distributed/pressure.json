@@ -1,0 +1,287 @@
+{
+  "results": [
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "2257.326",
+      "wall_ms": 4711.770185000205
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 462.6145610000094
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.439",
+      "wall_ms": 2619.70075499994
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5436.991243000193
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5357.679984000242
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5359.527355999944
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5468.576653000127
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5415.35365999971
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.539",
+      "wall_ms": 2636.1423429998467
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5398.620524999842
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5471.525166999982
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5391.475958000228
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5453.944418999981
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "4325.979",
+      "wall_ms": 6692.250320999847
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "4282.231",
+      "wall_ms": 6667.995972000426
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 482.9599390000112
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 493.4483850001925
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "2260.031",
+      "wall_ms": 4710.104325999964
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 512.5917540003684
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5404.149419000078
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5456.257552999887
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5342.088285000045
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 483.26468999994177
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5335.810369999763
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5443.0746230000295
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "3.593",
+      "wall_ms": 2637.0775119999053
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "4276.500",
+      "wall_ms": 6665.634595000029
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.508",
+      "wall_ms": 2625.9856669998953
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "2245.378",
+      "wall_ms": 4656.0505829997965
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 468.1783880000694
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "2290.622",
+      "wall_ms": 4697.254064999925
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5416.597083999932
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5449.37948300003
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5387.383065999984
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5432.859881999775
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5402.245773999766
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 495.26220799998555
+    },
+    {
+      "status": 503,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 497.35125300003347
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "4245.341",
+      "wall_ms": 6651.479162999749
+    },
+    {
+      "status": 504,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 5391.672382000252
+    }
+  ],
+  "successful": 12,
+  "rejected_full": 8,
+  "timed_out_waiting": 20
+}

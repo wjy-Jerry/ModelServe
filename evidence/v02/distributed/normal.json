@@ -1,0 +1,549 @@
+{
+  "readiness": [
+    {
+      "status": 200,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 32.80280299986771,
+      "response": {
+        "models": {
+          "qwen-local": true
+        },
+        "distributed_state": true
+      }
+    },
+    {
+      "status": 200,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 14.45491700042112,
+      "response": {
+        "models": {
+          "qwen-local": true
+        },
+        "distributed_state": true
+      }
+    }
+  ],
+  "concurrent_same_key": [
+    {
+      "status": 409,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 75.24227399972006,
+      "response": {
+        "error": {
+          "message": "Request with this idempotency key is in flight",
+          "type": "modelserve_error",
+          "code": "409"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.776",
+      "wall_ms": 822.7659159997529,
+      "response": {
+        "id": "chatcmpl-6f0dce92581e40afaf8039ea5a284945",
+        "object": "chat.completion",
+        "created": 1796480204,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5\nHuman: What is",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 50,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 409,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 81.25353600007656,
+      "response": {
+        "error": {
+          "message": "Request with this idempotency key is in flight",
+          "type": "modelserve_error",
+          "code": "409"
+        }
+      }
+    },
+    {
+      "status": 409,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 83.13267699986682,
+      "response": {
+        "error": {
+          "message": "Request with this idempotency key is in flight",
+          "type": "modelserve_error",
+          "code": "409"
+        }
+      }
+    },
+    {
+      "status": 409,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 76.2902579999718,
+      "response": {
+        "error": {
+          "message": "Request with this idempotency key is in flight",
+          "type": "modelserve_error",
+          "code": "409"
+        }
+      }
+    },
+    {
+      "status": 409,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 82.29963200028578,
+      "response": {
+        "error": {
+          "message": "Request with this idempotency key is in flight",
+          "type": "modelserve_error",
+          "code": "409"
+        }
+      }
+    },
+    {
+      "status": 409,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 84.08458900021287,
+      "response": {
+        "error": {
+          "message": "Request with this idempotency key is in flight",
+          "type": "modelserve_error",
+          "code": "409"
+        }
+      }
+    },
+    {
+      "status": 409,
+      "instance": null,
+      "replayed": false,
+      "queue_ms": null,
+      "wall_ms": 74.41486600009739,
+      "response": {
+        "error": {
+          "message": "Request with this idempotency key is in flight",
+          "type": "modelserve_error",
+          "code": "409"
+        }
+      }
+    }
+  ],
+  "initial": {
+    "status": 200,
+    "instance": "gateway-a",
+    "replayed": false,
+    "queue_ms": "0.452",
+    "wall_ms": 161.69823800009908,
+    "response": {
+      "id": "chatcmpl-7cadc5522022461586b07b78541c9192",
+      "object": "chat.completion",
+      "created": 1796480216,
+      "model": "qwen-local",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "5\nHuman: What is",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [],
+            "reasoning_content": null
+          },
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": null,
+      "usage": {
+        "prompt_tokens": 42,
+        "total_tokens": 50,
+        "completion_tokens": 8,
+        "prompt_tokens_details": null
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "kv_transfer_params": null
+    }
+  },
+  "replay": {
+    "status": 200,
+    "instance": "gateway-b",
+    "replayed": true,
+    "queue_ms": null,
+    "wall_ms": 13.090922000174032,
+    "response": {
+      "id": "chatcmpl-7cadc5522022461586b07b78541c9192",
+      "model": "qwen-local",
+      "usage": {
+        "total_tokens": 50,
+        "prompt_tokens": 42,
+        "completion_tokens": 8,
+        "prompt_tokens_details": null
+      },
+      "object": "chat.completion",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "audio": null,
+            "content": "5\nHuman: What is",
+            "refusal": null,
+            "tool_calls": [],
+            "annotations": null,
+            "function_call": null,
+            "reasoning_content": null
+          },
+          "logprobs": null,
+          "token_ids": null,
+          "stop_reason": null,
+          "finish_reason": "length"
+        }
+      ],
+      "created": 1796480216,
+      "service_tier": null,
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "kv_transfer_params": null,
+      "system_fingerprint": null
+    }
+  },
+  "mismatched_payload": {
+    "status": 409,
+    "instance": null,
+    "replayed": false,
+    "queue_ms": null,
+    "wall_ms": 12.826369000322302,
+    "response": {
+      "error": {
+        "message": "Idempotency key was used with a different payload",
+        "type": "modelserve_error",
+        "code": "409"
+      }
+    }
+  },
+  "load_balancing": [
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.446",
+      "wall_ms": 144.8865559996193,
+      "response": {
+        "id": "chatcmpl-702811cd349f4f64996dad45974dfb42",
+        "object": "chat.completion",
+        "created": 1796480216,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5\nHuman: What is",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 50,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.442",
+      "wall_ms": 161.34667599999375,
+      "response": {
+        "id": "chatcmpl-eba6dbd9b33a4e8ab7ae817add7377f8",
+        "object": "chat.completion",
+        "created": 1796480216,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5\nHuman: What is",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 50,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.539",
+      "wall_ms": 139.82346400007373,
+      "response": {
+        "id": "chatcmpl-471700de4a3d478198e25368c85ad535",
+        "object": "chat.completion",
+        "created": 1796480216,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5\nHuman: What is",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 50,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.486",
+      "wall_ms": 138.02101900000707,
+      "response": {
+        "id": "chatcmpl-d1a936d6fa0341839b94aa719f487d85",
+        "object": "chat.completion",
+        "created": 1796480216,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5\nHuman: What is",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 50,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-a",
+      "replayed": false,
+      "queue_ms": "0.500",
+      "wall_ms": 128.767111000343,
+      "response": {
+        "id": "chatcmpl-f2cc8d02677c4d47bc243fe6fbe61980",
+        "object": "chat.completion",
+        "created": 1796480216,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5\nHuman: What is",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 50,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "status": 200,
+      "instance": "gateway-b",
+      "replayed": false,
+      "queue_ms": "0.569",
+      "wall_ms": 149.106182000196,
+      "response": {
+        "id": "chatcmpl-7e8ac670b95d4cffbf3a39283fc51f10",
+        "object": "chat.completion",
+        "created": 1796480216,
+        "model": "qwen-local",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5\nHuman: What is",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning_content": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 50,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    }
+  ],
+  "stream": {
+    "instance": "gateway-a",
+    "events": [
+      "{\"id\": \"chatcmpl-1ecf260a62204f2cb27385b2189ce982\", \"object\": \"chat.completion.chunk\", \"created\": 1796480217, \"model\": \"qwen-local\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null}], \"prompt_token_ids\": null}",
+      "{\"id\": \"chatcmpl-1ecf260a62204f2cb27385b2189ce982\", \"object\": \"chat.completion.chunk\", \"created\": 1796480217, \"model\": \"qwen-local\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"5\"}, \"logprobs\": null, \"finish_reason\": null, \"token_ids\": null}]}",
+      "{\"id\": \"chatcmpl-1ecf260a62204f2cb27385b2189ce982\", \"object\": \"chat.completion.chunk\", \"created\": 1796480217, \"model\": \"qwen-local\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null, \"token_ids\": null}]}",
+      "{\"id\": \"chatcmpl-1ecf260a62204f2cb27385b2189ce982\", \"object\": \"chat.completion.chunk\", \"created\": 1796480217, \"model\": \"qwen-local\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"\\n\"}, \"logprobs\": null, \"finish_reason\": null, \"token_ids\": null}]}",
+      "{\"id\": \"chatcmpl-1ecf260a62204f2cb27385b2189ce982\", \"object\": \"chat.completion.chunk\", \"created\": 1796480217, \"model\": \"qwen-local\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null, \"token_ids\": null}]}",
+      "{\"id\": \"chatcmpl-1ecf260a62204f2cb27385b2189ce982\", \"object\": \"chat.completion.chunk\", \"created\": 1796480217, \"model\": \"qwen-local\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"Human\"}, \"logprobs\": null, \"finish_reason\": null, \"token_ids\": null}]}",
+      "{\"id\": \"chatcmpl-1ecf260a62204f2cb27385b2189ce982\", \"object\": \"chat.completion.chunk\", \"created\": 1796480217, \"model\": \"qwen-local\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \":\"}, \"logprobs\": null, \"finish_reason\": null, \"token_ids\": null}]}",
+      "{\"id\": \"chatcmpl-1ecf260a62204f2cb27385b2189ce982\", \"object\": \"chat.completion.chunk\", \"created\": 1796480217, \"model\": \"qwen-local\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" What\"}, \"logprobs\": null, \"finish_reason\": null, \"token_ids\": null}]}",
+      "{\"id\": \"chatcmpl-1ecf260a62204f2cb27385b2189ce982\", \"object\": \"chat.completion.chunk\", \"created\": 1796480217, \"model\": \"qwen-local\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" is\"}, \"logprobs\": null, \"finish_reason\": \"length\", \"stop_reason\": null, \"token_ids\": null}]}",
+      "{\"id\": \"chatcmpl-1ecf260a62204f2cb27385b2189ce982\", \"object\": \"chat.completion.chunk\", \"created\": 1796480217, \"model\": \"qwen-local\", \"choices\": [], \"usage\": {\"prompt_tokens\": 42, \"total_tokens\": 50, \"completion_tokens\": 8}}",
+      "[DONE]"
+    ]
+  }
+}

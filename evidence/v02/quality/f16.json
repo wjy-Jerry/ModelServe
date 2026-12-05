@@ -1,0 +1,2778 @@
+{
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775/f16",
+  "dataset_sha256": "496ed1b83f8d8e2c108dfe4aa5dfdf3b258fb43e7e07c7b2ecaeb30766e4da9b",
+  "generation": {
+    "max_tokens": 96,
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 123,
+    "cache_prompt": false
+  },
+  "scores": {
+    "instructions": {
+      "match": 4,
+      "different_answer": 8
+    },
+    "math": {
+      "different_answer": 11,
+      "match": 1
+    },
+    "knowledge": {
+      "match": 7,
+      "different_answer": 5
+    },
+    "json": {
+      "malformed_json": 10,
+      "different_json": 1,
+      "match": 1
+    },
+    "tools": {
+      "malformed_json": 12
+    }
+  },
+  "observations": [
+    {
+      "id": "instructions-01",
+      "category": "instructions",
+      "prompt": "Reply with exactly the uppercase word CUDA.",
+      "expected": "CUDA",
+      "submitted_prompt": "Reply with exactly the uppercase word CUDA.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "CUDA"
+            }
+          }
+        ],
+        "created": 1796477614,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 37,
+          "total_tokens": 39,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-bUNpu0Hb18m4ucv94oYGE5LUgMdtPV7A",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 37,
+          "prompt_ms": 11.426,
+          "prompt_per_token_ms": 0.3088108108108108,
+          "prompt_per_second": 3238.228601435323,
+          "predicted_n": 2,
+          "predicted_ms": 7.032,
+          "predicted_per_token_ms": 7.032,
+          "predicted_per_second": 142.2070534698521
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "instructions-02",
+      "category": "instructions",
+      "prompt": "Return the letters xyz in reverse order. Output lowercase only.",
+      "expected": "zyx",
+      "submitted_prompt": "Return the letters xyz in reverse order. Output lowercase only.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "xyz"
+            }
+          }
+        ],
+        "created": 1796477614,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 41,
+          "total_tokens": 43,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-fW0X5P6E4T0yCtSXq4AKTNR9OO4QXRZO",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 41,
+          "prompt_ms": 10.344,
+          "prompt_per_token_ms": 0.25229268292682927,
+          "prompt_per_second": 3963.650425367363,
+          "predicted_n": 2,
+          "predicted_ms": 6.967,
+          "predicted_per_token_ms": 6.967,
+          "predicted_per_second": 143.53380221042056
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "instructions-03",
+      "category": "instructions",
+      "prompt": "Reply with exactly the word one, followed by a hyphen, followed by two.",
+      "expected": "one-two",
+      "submitted_prompt": "Reply with exactly the word one, followed by a hyphen, followed by two.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "One"
+            }
+          }
+        ],
+        "created": 1796477614,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 46,
+          "total_tokens": 48,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-U0MlYw07jpWydjH9wS87XiiE7sipJjX6",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 46,
+          "prompt_ms": 19.083,
+          "prompt_per_token_ms": 0.4148478260869565,
+          "prompt_per_second": 2410.522454540691,
+          "predicted_n": 2,
+          "predicted_ms": 6.781,
+          "predicted_per_token_ms": 6.781,
+          "predicted_per_second": 147.4708745022858
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "instructions-04",
+      "category": "instructions",
+      "prompt": "Return the first letter of London, in lowercase. No other text.",
+      "expected": "l",
+      "submitted_prompt": "Return the first letter of London, in lowercase. No other text.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "London"
+            }
+          }
+        ],
+        "created": 1796477614,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 43,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-w22JwHxkpZEM2TCCTWmMTWhSf7U9MFp2",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 43,
+          "prompt_ms": 11.231,
+          "prompt_per_token_ms": 0.2611860465116279,
+          "prompt_per_second": 3828.6884516071586,
+          "predicted_n": 2,
+          "predicted_ms": 7.01,
+          "predicted_per_token_ms": 7.01,
+          "predicted_per_second": 142.65335235378032
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "instructions-05",
+      "category": "instructions",
+      "prompt": "Reply with exactly these three comma-separated values, including the spaces: red, blue, green",
+      "expected": "red, blue, green",
+      "submitted_prompt": "Reply with exactly these three comma-separated values, including the spaces: red, blue, green",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "red, blue, green"
+            }
+          }
+        ],
+        "created": 1796477614,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 47,
+          "total_tokens": 53,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-VVLQUHEsKEFxQdPN23UtPBMcCmcI7pWA",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 47,
+          "prompt_ms": 11.12,
+          "prompt_per_token_ms": 0.23659574468085104,
+          "prompt_per_second": 4226.618705035972,
+          "predicted_n": 6,
+          "predicted_ms": 28.811,
+          "predicted_per_token_ms": 5.7622,
+          "predicted_per_second": 173.5448266287182
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "instructions-06",
+      "category": "instructions",
+      "prompt": "Write the English word dog twice, without spaces or punctuation.",
+      "expected": "dogdog",
+      "submitted_prompt": "Write the English word dog twice, without spaces or punctuation.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "dogdog"
+            }
+          }
+        ],
+        "created": 1796477614,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 41,
+          "total_tokens": 44,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-TiNIxV9eWaYLwllN68S6CG4RUHddUiUG",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 41,
+          "prompt_ms": 11.042,
+          "prompt_per_token_ms": 0.2693170731707317,
+          "prompt_per_second": 3713.095453722152,
+          "predicted_n": 3,
+          "predicted_ms": 12.566,
+          "predicted_per_token_ms": 6.283,
+          "predicted_per_second": 159.15963711602737
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "instructions-07",
+      "category": "instructions",
+      "prompt": "Return only the final letter of the word inference, in lowercase.",
+      "expected": "e",
+      "submitted_prompt": "Return only the final letter of the word inference, in lowercase.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Inference"
+            }
+          }
+        ],
+        "created": 1796477614,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 42,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-7uWhpPvZKjqtM0h6S5CNxOdpz9aj88gZ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 42,
+          "prompt_ms": 11.731,
+          "prompt_per_token_ms": 0.2793095238095238,
+          "prompt_per_second": 3580.2574375586055,
+          "predicted_n": 3,
+          "predicted_ms": 13.056,
+          "predicted_per_token_ms": 6.528,
+          "predicted_per_second": 153.18627450980392
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "instructions-08",
+      "category": "instructions",
+      "prompt": "Convert AbC to lowercase and return only the converted text.",
+      "expected": "abc",
+      "submitted_prompt": "Convert AbC to lowercase and return only the converted text.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Sure! The string \"AbC\" when converted to lowercase is simply \"abc\"."
+            }
+          }
+        ],
+        "created": 1796477614,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 18,
+          "prompt_tokens": 41,
+          "total_tokens": 59,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-gObL9VSRPbhZn8D6eCMq0L2YaWpcqMU7",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 41,
+          "prompt_ms": 11.699,
+          "prompt_per_token_ms": 0.2853414634146341,
+          "prompt_per_second": 3504.573040430806,
+          "predicted_n": 18,
+          "predicted_ms": 93.793,
+          "predicted_per_token_ms": 5.517235294117647,
+          "predicted_per_second": 181.2501999083087
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "instructions-09",
+      "category": "instructions",
+      "prompt": "Return the string 009 including the leading zeros. No other text.",
+      "expected": "009",
+      "submitted_prompt": "Return the string 009 including the leading zeros. No other text.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The string \"009\" includes only one leading zero and does not include any other text. Therefore, the final answer is:\n\n**\"009\"**"
+            }
+          }
+        ],
+        "created": 1796477615,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 45,
+          "total_tokens": 80,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-mocogfmag1UbjSbPYXC5mFUuK24UPeoZ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 10.918,
+          "prompt_per_token_ms": 0.2426222222222222,
+          "prompt_per_second": 4121.633998900898,
+          "predicted_n": 35,
+          "predicted_ms": 192.312,
+          "predicted_per_token_ms": 5.656235294117647,
+          "predicted_per_second": 176.7960397687092
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "instructions-10",
+      "category": "instructions",
+      "prompt": "Write north and south, separated by exactly one slash and no spaces.",
+      "expected": "north/south",
+      "submitted_prompt": "Write north and south, separated by exactly one slash and no spaces.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "north-south"
+            }
+          }
+        ],
+        "created": 1796477615,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 43,
+          "total_tokens": 47,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-7uimPhoXq39mi6uLiuNzckxWVWFbQM2D",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 43,
+          "prompt_ms": 11.284,
+          "prompt_per_token_ms": 0.2624186046511628,
+          "prompt_per_second": 3810.705423608649,
+          "predicted_n": 4,
+          "predicted_ms": 17.955,
+          "predicted_per_token_ms": 5.984999999999999,
+          "predicted_per_second": 167.08437761069342
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "instructions-11",
+      "category": "instructions",
+      "prompt": "Return exactly: OK!",
+      "expected": "OK!",
+      "submitted_prompt": "Return exactly: OK!",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK! I'm ready to assist you with any questions or tasks you have. If there's anything specific you'd like help with, feel free to ask!"
+            }
+          }
+        ],
+        "created": 1796477615,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 34,
+          "total_tokens": 67,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-FHGc1TTzz6eF6jPc0h1TRv3kvGDd3cwE",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 10.84,
+          "prompt_per_token_ms": 0.31882352941176473,
+          "prompt_per_second": 3136.531365313653,
+          "predicted_n": 33,
+          "predicted_ms": 180.084,
+          "predicted_per_token_ms": 5.627625,
+          "predicted_per_second": 177.69485351280514
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "instructions-12",
+      "category": "instructions",
+      "prompt": "Reverse the order of the two words blue sky. No punctuation.",
+      "expected": "sky blue",
+      "submitted_prompt": "Reverse the order of the two words blue sky. No punctuation.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "sky blue"
+            }
+          }
+        ],
+        "created": 1796477615,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 42,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-vQloeBE78USBPKWU6AzU0Yb9xl3sk3kG",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 42,
+          "prompt_ms": 18.634,
+          "prompt_per_token_ms": 0.44366666666666665,
+          "prompt_per_second": 2253.9444027047334,
+          "predicted_n": 3,
+          "predicted_ms": 12.909,
+          "predicted_per_token_ms": 6.4545,
+          "predicted_per_second": 154.93066852583468
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "math-01",
+      "category": "math",
+      "prompt": "What is 37 + 28? Return only the number.",
+      "expected": "65",
+      "submitted_prompt": "What is 37 + 28? Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "55"
+            }
+          }
+        ],
+        "created": 1796477615,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 44,
+          "total_tokens": 47,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-3EMEkqgTSkMG10h93AoegCBPkiTA954y",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 10.828,
+          "prompt_per_token_ms": 0.24609090909090908,
+          "prompt_per_second": 4063.538973032878,
+          "predicted_n": 3,
+          "predicted_ms": 13.116,
+          "predicted_per_token_ms": 6.558,
+          "predicted_per_second": 152.48551387618176
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "math-02",
+      "category": "math",
+      "prompt": "What is 12 times 7? Return only the number.",
+      "expected": "84",
+      "submitted_prompt": "What is 12 times 7? Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "84"
+            }
+          }
+        ],
+        "created": 1796477615,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 43,
+          "total_tokens": 46,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-A5NCj593nkbHaLuDXF7JzK5UPpAkIxvZ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 43,
+          "prompt_ms": 11.03,
+          "prompt_per_token_ms": 0.25651162790697674,
+          "prompt_per_second": 3898.4587488667275,
+          "predicted_n": 3,
+          "predicted_ms": 12.694,
+          "predicted_per_token_ms": 6.347,
+          "predicted_per_second": 157.5547502757208
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "math-03",
+      "category": "math",
+      "prompt": "What is 99 minus 43? Return only the number.",
+      "expected": "56",
+      "submitted_prompt": "What is 99 minus 43? Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "95"
+            }
+          }
+        ],
+        "created": 1796477615,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 44,
+          "total_tokens": 47,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-e1duTbR91TZ8t3GKL6owHNjsuQB6t0bl",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 10.586,
+          "prompt_per_token_ms": 0.2405909090909091,
+          "prompt_per_second": 4156.433024749669,
+          "predicted_n": 3,
+          "predicted_ms": 13.486,
+          "predicted_per_token_ms": 6.743,
+          "predicted_per_second": 148.30194275545009
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "math-04",
+      "category": "math",
+      "prompt": "Divide 144 by 12. Return only the number.",
+      "expected": "12",
+      "submitted_prompt": "Divide 144 by 12. Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The result of dividing 144 by 12 is 12."
+            }
+          }
+        ],
+        "created": 1796477615,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 18,
+          "prompt_tokens": 45,
+          "total_tokens": 63,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-cJdxzQFDRnDy4fXmHXJAhjpwGoJwiqAb",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 10.1,
+          "prompt_per_token_ms": 0.22444444444444445,
+          "prompt_per_second": 4455.445544554455,
+          "predicted_n": 18,
+          "predicted_ms": 97.73,
+          "predicted_per_token_ms": 5.748823529411765,
+          "predicted_per_second": 173.9486339916095
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "math-05",
+      "category": "math",
+      "prompt": "What is 25 percent of 80? Return only the number.",
+      "expected": "20",
+      "submitted_prompt": "What is 25 percent of 80? Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To find 25 percent of 80, you can follow these steps:\n\n1. Convert the percentage to a decimal: \\( 25\\% = \\frac{25}{100} = 0.25 \\)\n2. Multiply the decimal by the number: \\( 0.25 \\times 80 = 20 \\)\n\nSo, 25 percent of 80 is **20**."
+            }
+          }
+        ],
+        "created": 1796477616,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 94,
+          "prompt_tokens": 45,
+          "total_tokens": 139,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-FYBtlpfiXLRRCjkQMYuUaJZtduAajJIP",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 11.35,
+          "prompt_per_token_ms": 0.25222222222222224,
+          "prompt_per_second": 3964.757709251102,
+          "predicted_n": 94,
+          "predicted_ms": 521.71,
+          "predicted_per_token_ms": 5.60978494623656,
+          "predicted_per_second": 178.2599528473673
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "math-06",
+      "category": "math",
+      "prompt": "Complete the sequence 2, 4, 8, 16, ?. Return only the missing number.",
+      "expected": "32",
+      "submitted_prompt": "Complete the sequence 2, 4, 8, 16, ?. Return only the missing number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The given sequence is: 2, 4, 8, 16.\n\nTo find the next number in the sequence, we need to understand that each term in the sequence is double the previous term. Let's break it down step by step:\n\n- The first term is \\(2\\).\n- The second term is \\(4 = 2 \\times 2\\).\n- The third term is \\(8 = 4 \\times 2\\).\n- The fourth"
+            }
+          }
+        ],
+        "created": 1796477616,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 96,
+          "prompt_tokens": 52,
+          "total_tokens": 148,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-dDBN7gR60GsMqvWlGQ6UiHBYQf30SKrb",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 52,
+          "prompt_ms": 10.137,
+          "prompt_per_token_ms": 0.1949423076923077,
+          "prompt_per_second": 5129.722797671894,
+          "predicted_n": 96,
+          "predicted_ms": 510.321,
+          "predicted_per_token_ms": 5.3718,
+          "predicted_per_second": 186.15734018392345
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "math-07",
+      "category": "math",
+      "prompt": "If each of four boxes contains six pens, what is the total? Return only the number.",
+      "expected": "24",
+      "submitted_prompt": "If each of four boxes contains six pens, what is the total? Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "12"
+            }
+          }
+        ],
+        "created": 1796477616,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 48,
+          "total_tokens": 51,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-VGklsTPUGtNzA6sKm4SlCDXh4XcKMsgy",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 10.491,
+          "prompt_per_token_ms": 0.2185625,
+          "prompt_per_second": 4575.350300257363,
+          "predicted_n": 3,
+          "predicted_ms": 13.124,
+          "predicted_per_token_ms": 6.562,
+          "predicted_per_second": 152.39256324291375
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "math-08",
+      "category": "math",
+      "prompt": "Which number is smallest: 17, 9, 12? Return only the number.",
+      "expected": "9",
+      "submitted_prompt": "Which number is smallest: 17, 9, 12? Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The smallest number among 17, 9, and 12 is 9."
+            }
+          }
+        ],
+        "created": 1796477616,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 50,
+          "total_tokens": 70,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-KoqxnioVXcNDYLExGvzKGWAK4A1DnCur",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 10.852,
+          "prompt_per_token_ms": 0.21704,
+          "prompt_per_second": 4607.44563214154,
+          "predicted_n": 20,
+          "predicted_ms": 103.907,
+          "predicted_per_token_ms": 5.46878947368421,
+          "predicted_per_second": 182.85582299556336
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "math-09",
+      "category": "math",
+      "prompt": "A is taller than B, and B is taller than C. Who is shortest? Return only A, B or C.",
+      "expected": "C",
+      "submitted_prompt": "A is taller than B, and B is taller than C. Who is shortest? Return only A, B or C.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Based on the given information:\n\n1. A is taller than B.\n2. B is taller than C.\n\nFrom these two statements, we can deduce that:\n- Since A is taller than B, and B is also taller than C, it follows that A must be shorter than both B and C.\n\nTherefore, the shortest person among A, B, and C is A."
+            }
+          }
+        ],
+        "created": 1796477617,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 78,
+          "prompt_tokens": 54,
+          "total_tokens": 132,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-Wpe3MdMwYGve7N9vV7BV7h6xtFnxxhmr",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 54,
+          "prompt_ms": 10.559,
+          "prompt_per_token_ms": 0.19553703703703704,
+          "prompt_per_second": 5114.120655365092,
+          "predicted_n": 78,
+          "predicted_ms": 419.912,
+          "predicted_per_token_ms": 5.453402597402597,
+          "predicted_per_second": 183.37175408180764
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "math-10",
+      "category": "math",
+      "prompt": "How many minutes are in 2.5 hours? Return only the number.",
+      "expected": "150",
+      "submitted_prompt": "How many minutes are in 2.5 hours? Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "There are 60 minutes in one hour. Therefore, to find out how many minutes are in two and a half hours, you can multiply 2.5 by 60:\n\n\\[ 2.5 \\times 60 = 150 \\]\n\nSo, there are 150 minutes in two and a half hours."
+            }
+          }
+        ],
+        "created": 1796477617,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 72,
+          "prompt_tokens": 45,
+          "total_tokens": 117,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-QZBy4ewKxYE8O8tmdmu32UnuYT3TTeOt",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 16.977,
+          "prompt_per_token_ms": 0.3772666666666667,
+          "prompt_per_second": 2650.644990280968,
+          "predicted_n": 72,
+          "predicted_ms": 387.974,
+          "predicted_per_token_ms": 5.464422535211267,
+          "predicted_per_second": 183.0019537391681
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "math-11",
+      "category": "math",
+      "prompt": "Three of five apples are red. How many are not red? Return only the number.",
+      "expected": "2",
+      "submitted_prompt": "Three of five apples are red. How many are not red? Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To determine how many apples are not red when there are three red apples and five total apples, we can follow these steps:\n\n1. Identify the number of red apples: There are 3 red apples.\n2. Subtract the number of red apples from the total number of apples to find the number of non-red apples:\n   \\[\n   5 - 3 = 2\n   \\]\n\nSo, the number of apples that are not red is \\(\\boxed{2"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 96,
+          "prompt_tokens": 47,
+          "total_tokens": 143,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-BhVjeH48QxD9bcnmsmI8ZEjFrrLisqto",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 47,
+          "prompt_ms": 10.317,
+          "prompt_per_token_ms": 0.21951063829787235,
+          "prompt_per_second": 4555.587864689348,
+          "predicted_n": 96,
+          "predicted_ms": 527.036,
+          "predicted_per_token_ms": 5.547747368421052,
+          "predicted_per_second": 180.25334132772716
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "math-12",
+      "category": "math",
+      "prompt": "Evaluate 3 + 4 * 2 using standard precedence. Return only the number.",
+      "expected": "11",
+      "submitted_prompt": "Evaluate 3 + 4 * 2 using standard precedence. Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "10"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 47,
+          "total_tokens": 50,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-Nfdv3vosQG7eXQmHVazLmiiAglrgMPqb",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 47,
+          "prompt_ms": 10.576,
+          "prompt_per_token_ms": 0.2250212765957447,
+          "prompt_per_second": 4444.024205748865,
+          "predicted_n": 3,
+          "predicted_ms": 12.791,
+          "predicted_per_token_ms": 6.3955,
+          "predicted_per_second": 156.35994058322257
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "knowledge-01",
+      "category": "knowledge",
+      "prompt": "What is the capital of Italy? Answer with the city name only.",
+      "expected": "Rome",
+      "submitted_prompt": "What is the capital of Italy? Answer with the city name only.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": " Rome"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 43,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ApEtvLEBglWCsAwDcZLZRIiOAeD6VyVW",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 43,
+          "prompt_ms": 10.874,
+          "prompt_per_token_ms": 0.2528837209302326,
+          "prompt_per_second": 3954.3866102630127,
+          "predicted_n": 2,
+          "predicted_ms": 7.031,
+          "predicted_per_token_ms": 7.031,
+          "predicted_per_second": 142.22727919214907
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "knowledge-02",
+      "category": "knowledge",
+      "prompt": "Which planet is closest to the Sun? Return the planet name only.",
+      "expected": "Mercury",
+      "submitted_prompt": "Which planet is closest to the Sun? Return the planet name only.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Mercury"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 43,
+          "total_tokens": 46,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-FPg1GpbA2jPqcfVzWtLDg6NMxutJj1Y8",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 43,
+          "prompt_ms": 10.827,
+          "prompt_per_token_ms": 0.2517906976744186,
+          "prompt_per_second": 3971.5525999815277,
+          "predicted_n": 3,
+          "predicted_ms": 12.479,
+          "predicted_per_token_ms": 6.2395,
+          "predicted_per_second": 160.26925234393784
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "knowledge-03",
+      "category": "knowledge",
+      "prompt": "What is the chemical symbol for gold? Return the symbol only.",
+      "expected": "Au",
+      "submitted_prompt": "What is the chemical symbol for gold? Return the symbol only.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Au"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 42,
+          "total_tokens": 44,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-iSgW7aX9CqiTH1yk4607TR4d5VwzjAmH",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 42,
+          "prompt_ms": 11.033,
+          "prompt_per_token_ms": 0.2626904761904762,
+          "prompt_per_second": 3806.761533581075,
+          "predicted_n": 2,
+          "predicted_ms": 6.86,
+          "predicted_per_token_ms": 6.86,
+          "predicted_per_second": 145.7725947521866
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "knowledge-04",
+      "category": "knowledge",
+      "prompt": "How many sides does a hexagon have? Return a numeral.",
+      "expected": "6",
+      "submitted_prompt": "How many sides does a hexagon have? Return a numeral.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "A hexagon has 6 sides."
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 42,
+          "total_tokens": 51,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-CGdBJEyljQ8WufVDkdwmcLdE8mj2mpCJ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 42,
+          "prompt_ms": 10.845,
+          "prompt_per_token_ms": 0.25821428571428573,
+          "prompt_per_second": 3872.7524204702627,
+          "predicted_n": 9,
+          "predicted_ms": 45.975,
+          "predicted_per_token_ms": 5.746875,
+          "predicted_per_second": 174.00761283306144
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "knowledge-05",
+      "category": "knowledge",
+      "prompt": "What is the largest ocean on Earth? Reply with its conventional English name only.",
+      "expected": "Pacific Ocean",
+      "submitted_prompt": "What is the largest ocean on Earth? Reply with its conventional English name only.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Pacific Ocean"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 45,
+          "total_tokens": 48,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-Q879GiLKpG5FvM4251Nyu9PcPzNjIMUb",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 10.655,
+          "prompt_per_token_ms": 0.23677777777777775,
+          "prompt_per_second": 4223.369310183013,
+          "predicted_n": 3,
+          "predicted_ms": 12.706,
+          "predicted_per_token_ms": 6.353,
+          "predicted_per_second": 157.40594994490792
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "knowledge-06",
+      "category": "knowledge",
+      "prompt": "What mammal is known for laying eggs and having a duck-like bill? Answer with a single English word.",
+      "expected": "platypus",
+      "submitted_prompt": "What mammal is known for laying eggs and having a duck-like bill? Answer with a single English word.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Penguin"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 51,
+          "total_tokens": 54,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ZkWNS4VrfEA9QWNNsmGeVjn91uDnL45W",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 51,
+          "prompt_ms": 10.681,
+          "prompt_per_token_ms": 0.20943137254901958,
+          "prompt_per_second": 4774.833817058328,
+          "predicted_n": 3,
+          "predicted_ms": 12.628,
+          "predicted_per_token_ms": 6.314,
+          "predicted_per_second": 158.37820715869495
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "knowledge-07",
+      "category": "knowledge",
+      "prompt": "What is the freezing point of pure water in Celsius at standard atmospheric pressure? Return only the number.",
+      "expected": "0",
+      "submitted_prompt": "What is the freezing point of pure water in Celsius at standard atmospheric pressure? Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "0"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 49,
+          "total_tokens": 51,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-PQVELeqNWvhVKjfZQaYk7NsrWBcNmtCQ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 49,
+          "prompt_ms": 10.34,
+          "prompt_per_token_ms": 0.2110204081632653,
+          "prompt_per_second": 4738.878143133462,
+          "predicted_n": 2,
+          "predicted_ms": 6.93,
+          "predicted_per_token_ms": 6.93,
+          "predicted_per_second": 144.3001443001443
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "knowledge-08",
+      "category": "knowledge",
+      "prompt": "What country is Kyoto in? Return only the country name.",
+      "expected": "Japan",
+      "submitted_prompt": "What country is Kyoto in? Return only the country name.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Japan"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 41,
+          "total_tokens": 43,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-E5M3WzpwwI6kAK0Lmnte0AQeFhiBgd48",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 41,
+          "prompt_ms": 11.146,
+          "prompt_per_token_ms": 0.2718536585365854,
+          "prompt_per_second": 3678.4496680423467,
+          "predicted_n": 2,
+          "predicted_ms": 6.83,
+          "predicted_per_token_ms": 6.83,
+          "predicted_per_second": 146.41288433382138
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "knowledge-09",
+      "category": "knowledge",
+      "prompt": "How many bits are in one byte in modern computing? Return only the number.",
+      "expected": "8",
+      "submitted_prompt": "How many bits are in one byte in modern computing? Return only the number.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "In modern computing, there are 8 bits in one byte. This is a fundamental aspect of binary representation and data storage. Each byte consists of 8 consecutive bits, which can represent either 1 or 0 depending on the bit pattern."
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 45,
+          "total_tokens": 95,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-3Mz2uPe8gZ3rD6xjBz6tbr6C3r1QZ0ef",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 10.947,
+          "prompt_per_token_ms": 0.24326666666666666,
+          "prompt_per_second": 4110.715264456016,
+          "predicted_n": 50,
+          "predicted_ms": 266.605,
+          "predicted_per_token_ms": 5.4409183673469395,
+          "predicted_per_second": 183.79250201609122
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "knowledge-10",
+      "category": "knowledge",
+      "prompt": "What celestial object does Earth orbit? Answer with a single word.",
+      "expected": "Sun",
+      "submitted_prompt": "What celestial object does Earth orbit? Answer with a single word.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Moon"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 42,
+          "total_tokens": 44,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-6mIdcbJaY98I8AbHNLdClXXar3R6qmBt",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 42,
+          "prompt_ms": 10.72,
+          "prompt_per_token_ms": 0.25523809523809526,
+          "prompt_per_second": 3917.910447761194,
+          "predicted_n": 2,
+          "predicted_ms": 6.812,
+          "predicted_per_token_ms": 6.812,
+          "predicted_per_second": 146.7997651203758
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "knowledge-11",
+      "category": "knowledge",
+      "prompt": "What is the capital of Canada? Return only the city name.",
+      "expected": "Ottawa",
+      "submitted_prompt": "What is the capital of Canada? Return only the city name.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Ottawa"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 42,
+          "total_tokens": 46,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-2szhLF9xQQc3wzUAHD3Dz66pOftX5p8g",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 42,
+          "prompt_ms": 10.889,
+          "prompt_per_token_ms": 0.25926190476190475,
+          "prompt_per_second": 3857.103498943889,
+          "predicted_n": 4,
+          "predicted_ms": 18.426,
+          "predicted_per_token_ms": 6.1419999999999995,
+          "predicted_per_second": 162.81341582546403
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "knowledge-12",
+      "category": "knowledge",
+      "prompt": "What is the main gas in Earth's atmosphere by volume? Return a single word.",
+      "expected": "nitrogen",
+      "submitted_prompt": "What is the main gas in Earth's atmosphere by volume? Return a single word.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Carbon dioxide"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 46,
+          "total_tokens": 49,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-nLv7fCS8CI0lrbksjcJQ56LJtPv73FeL",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 46,
+          "prompt_ms": 10.615,
+          "prompt_per_token_ms": 0.2307608695652174,
+          "prompt_per_second": 4333.490343853038,
+          "predicted_n": 3,
+          "predicted_ms": 12.682,
+          "predicted_per_token_ms": 6.341,
+          "predicted_per_second": 157.70383220312254
+        }
+      },
+      "score": "different_answer"
+    },
+    {
+      "id": "json-01",
+      "category": "json",
+      "prompt": "Output a JSON object with exactly one key city, whose string value is Oslo. No prose.",
+      "expected": {
+        "city": "Oslo"
+      },
+      "submitted_prompt": "Output a JSON object with exactly one key city, whose string value is Oslo. No prose.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"city\": \"Oslo\"\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 48,
+          "total_tokens": 63,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-YqVtB0wyM5uLSlNxNHLLYeoVkzpEggcy",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 10.35,
+          "prompt_per_token_ms": 0.21562499999999998,
+          "prompt_per_second": 4637.68115942029,
+          "predicted_n": 15,
+          "predicted_ms": 79.09,
+          "predicted_per_token_ms": 5.649285714285715,
+          "predicted_per_second": 177.01352889113667
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "json-02",
+      "category": "json",
+      "prompt": "Return a JSON array with the integers 3, 1, 2 in that order. No other text.",
+      "expected": [
+        3,
+        1,
+        2
+      ],
+      "submitted_prompt": "Return a JSON array with the integers 3, 1, 2 in that order. No other text.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n[\n    \"3\",\n    \"1\",\n    \"2\"\n]\n```"
+            }
+          }
+        ],
+        "created": 1796477618,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 19,
+          "prompt_tokens": 52,
+          "total_tokens": 71,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-yjVb7GGQ35OY0lBjLlDg6qfhniNHeFUi",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 52,
+          "prompt_ms": 19.262,
+          "prompt_per_token_ms": 0.3704230769230769,
+          "prompt_per_second": 2699.6158239019833,
+          "predicted_n": 19,
+          "predicted_ms": 99.608,
+          "predicted_per_token_ms": 5.533777777777778,
+          "predicted_per_second": 180.70837683720183
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "json-03",
+      "category": "json",
+      "prompt": "Return a JSON object with keys ok (boolean false) and count (integer 0). No markdown.",
+      "expected": {
+        "ok": false,
+        "count": 0
+      },
+      "submitted_prompt": "Return a JSON object with keys ok (boolean false) and count (integer 0). No markdown.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"ok\": false,\n  \"count\": 0\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477619,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 50,
+          "total_tokens": 70,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-hnCuscn9sDKiy1uLbgx9ecvYgHbre2XF",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 11.472,
+          "prompt_per_token_ms": 0.22943999999999998,
+          "prompt_per_second": 4358.437935843794,
+          "predicted_n": 20,
+          "predicted_ms": 105.738,
+          "predicted_per_token_ms": 5.565157894736842,
+          "predicted_per_second": 179.6894210217708
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "json-04",
+      "category": "json",
+      "prompt": "Return a JSON object with two keys, color set to blue and ready set to true.",
+      "expected": {
+        "color": "blue",
+        "ready": true
+      },
+      "submitted_prompt": "Return a JSON object with two keys, color set to blue and ready set to true.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"color\": \"blue\",\n  \"ready\": \"true\"\n}"
+            }
+          }
+        ],
+        "created": 1796477619,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 47,
+          "total_tokens": 64,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-fjfZiigG4kEOFxBSpYo2juogS6xkIldg",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 47,
+          "prompt_ms": 10.804,
+          "prompt_per_token_ms": 0.22987234042553192,
+          "prompt_per_second": 4350.240651610515,
+          "predicted_n": 17,
+          "predicted_ms": 88.833,
+          "predicted_per_token_ms": 5.5520625,
+          "predicted_per_second": 180.1132462035505
+        }
+      },
+      "score": "different_json"
+    },
+    {
+      "id": "json-05",
+      "category": "json",
+      "prompt": "Output only JSON: an array of the lowercase strings north and south, in that order.",
+      "expected": [
+        "north",
+        "south"
+      ],
+      "submitted_prompt": "Output only JSON: an array of the lowercase strings north and south, in that order.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n[\n    \"north\",\n    \"south\"\n]\n```"
+            }
+          }
+        ],
+        "created": 1796477619,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 47,
+          "total_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-BuvJSPfoj70B61ZqLZZlso5RoDMF2laT",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 47,
+          "prompt_ms": 11.809,
+          "prompt_per_token_ms": 0.2512553191489362,
+          "prompt_per_second": 3980.0152426115674,
+          "predicted_n": 15,
+          "predicted_ms": 79.252,
+          "predicted_per_token_ms": 5.660857142857142,
+          "predicted_per_second": 176.6516933326604
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "json-06",
+      "category": "json",
+      "prompt": "Create a JSON object where values is an array containing exactly the integers 4 and 9 in that order.",
+      "expected": {
+        "values": [
+          4,
+          9
+        ]
+      },
+      "submitted_prompt": "Create a JSON object where values is an array containing exactly the integers 4 and 9 in that order.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"values\": [4, 9]\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477619,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 51,
+          "total_tokens": 68,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-mUaw2OSbPQJb9raaL24HypdPhZU6LsuY",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 51,
+          "prompt_ms": 12.701,
+          "prompt_per_token_ms": 0.24903921568627452,
+          "prompt_per_second": 4015.431855759389,
+          "predicted_n": 17,
+          "predicted_ms": 89.528,
+          "predicted_per_token_ms": 5.5955,
+          "predicted_per_second": 178.71503887052094
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "json-07",
+      "category": "json",
+      "prompt": "Return a JSON object with an integer field n equal to 7 and string field code equal to '007'.",
+      "expected": {
+        "n": 7,
+        "code": "007"
+      },
+      "submitted_prompt": "Return a JSON object with an integer field n equal to 7 and string field code equal to '007'.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"n\": 7,\n  \"code\": \"007\"\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477619,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 53,
+          "total_tokens": 76,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-Iit5Jb9DfvZY1mQi88FiTetlBywOb0yY",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 10.59,
+          "prompt_per_token_ms": 0.19981132075471697,
+          "prompt_per_second": 5004.721435316336,
+          "predicted_n": 23,
+          "predicted_ms": 123.109,
+          "predicted_per_token_ms": 5.595863636363636,
+          "predicted_per_second": 178.70342541975
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "json-08",
+      "category": "json",
+      "prompt": "Output a JSON object with exactly one key item whose value is null.",
+      "expected": {
+        "item": null
+      },
+      "submitted_prompt": "Output a JSON object with exactly one key item whose value is null.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"nullKey\": null\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477619,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 43,
+          "total_tokens": 57,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-gL0Ei7aZfkNoBIH6ldOqPHDlixMAp0JD",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 43,
+          "prompt_ms": 10.748,
+          "prompt_per_token_ms": 0.249953488372093,
+          "prompt_per_second": 4000.7443245254935,
+          "predicted_n": 14,
+          "predicted_ms": 72.229,
+          "predicted_per_token_ms": 5.556076923076923,
+          "predicted_per_second": 179.98310927743705
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "json-09",
+      "category": "json",
+      "prompt": "Represent a shopping item with a JSON object that has name 'rice' and qty 2 as an integer.",
+      "expected": {
+        "name": "rice",
+        "qty": 2
+      },
+      "submitted_prompt": "Represent a shopping item with a JSON object that has name 'rice' and qty 2 as an integer.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"rice\",\n  \"qty\": 2\n}\n```\n\nThis JSON object represents the shopping item 'rice' with a quantity of 2."
+            }
+          }
+        ],
+        "created": 1796477619,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 39,
+          "prompt_tokens": 51,
+          "total_tokens": 90,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-LrULPpQFuploAsAA1Uq8JKFezmaIWEFs",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 51,
+          "prompt_ms": 10.41,
+          "prompt_per_token_ms": 0.20411764705882354,
+          "prompt_per_second": 4899.135446685878,
+          "predicted_n": 39,
+          "predicted_ms": 206.892,
+          "predicted_per_token_ms": 5.444526315789473,
+          "predicted_per_second": 183.67070742222995
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "json-10",
+      "category": "json",
+      "prompt": "Output JSON with key labels holding an empty array and key enabled holding boolean false.",
+      "expected": {
+        "labels": [],
+        "enabled": false
+      },
+      "submitted_prompt": "Output JSON with key labels holding an empty array and key enabled holding boolean false.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"key_labels\": [],\n  \"key_enabled\": false\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477619,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 45,
+          "total_tokens": 65,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-mpQjuk04FfCxtQV7Jw9DhmY0Z4OmSUOi",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 10.869,
+          "prompt_per_token_ms": 0.24153333333333332,
+          "prompt_per_second": 4140.2152911951425,
+          "predicted_n": 20,
+          "predicted_ms": 104.602,
+          "predicted_per_token_ms": 5.505368421052632,
+          "predicted_per_second": 181.64088640752564
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "json-11",
+      "category": "json",
+      "prompt": "Return a JSON object containing key config, whose value is an object with exactly mode set to 'local'.",
+      "expected": {
+        "config": {
+          "mode": "local"
+        }
+      },
+      "submitted_prompt": "Return a JSON object containing key config, whose value is an object with exactly mode set to 'local'.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"config\": {\n    \"mode\": \"local\"\n  }\n}"
+            }
+          }
+        ],
+        "created": 1796477619,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 50,
+          "total_tokens": 67,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-VmhmDiUAtjUDJNGZjOFPS9ogsRAMIVLq",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 10.592,
+          "prompt_per_token_ms": 0.21184,
+          "prompt_per_second": 4720.543806646526,
+          "predicted_n": 17,
+          "predicted_ms": 89.524,
+          "predicted_per_token_ms": 5.59525,
+          "predicted_per_second": 178.72302399356596
+        }
+      },
+      "score": "match"
+    },
+    {
+      "id": "json-12",
+      "category": "json",
+      "prompt": "Return the array of booleans true, false, true as JSON.",
+      "expected": [
+        true,
+        false,
+        true
+      ],
+      "submitted_prompt": "Return the array of booleans true, false, true as JSON.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"true\": [\n    true,\n    true,\n    true\n  ],\n  \"false\": [\n    false,\n    false,\n    false\n  ]\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477620,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 39,
+          "prompt_tokens": 43,
+          "total_tokens": 82,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-BUw2kb3J2cZPhsHwpmVAXP7M1TCPqbiq",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 43,
+          "prompt_ms": 10.763,
+          "prompt_per_token_ms": 0.25030232558139537,
+          "prompt_per_second": 3995.168633280684,
+          "predicted_n": 39,
+          "predicted_ms": 205.336,
+          "predicted_per_token_ms": 5.4035789473684215,
+          "predicted_per_second": 185.06253165543305
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-01",
+      "category": "tools",
+      "prompt": "Tool lookup_weather(city: string). The user asks for weather in Lima.",
+      "expected": {
+        "name": "lookup_weather",
+        "arguments": {
+          "city": "Lima"
+        }
+      },
+      "submitted_prompt": "Tool lookup_weather(city: string). The user asks for weather in Lima. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"Lima\",\n  \"arguments\": {\n    \"city\": \"Lima\"\n  }\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477620,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 62,
+          "total_tokens": 92,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-1ThWESt73lyzSP7pLkH1dF4woRSkucYw",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 62,
+          "prompt_ms": 11.199,
+          "prompt_per_token_ms": 0.1806290322580645,
+          "prompt_per_second": 5536.208590052684,
+          "predicted_n": 30,
+          "predicted_ms": 159.665,
+          "predicted_per_token_ms": 5.5056896551724135,
+          "predicted_per_second": 181.6302884163718
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-02",
+      "category": "tools",
+      "prompt": "Tool add(a: integer, b: integer). The user wants to add 4 and 7 in that order.",
+      "expected": {
+        "name": "add",
+        "arguments": {
+          "a": 4,
+          "b": 7
+        }
+      },
+      "submitted_prompt": "Tool add(a: integer, b: integer). The user wants to add 4 and 7 in that order. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"add\",\n  \"arguments\": {\n    \"a\": 4,\n    \"b\": 7\n  }\n}\n```\n\nThis JSON object represents the addition operation, where `a` is set to 4 and `b` is set to 7."
+            }
+          }
+        ],
+        "created": 1796477620,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 63,
+          "prompt_tokens": 71,
+          "total_tokens": 134,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-e5XWfGySbvyxdpHdAEIGR3ZmlJVvhXJQ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 71,
+          "prompt_ms": 10.95,
+          "prompt_per_token_ms": 0.15422535211267605,
+          "prompt_per_second": 6484.018264840182,
+          "predicted_n": 63,
+          "predicted_ms": 337.08,
+          "predicted_per_token_ms": 5.436774193548387,
+          "predicted_per_second": 183.93259760294293
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-03",
+      "category": "tools",
+      "prompt": "Tools set_timer(seconds: integer) and read_clock(). The user requests a timer for 90 seconds.",
+      "expected": {
+        "name": "set_timer",
+        "arguments": {
+          "seconds": 90
+        }
+      },
+      "submitted_prompt": "Tools set_timer(seconds: integer) and read_clock(). The user requests a timer for 90 seconds. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"Timer\",\n  \"arguments\": {\n    \"seconds\": 90\n  }\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477620,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 29,
+          "prompt_tokens": 69,
+          "total_tokens": 98,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-YxBcNeTlMmsNOWQI2r1KonCc1lrLwqEC",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 69,
+          "prompt_ms": 10.852,
+          "prompt_per_token_ms": 0.1572753623188406,
+          "prompt_per_second": 6358.274972355326,
+          "predicted_n": 29,
+          "predicted_ms": 156.157,
+          "predicted_per_token_ms": 5.5770357142857145,
+          "predicted_per_second": 179.3067233617449
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-04",
+      "category": "tools",
+      "prompt": "Tool translate(text: string, target: string). Translate 'hello' to target language code ja.",
+      "expected": {
+        "name": "translate",
+        "arguments": {
+          "text": "hello",
+          "target": "ja"
+        }
+      },
+      "submitted_prompt": "Tool translate(text: string, target: string). Translate 'hello' to target language code ja. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"translate\",\n  \"arguments\": {\n    \"text\": \"hello\",\n    \"target\": \"ja\"\n  }\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477621,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 67,
+          "total_tokens": 102,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-BL7yIU9VigshPwYSdbdAeolcgyTCnSB8",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 67,
+          "prompt_ms": 11.227,
+          "prompt_per_token_ms": 0.16756716417910447,
+          "prompt_per_second": 5967.756301772512,
+          "predicted_n": 35,
+          "predicted_ms": 186.05,
+          "predicted_per_token_ms": 5.472058823529412,
+          "predicted_per_second": 182.7465735017468
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-05",
+      "category": "tools",
+      "prompt": "Tools read_stock(ticker: string) and read_weather(city: string). The user asks for stock ticker MSFT.",
+      "expected": {
+        "name": "read_stock",
+        "arguments": {
+          "ticker": "MSFT"
+        }
+      },
+      "submitted_prompt": "Tools read_stock(ticker: string) and read_weather(city: string). The user asks for stock ticker MSFT. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"Microsoft\",\n  \"arguments\": {\n    \"stock_ticker\": \"MSFT\"\n  }\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477621,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 31,
+          "prompt_tokens": 71,
+          "total_tokens": 102,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-5vgsCkET6BoLWWvbdKcgUyVhtQ55XFmD",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 71,
+          "prompt_ms": 18.977,
+          "prompt_per_token_ms": 0.2672816901408451,
+          "prompt_per_second": 3741.3711334773675,
+          "predicted_n": 31,
+          "predicted_ms": 163.359,
+          "predicted_per_token_ms": 5.4453000000000005,
+          "predicted_per_second": 183.64461094889168
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-06",
+      "category": "tools",
+      "prompt": "Tool lookup_zip(city: string, country: string). The user asks for Berlin, Germany.",
+      "expected": {
+        "name": "lookup_zip",
+        "arguments": {
+          "city": "Berlin",
+          "country": "Germany"
+        }
+      },
+      "submitted_prompt": "Tool lookup_zip(city: string, country: string). The user asks for Berlin, Germany. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"Berlin\",\n  \"arguments\": {\n    \"city\": \"Berlin\"\n  }\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477621,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 66,
+          "total_tokens": 94,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ojc98bkTgRFKDfWtBSxRATNcX68oMXvr",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 66,
+          "prompt_ms": 10.628,
+          "prompt_per_token_ms": 0.16103030303030302,
+          "prompt_per_second": 6210.01129092962,
+          "predicted_n": 28,
+          "predicted_ms": 149.959,
+          "predicted_per_token_ms": 5.5540370370370375,
+          "predicted_per_second": 180.0492134516768
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-07",
+      "category": "tools",
+      "prompt": "Tool area(width: integer, height: integer). Compute area with width 3 and height 5.",
+      "expected": {
+        "name": "area",
+        "arguments": {
+          "width": 3,
+          "height": 5
+        }
+      },
+      "submitted_prompt": "Tool area(width: integer, height: integer). Compute area with width 3 and height 5. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"Area\",\n  \"arguments\": {\n    \"width\": 3,\n    \"height\": 5\n  }\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477621,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 68,
+          "total_tokens": 103,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-gThpBXnFgKIn1nII3wKMEVBTOoSQbkoI",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 68,
+          "prompt_ms": 10.57,
+          "prompt_per_token_ms": 0.15544117647058825,
+          "prompt_per_second": 6433.301797540208,
+          "predicted_n": 35,
+          "predicted_ms": 187.905,
+          "predicted_per_token_ms": 5.526617647058823,
+          "predicted_per_second": 180.94249753864986
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-08",
+      "category": "tools",
+      "prompt": "Tool search_index(query: string, limit: integer). Search for the exact query 'neural cache' with limit 2.",
+      "expected": {
+        "name": "search_index",
+        "arguments": {
+          "query": "neural cache",
+          "limit": 2
+        }
+      },
+      "submitted_prompt": "Tool search_index(query: string, limit: integer). Search for the exact query 'neural cache' with limit 2. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"search_index\",\n  \"arguments\": {\n    \"query\": \"neural cache\"\n    \"limit\": 2\n  }\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477621,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 38,
+          "prompt_tokens": 73,
+          "total_tokens": 111,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-U5bJUP8wrYBW4UBGNmGBSIviPqw8PtwK",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 73,
+          "prompt_ms": 11.813,
+          "prompt_per_token_ms": 0.1618219178082192,
+          "prompt_per_second": 6179.63260814357,
+          "predicted_n": 38,
+          "predicted_ms": 207.833,
+          "predicted_per_token_ms": 5.617108108108108,
+          "predicted_per_second": 178.02755096640092
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-09",
+      "category": "tools",
+      "prompt": "Tools current_time() and convert_temp(celsius: integer). The user wants the current time.",
+      "expected": {
+        "name": "current_time",
+        "arguments": {}
+      },
+      "submitted_prompt": "Tools current_time() and convert_temp(celsius: integer). The user wants the current time. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"current_time\",\n  \"arguments\": {\n    \"celsius\": null\n  }\n}\n```\n\nThis solution defines a function named `current_time` that returns the current time in seconds since the epoch (January 1, 2000). The function does not take any arguments."
+            }
+          }
+        ],
+        "created": 1796477622,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 69,
+          "prompt_tokens": 66,
+          "total_tokens": 135,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-U6sOrT4SLj6s6W0esvX93G5Z0FiMFbqt",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 66,
+          "prompt_ms": 12.488,
+          "prompt_per_token_ms": 0.1892121212121212,
+          "prompt_per_second": 5285.073670723895,
+          "predicted_n": 69,
+          "predicted_ms": 377.575,
+          "predicted_per_token_ms": 5.552573529411765,
+          "predicted_per_second": 180.09666953585383
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-10",
+      "category": "tools",
+      "prompt": "Tool get_book(title: string). Find the title 'Pride and Prejudice'.",
+      "expected": {
+        "name": "get_book",
+        "arguments": {
+          "title": "Pride and Prejudice"
+        }
+      },
+      "submitted_prompt": "Tool get_book(title: string). Find the title 'Pride and Prejudice'. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"Pride and Prejudice\",\n  \"arguments\": {\n    \"title\": \"Pride and Prejudice\"\n  }\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477622,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 38,
+          "prompt_tokens": 65,
+          "total_tokens": 103,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-6zapl3G9OFsXoqGri6IDtPUGDzCUrJsh",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 65,
+          "prompt_ms": 10.918,
+          "prompt_per_token_ms": 0.16796923076923076,
+          "prompt_per_second": 5953.471331745742,
+          "predicted_n": 38,
+          "predicted_ms": 207.847,
+          "predicted_per_token_ms": 5.617486486486487,
+          "predicted_per_second": 178.01555952214852
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-11",
+      "category": "tools",
+      "prompt": "Tool rotate(direction: string, degrees: integer). Rotate left by 45 degrees.",
+      "expected": {
+        "name": "rotate",
+        "arguments": {
+          "direction": "left",
+          "degrees": 45
+        }
+      },
+      "submitted_prompt": "Tool rotate(direction: string, degrees: integer). Rotate left by 45 degrees. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"rotateLeft\",\n  \"arguments\": {\n    \"direction\": \"left\",\n    \"degrees\": 45\n  }\n}\n```\n\nThis tool rotates the specified direction by 45 degrees to the left, returning only one JSON object with keys `name` and `arguments`."
+            }
+          }
+        ],
+        "created": 1796477622,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 67,
+          "prompt_tokens": 65,
+          "total_tokens": 132,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-yalF2ApwuiG85dx4INlTyRtll9Egmi2X",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 65,
+          "prompt_ms": 12.458,
+          "prompt_per_token_ms": 0.19166153846153847,
+          "prompt_per_second": 5217.530903836892,
+          "predicted_n": 67,
+          "predicted_ms": 362.474,
+          "predicted_per_token_ms": 5.492030303030303,
+          "predicted_per_second": 182.08202519353114
+        }
+      },
+      "score": "malformed_json"
+    },
+    {
+      "id": "tools-12",
+      "category": "tools",
+      "prompt": "Tools list_devices() and find_device(id: string). The user wants device D07.",
+      "expected": {
+        "name": "find_device",
+        "arguments": {
+          "id": "D07"
+        }
+      },
+      "submitted_prompt": "Tools list_devices() and find_device(id: string). The user wants device D07. Return only one JSON object with keys name and arguments. Arguments must be a JSON object.",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```json\n{\n  \"name\": \"D07\",\n  \"arguments\": {\n    \"device_id\": \"D07\"\n  }\n}\n```"
+            }
+          }
+        ],
+        "created": 1796477623,
+        "model": "qwen-local",
+        "system_fingerprint": "b13004-a105b1924",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 66,
+          "total_tokens": 99,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-DPl65HcoMinYdUfpvZ3g6Rs1dbwvxNeh",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 66,
+          "prompt_ms": 10.839,
+          "prompt_per_token_ms": 0.16422727272727272,
+          "prompt_per_second": 6089.122612787158,
+          "predicted_n": 33,
+          "predicted_ms": 175.216,
+          "predicted_per_token_ms": 5.4755,
+          "predicted_per_second": 182.63172313030773
+        }
+      },
+      "score": "malformed_json"
+    }
+  ]
+}
