@@ -1,0 +1,60 @@
+{"id":"instructions-01","category":"instructions","prompt":"Reply with exactly the uppercase word CUDA.","expected":"CUDA"}
+{"id":"instructions-02","category":"instructions","prompt":"Return the letters xyz in reverse order. Output lowercase only.","expected":"zyx"}
+{"id":"instructions-03","category":"instructions","prompt":"Reply with exactly the word one, followed by a hyphen, followed by two.","expected":"one-two"}
+{"id":"instructions-04","category":"instructions","prompt":"Return the first letter of London, in lowercase. No other text.","expected":"l"}
+{"id":"instructions-05","category":"instructions","prompt":"Reply with exactly these three comma-separated values, including the spaces: red, blue, green","expected":"red, blue, green"}
+{"id":"instructions-06","category":"instructions","prompt":"Write the English word dog twice, without spaces or punctuation.","expected":"dogdog"}
+{"id":"instructions-07","category":"instructions","prompt":"Return only the final letter of the word inference, in lowercase.","expected":"e"}
+{"id":"instructions-08","category":"instructions","prompt":"Convert AbC to lowercase and return only the converted text.","expected":"abc"}
+{"id":"instructions-09","category":"instructions","prompt":"Return the string 009 including the leading zeros. No other text.","expected":"009"}
+{"id":"instructions-10","category":"instructions","prompt":"Write north and south, separated by exactly one slash and no spaces.","expected":"north/south"}
+{"id":"instructions-11","category":"instructions","prompt":"Return exactly: OK!","expected":"OK!"}
+{"id":"instructions-12","category":"instructions","prompt":"Reverse the order of the two words blue sky. No punctuation.","expected":"sky blue"}
+{"id":"math-01","category":"math","prompt":"What is 37 + 28? Return only the number.","expected":"65"}
+{"id":"math-02","category":"math","prompt":"What is 12 times 7? Return only the number.","expected":"84"}
+{"id":"math-03","category":"math","prompt":"What is 99 minus 43? Return only the number.","expected":"56"}
+{"id":"math-04","category":"math","prompt":"Divide 144 by 12. Return only the number.","expected":"12"}
+{"id":"math-05","category":"math","prompt":"What is 25 percent of 80? Return only the number.","expected":"20"}
+{"id":"math-06","category":"math","prompt":"Complete the sequence 2, 4, 8, 16, ?. Return only the missing number.","expected":"32"}
+{"id":"math-07","category":"math","prompt":"If each of four boxes contains six pens, what is the total? Return only the number.","expected":"24"}
+{"id":"math-08","category":"math","prompt":"Which number is smallest: 17, 9, 12? Return only the number.","expected":"9"}
+{"id":"math-09","category":"math","prompt":"A is taller than B, and B is taller than C. Who is shortest? Return only A, B or C.","expected":"C"}
+{"id":"math-10","category":"math","prompt":"How many minutes are in 2.5 hours? Return only the number.","expected":"150"}
+{"id":"math-11","category":"math","prompt":"Three of five apples are red. How many are not red? Return only the number.","expected":"2"}
+{"id":"math-12","category":"math","prompt":"Evaluate 3 + 4 * 2 using standard precedence. Return only the number.","expected":"11"}
+{"id":"knowledge-01","category":"knowledge","prompt":"What is the capital of Italy? Answer with the city name only.","expected":"Rome"}
+{"id":"knowledge-02","category":"knowledge","prompt":"Which planet is closest to the Sun? Return the planet name only.","expected":"Mercury"}
+{"id":"knowledge-03","category":"knowledge","prompt":"What is the chemical symbol for gold? Return the symbol only.","expected":"Au"}
+{"id":"knowledge-04","category":"knowledge","prompt":"How many sides does a hexagon have? Return a numeral.","expected":"6"}
+{"id":"knowledge-05","category":"knowledge","prompt":"What is the largest ocean on Earth? Reply with its conventional English name only.","expected":"Pacific Ocean"}
+{"id":"knowledge-06","category":"knowledge","prompt":"What mammal is known for laying eggs and having a duck-like bill? Answer with a single English word.","expected":"platypus"}
+{"id":"knowledge-07","category":"knowledge","prompt":"What is the freezing point of pure water in Celsius at standard atmospheric pressure? Return only the number.","expected":"0"}
+{"id":"knowledge-08","category":"knowledge","prompt":"What country is Kyoto in? Return only the country name.","expected":"Japan"}
+{"id":"knowledge-09","category":"knowledge","prompt":"How many bits are in one byte in modern computing? Return only the number.","expected":"8"}
+{"id":"knowledge-10","category":"knowledge","prompt":"What celestial object does Earth orbit? Answer with a single word.","expected":"Sun"}
+{"id":"knowledge-11","category":"knowledge","prompt":"What is the capital of Canada? Return only the city name.","expected":"Ottawa"}
+{"id":"knowledge-12","category":"knowledge","prompt":"What is the main gas in Earth's atmosphere by volume? Return a single word.","expected":"nitrogen"}
+{"id":"json-01","category":"json","prompt":"Output a JSON object with exactly one key city, whose string value is Oslo. No prose.","expected":{"city":"Oslo"}}
+{"id":"json-02","category":"json","prompt":"Return a JSON array with the integers 3, 1, 2 in that order. No other text.","expected":[3,1,2]}
+{"id":"json-03","category":"json","prompt":"Return a JSON object with keys ok (boolean false) and count (integer 0). No markdown.","expected":{"ok":false,"count":0}}
+{"id":"json-04","category":"json","prompt":"Return a JSON object with two keys, color set to blue and ready set to true.","expected":{"color":"blue","ready":true}}
+{"id":"json-05","category":"json","prompt":"Output only JSON: an array of the lowercase strings north and south, in that order.","expected":["north","south"]}
+{"id":"json-06","category":"json","prompt":"Create a JSON object where values is an array containing exactly the integers 4 and 9 in that order.","expected":{"values":[4,9]}}
+{"id":"json-07","category":"json","prompt":"Return a JSON object with an integer field n equal to 7 and string field code equal to '007'.","expected":{"n":7,"code":"007"}}
+{"id":"json-08","category":"json","prompt":"Output a JSON object with exactly one key item whose value is null.","expected":{"item":null}}
+{"id":"json-09","category":"json","prompt":"Represent a shopping item with a JSON object that has name 'rice' and qty 2 as an integer.","expected":{"name":"rice","qty":2}}
+{"id":"json-10","category":"json","prompt":"Output JSON with key labels holding an empty array and key enabled holding boolean false.","expected":{"labels":[],"enabled":false}}
+{"id":"json-11","category":"json","prompt":"Return a JSON object containing key config, whose value is an object with exactly mode set to 'local'.","expected":{"config":{"mode":"local"}}}
+{"id":"json-12","category":"json","prompt":"Return the array of booleans true, false, true as JSON.","expected":[true,false,true]}
+{"id":"tools-01","category":"tools","prompt":"Tool lookup_weather(city: string). The user asks for weather in Lima.","expected":{"name":"lookup_weather","arguments":{"city":"Lima"}}}
+{"id":"tools-02","category":"tools","prompt":"Tool add(a: integer, b: integer). The user wants to add 4 and 7 in that order.","expected":{"name":"add","arguments":{"a":4,"b":7}}}
+{"id":"tools-03","category":"tools","prompt":"Tools set_timer(seconds: integer) and read_clock(). The user requests a timer for 90 seconds.","expected":{"name":"set_timer","arguments":{"seconds":90}}}
+{"id":"tools-04","category":"tools","prompt":"Tool translate(text: string, target: string). Translate 'hello' to target language code ja.","expected":{"name":"translate","arguments":{"text":"hello","target":"ja"}}}
+{"id":"tools-05","category":"tools","prompt":"Tools read_stock(ticker: string) and read_weather(city: string). The user asks for stock ticker MSFT.","expected":{"name":"read_stock","arguments":{"ticker":"MSFT"}}}
+{"id":"tools-06","category":"tools","prompt":"Tool lookup_zip(city: string, country: string). The user asks for Berlin, Germany.","expected":{"name":"lookup_zip","arguments":{"city":"Berlin","country":"Germany"}}}
+{"id":"tools-07","category":"tools","prompt":"Tool area(width: integer, height: integer). Compute area with width 3 and height 5.","expected":{"name":"area","arguments":{"width":3,"height":5}}}
+{"id":"tools-08","category":"tools","prompt":"Tool search_index(query: string, limit: integer). Search for the exact query 'neural cache' with limit 2.","expected":{"name":"search_index","arguments":{"query":"neural cache","limit":2}}}
+{"id":"tools-09","category":"tools","prompt":"Tools current_time() and convert_temp(celsius: integer). The user wants the current time.","expected":{"name":"current_time","arguments":{}}}
+{"id":"tools-10","category":"tools","prompt":"Tool get_book(title: string). Find the title 'Pride and Prejudice'.","expected":{"name":"get_book","arguments":{"title":"Pride and Prejudice"}}}
+{"id":"tools-11","category":"tools","prompt":"Tool rotate(direction: string, degrees: integer). Rotate left by 45 degrees.","expected":{"name":"rotate","arguments":{"direction":"left","degrees":45}}}
+{"id":"tools-12","category":"tools","prompt":"Tools list_devices() and find_device(id: string). The user wants device D07.","expected":{"name":"find_device","arguments":{"id":"D07"}}}
