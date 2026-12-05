@@ -343,13 +343,25 @@ def create_app(settings, client=None, keys=None):
             nonlocal result
             await prepare_stream()
             if not response.is_success:
-                raise Rejected(response.status_code, "Upstream rejected inference")
+                await reject_upstream()
             data = json.loads(await response.aread())
             if not isinstance(data, dict) or not isinstance(data.get("choices"), list):
                 raise ValueError("invalid upstream completion")
             data["model"] = body.model
             result = data
             account(data.get("usage"))
+
+        async def reject_upstream():
+            if response.status_code in (500, 507):
+                excerpt = bytearray()
+                async for block in response.aiter_bytes():
+                    excerpt.extend(block[:8192 - len(excerpt)])
+                    if len(excerpt) >= 8192:
+                        break
+                message = excerpt.decode(errors="replace").lower()
+                if "out of memory" in message or "cuda oom" in message:
+                    raise Rejected(503, "Inference backend is out of device memory")
+            raise Rejected(response.status_code, "Upstream rejected inference")
 
         streaming = False
         try:
@@ -371,7 +383,7 @@ def create_app(settings, client=None, keys=None):
                     return JSONResponse(result, headers=headers)
                 await until_disconnect(request, prepare_stream())
                 if not response.is_success:
-                    raise Rejected(response.status_code, "Upstream rejected inference")
+                    await until_disconnect(request, reject_upstream())
                 if "text/event-stream" not in response.headers.get("content-type", ""):
                     raise ValueError("invalid content type for upstream SSE")
                 streaming = True

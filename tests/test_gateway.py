@@ -207,3 +207,24 @@ def test_truncated_stream_returns_terminal_error(tmp_path):
             assert result.text.endswith("data: [DONE]\n\n")
 
     asyncio.run(exercise())
+
+
+def test_upstream_oom_is_reported_without_internal_details(tmp_path):
+    async def backend(request):
+        if json.loads(request.content)["messages"][0]["content"] == "oom":
+            return httpx.Response(500, json={"error": "CUDA out of memory in internal worker"})
+        return httpx.Response(200, json=completion())
+
+    async def exercise():
+        upstream, gateway = setup(tmp_path, backend)
+        async with upstream, gateway:
+            for stream in (False, True):
+                result = await gateway.post("/v1/chat/completions", json={
+                    **CHAT, "stream": stream, "messages": [{"role": "user", "content": "oom"}],
+                })
+                assert result.status_code == 503
+                assert result.json()["error"]["message"] == "Inference backend is out of device memory"
+                assert "internal worker" not in result.text
+            assert (await gateway.post("/v1/chat/completions", json=CHAT)).status_code == 200
+
+    asyncio.run(exercise())

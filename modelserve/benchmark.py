@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import statistics
 import time
 from pathlib import Path
@@ -105,7 +106,7 @@ async def request(client, index, options, prompt):
         status, error = "timeout", "client deadline"
     except (ValueError, httpx.HTTPError) as exc:
         error = str(exc)
-        if "out of memory" in error.lower() or "cuda oom" in error.lower():
+        if any(label in error.lower() for label in ("out of memory", "out of device memory", "cuda oom")):
             status = "oom"
         elif status == "ok":
             status = "invalid_stream"
@@ -122,7 +123,9 @@ async def run(options):
         raise RuntimeError("nvidia-smi is required for GPU experiments")
     verify = Path(options.backend_log)
     backend_evidence = verify.read_text(encoding="utf-8", errors="replace")
-    if "CUDA0" not in backend_evidence or "offloaded" not in backend_evidence:
+    if "CUDA0" not in backend_evidence or not re.search(
+        r"offloaded [1-9]\d*/\d+ layers to GPU", backend_evidence
+    ):
         raise RuntimeError("Expected llama.cpp CUDA layer offload evidence in the backend log")
     print(f"GPU preflight: {sample_gpu(binary)}", flush=True)
     async with httpx.AsyncClient(base_url=options.url, timeout=None, trust_env=False,

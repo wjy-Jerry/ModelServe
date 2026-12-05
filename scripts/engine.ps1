@@ -7,5 +7,5 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $ctx = 4096 * $Slots
-& $Server --model $Weights --alias qwen-local --host $BindAddress --port $Port --n-gpu-layers 99 --parallel $Slots --ctx-size $ctx --metrics
+& $Server --model $Weights --alias qwen-local --host $BindAddress --port $Port --n-gpu-layers 99 --parallel $Slots --ctx-size $ctx --metrics -lv 4
 exit $LASTEXITCODE
