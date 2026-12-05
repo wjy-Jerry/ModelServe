@@ -2,15 +2,15 @@
 
 ## AI Infra
 
-**中文**　在一台主机部署两个 FastAPI 网关实例，通过 Redis 原子租约共享推理并发，使用 PostgreSQL 持久化模型注册、请求幂等与 token 用量。用真实回放、限流和故障恢复实验验证跨实例行为。
+**中文**　在一台主机部署两个 FastAPI 网关，共享一个 RTX 4060 上的 vLLM 推理进程。用 Redis 原子租约控制并发，用 PostgreSQL 持久化模型注册、幂等请求与 token 用量，验证了跨实例限流、网关故障转移和数据库重启后的重放。
 
-**English**　Built a two-replica FastAPI serving layer on one host, with Redis-backed shared inference admission and PostgreSQL persistence for model registration, idempotency and token usage. Verified cross-replica behavior under retries, rate limits and service restarts.
+**English**　Deployed two FastAPI gateways on one host to serve vLLM on a single RTX 4060. Used Redis leases for shared admission and PostgreSQL for model registration, idempotency and token usage. Verified cross-replica rate limits, gateway failover and durable replay after a database restart.
 
 ## LLM Inference
 
-**中文**　在 RTX 4060 上以相同 Qwen 权重和输入 token 序列对照推理后端，执行三轮闭环并发与固定到达率混合负载实验，报告 P95/P99、SLO goodput、显存与错误率。使用 CUDA Events 和 PyTorch Profiler 分析 prefill、decode 及 KV Cache。
+**中文**　在 RTX 4060 上用同源 Qwen 检查点和相同输入 token 序列对照 vLLM、llama.cpp 与 Transformers。使用 CUDA Events 和 PyTorch Profiler 分析 prefill 与 decode。vLLM 的 256 MiB KV 池将四并发实测峰值显存从 4,763 降至 1,447 MiB，三轮中位吞吐为 382 与 385 输出 token/s。
 
-**English**　Benchmarked local inference runtimes against identical Qwen source weights and prompt token sequences on an RTX 4060. Ran repeated closed-loop and fixed-arrival mixed workloads, reported latency and SLO goodput, and used CUDA Events and PyTorch Profiler to inspect prefill, decode and KV-cache allocation.
+**English**　Compared vLLM, llama.cpp and Transformers on an RTX 4060 using the same source Qwen checkpoint and prompt token sequences. Profiled prefill and decode with CUDA Events and PyTorch Profiler. A 256 MiB vLLM KV pool reduced sampled peak GPU memory from 4,763 to 1,447 MiB at four clients, with median throughput of 382 and 385 output tokens/s across three repeats.
 
 ## AI Agent Backend
 
@@ -23,6 +23,8 @@
 **中文**　用 PostgreSQL 条件写入与事务处理并发额度竞争，以 Redis Lua 原子维护限流与租约。构建故障测试覆盖同键并发、重复结算、租约过期、超载背压和服务恢复。
 
 **English**　Implemented atomic quotas and fenced settlement in PostgreSQL alongside Redis Lua rate limits and leases. Built fault tests for same-key races, duplicate settlement, lease expiry, overload backpressure and service recovery.
+
+上述结果来自单机、单物理 GPU 和两个网关进程，数据层使用独立的单实例 Redis 与 PostgreSQL。性能数字对应报告中的模型、负载与运行时配置。[架构与验证边界](v02-serving.md) · [性能报告](v02-performance.md)
 
 ## 新增面试题
 

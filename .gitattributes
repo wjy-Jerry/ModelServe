@@ -2,3 +2,4 @@
 eval/quality-v02.jsonl text eol=lf
 evidence/v02/benchmark/workload.json -text
 evidence/v02/benchmark/*.log -text
+scripts/*.sh text eol=lf
