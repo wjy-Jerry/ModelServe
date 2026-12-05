@@ -1,0 +1,11 @@
+{
+  "models": {
+    "qwen-local": {
+      "revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+      "concurrency": 4,
+      "queue": 16,
+      "max_output": 512,
+      "endpoints": [{"base_url": "http://127.0.0.1:8080", "model": "qwen-local"}]
+    }
+  }
+}
