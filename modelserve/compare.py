@@ -60,7 +60,7 @@ class Adapter:
 
 async def observe(client, adapter, row, scheduled, options):
     start = time.perf_counter()
-    marks, text_marks = [], []
+    marks, text_marks, text_parts, generated_ids = [], [], [], []
     exact_events = 0
     status, count, done, message = "ok", None, False, None
     try:
@@ -78,9 +78,11 @@ async def observe(client, adapter, row, scheduled, options):
                     now = time.perf_counter()
                     if event.text:
                         text_marks.append(now)
+                        text_parts.append(event.text)
                     if event.token_ids and not event.done:
                         exact_events += len(event.token_ids)
                         marks.append((now, len(event.token_ids)))
+                        generated_ids.extend(event.token_ids)
                     if event.count is not None:
                         count = event.count
                     if event.done:
@@ -106,6 +108,7 @@ async def observe(client, adapter, row, scheduled, options):
     return {
         "id": row["id"], "input_tokens": len(row["prompt"]), "planned_output": row["output"],
         "output": count or 0, "status": status, "error": message,
+        "generated_text": "".join(text_parts), "generated_ids": generated_ids,
         "dispatch_lag_ms": to_ms(dispatch), "ttft_ms": first, "e2e_ms": to_ms(e2e),
         "arrival_to_completion_ms": to_ms(e2e + dispatch),
         "token_events_observed": exact_events, "itl_ms": itl,
@@ -151,7 +154,7 @@ async def trial(client, adapter, rows, options, binary):
             await asyncio.sleep(0.25)
 
     async def scheduled(i, row):
-        at = started + i / options.rate
+        at = started + (row["at_s"] if "at_s" in row else i / options.rate)
         await asyncio.sleep(max(0, at - time.perf_counter()))
         return await observe(client, adapter, row, at, options)
 
@@ -161,7 +164,7 @@ async def trial(client, adapter, rows, options, binary):
 
     probe = asyncio.create_task(gpu())
     try:
-        if options.rate:
+        if options.rate or all("at_s" in row for row in rows):
             results = await asyncio.gather(*(scheduled(i, row) for i, row in enumerate(rows)))
         else:
             results, work = [], iter(rows)
