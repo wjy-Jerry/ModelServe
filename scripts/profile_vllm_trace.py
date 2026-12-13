@@ -17,7 +17,7 @@ def aggregate(trace):
             return json.loads(gzip.decompress(trace.read_bytes()))
         return json.loads(trace.read_bytes())
 
-    maxima = Counter()
+    totals = Counter()
     kernels = Counter()
     runtime = Counter()
     features = Counter()
@@ -29,14 +29,14 @@ def aggregate(trace):
         name = event.get("name", "")
         if category in ("kernel", "gpu_memcpy", "gpu_memset", "cuda_runtime", "cuda_driver"):
             counts[category] += 1
-            maxima[category] += duration
+            totals[category] += duration
         if category == "kernel":
             kernels[name] += duration
         if category == "cuda_runtime":
             runtime[name] += duration
         if category == "user_annotation" and name in ("Preprocess", "Forward", "Postprocess", "Sample", "Bookkeep"):
             features[name] += duration
-    return {"events_by_category": dict(counts), "activity_total_us": dict(maxima),
+    return {"events_by_category": dict(counts), "activity_total_us": dict(totals),
             "top_kernels_by_us": kernels.most_common(10), "top_cuda_runtime_by_us": runtime.most_common(10),
             "runner_annotation_total_us": dict(features)}
 

@@ -22,7 +22,10 @@ class Admission:
         waiter = asyncio.get_running_loop().create_future()
         self.waiters.append(waiter)
         try:
-            await asyncio.wait_for(waiter, timeout)
+            # A nested wait_for can swallow caller cancellation on Python 3.11
+            # when release has just fulfilled the waiter.
+            async with asyncio.timeout(timeout):
+                await waiter
         except (TimeoutError, asyncio.CancelledError) as error:
             if waiter in self.waiters:
                 self.waiters.remove(waiter)

@@ -18,13 +18,14 @@ stop() {
     fi
 }
 trap stop EXIT
-for item in baseline prefix-on budget-128 budget-1536 budget-3072 chunk-off kv-64 dispatch graphs kv-40 prefix-graphs; do
+for item in baseline prefix-on budget-128 budget-1536 budget-3072 chunk-off kv-64 dispatch graphs kv-40 prefix-graphs seqs-8; do
     [[ $arm = all || $item = "$arm" ]] || continue
     prefix=--no-enable-prefix-caching
     chunk=--enable-chunked-prefill
     execution=eager
     kv=268435456
     budget=512
+    seqs=4
     case "$item" in
         prefix-on) prefix=--enable-prefix-caching ;;
         budget-128) budget=128 ;;
@@ -35,12 +36,13 @@ for item in baseline prefix-on budget-128 budget-1536 budget-3072 chunk-off kv-6
         kv-40) kv=41943040 ;;
         graphs) execution=graphs ;;
         prefix-graphs) execution=graphs; prefix=--enable-prefix-caching ;;
+        seqs-8) seqs=8 ;;
     esac
     log="$out/$item-engine.log"
-    printf '%s\n' "$item $prefix $chunk budget=$budget kv=$kv execution=$execution" > "$log"
+    printf '%s\n' "$item $prefix $chunk budget=$budget kv=$kv seqs=$seqs execution=$execution" > "$log"
     MODELSERVE_ENGINE_BIND=127.0.0.1 MODELSERVE_ENGINE_EXECUTION="$execution" \
         bash scripts/vllm_wsl.sh "$checkpoint" "$prefix" "$chunk" \
-        --max-num-batched-tokens "$budget" --kv-cache-memory-bytes "$kv" >> "$log" 2>&1 &
+        --max-num-batched-tokens "$budget" --max-num-seqs "$seqs" --kv-cache-memory-bytes "$kv" >> "$log" 2>&1 &
     pid=$!
     ready=no
     for ((attempt=0; attempt<120; attempt++)); do

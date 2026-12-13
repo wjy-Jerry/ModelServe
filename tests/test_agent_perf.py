@@ -1,8 +1,14 @@
 """CPU tests for the performance protocol and deterministic workload."""
+import asyncio
 from collections import deque
+import json
 
+import pytest
+
+from modelserve.admission import Admission
 from scripts.agent_perf import metrics, qualify, select_shortest
 from scripts.agent_workload import build
+from scripts.profile_vllm_trace import aggregate
 
 
 def test_workload_preserves_timing_transcripts_and_group_identity():
@@ -40,3 +46,36 @@ def test_expected_identifier_boundary():
     qualify(run, [req])
     assert not run["requests"][0]["exact_id"]
     assert run["summary"]["expected_id_prefix"] == 0
+
+
+def test_profiler_keeps_host_annotations_separate_from_device_activity(tmp_path):
+    trace = tmp_path / "profile.json"
+    trace.write_text(json.dumps({"traceEvents": [
+        {"cat": "user_annotation", "name": "Forward", "dur": 50},
+        {"cat": "kernel", "name": "cuda_1", "dur": 10},
+        {"cat": "kernel", "name": "cuda_1", "dur": 13},
+        {"cat": "gpu_memcpy", "name": "copy", "dur": 2},
+        {"cat": "cuda_runtime", "name": "cudaStreamSynchronize", "dur": 11},
+    ]}), encoding="utf-8")
+    report = aggregate(trace)
+    assert report["runner_annotation_total_us"] == {"Forward": 50}
+    assert report["activity_total_us"] == {"kernel": 23, "gpu_memcpy": 2, "cuda_runtime": 11}
+    assert report["top_kernels_by_us"] == [("cuda_1", 23)]
+
+
+def test_cancelled_fifo_handoff_keeps_capacity_available():
+    async def exercise():
+        queue = Admission(1, 1)
+        await queue.acquire(1)
+        waiting = asyncio.create_task(queue.acquire(1))
+        await asyncio.sleep(0)
+        assert len(queue.waiters) == 1
+        queue.release()
+        waiting.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await waiting
+        assert queue.active == 0
+        await queue.acquire(1)
+        queue.release()
+
+    asyncio.run(exercise())

@@ -44,8 +44,8 @@ into the active set.
 [GPUModelRunner._update_states](https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/v1/worker/gpu_model_runner.py#L491)
 adds and removes requests from the persistent batch. Its
 [input preparation](https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/v1/worker/gpu_model_runner.py#L862)
-flattens the scheduled token work and constructs positions and block metadata;
-the [execution path](https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/v1/worker/gpu_model_runner.py#L2000)
+flattens the scheduled token work and constructs positions and block metadata.
+The [execution path](https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/v1/worker/gpu_model_runner.py#L2000)
 runs the model and samples results. Timing one HTTP call includes scheduling,
 transport, decoding, detokenization and buffering as well as GPU work.
 [Scheduler.update_from_output](https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/v1/core/sched/scheduler.py#L862)
