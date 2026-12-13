@@ -3,6 +3,8 @@
 set -euo pipefail
 checkpoint=$(realpath "${1:?Pass a verified HF snapshot}")
 out=$(realpath -m "${2:?Pass the Agent matrix output directory}")
+printf '%s  %s\n' fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe \
+  "$checkpoint/model.safetensors" | sha256sum -c -
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 DO_NOT_TRACK=1
 log="$out/sglang-engine.log"
 python -m sglang.launch_server --model-path "$checkpoint" --served-model-name qwen-local \

@@ -1,0 +1,18 @@
+�FO*g\��P0R WSL0NAT !j_
+N�v WSL
+
+Using CPython 3.12.3 interpreter at: /usr/bin/python3
+Creating virtual environment at: /tmp/modelserve-v02-1000/sglang
+Activate with: source /tmp/modelserve-v02-1000/sglang/bin/activate
+Using Python 3.12.3 environment at: /tmp/modelserve-v02-1000/sglang
+  × No solution found when resolving dependencies:
+  ╰─▶ Because there is no version of apache-tvm-ffi==0.1.0b15 and
+      flashinfer-python==0.4.1 depends on apache-tvm-ffi==0.1.0b15, we can
+      conclude that flashinfer-python==0.4.1 cannot be used.
+      And because sglang==0.5.4 depends on flashinfer-python==0.4.1 and
+      you require sglang==0.5.4, we can conclude that your requirements are
+      unsatisfiable.
+
+      hint: `apache-tvm-ffi` was requested with a pre-release marker (e.g.,
+      apache-tvm-ffi==0.1.0b15), but pre-releases weren't enabled (try:
+      `--prerelease=allow`)

@@ -2,6 +2,14 @@
 
 ModelServe serves Qwen2.5-0.5B-Instruct through vLLM on WSL2 and measures inference on one RTX 4060 Laptop GPU. Two FastAPI gateway instances share one engine. Redis owns rate limits and admission leases. PostgreSQL holds model registrations, quota reservations, usage and idempotency records. [v0.2.0-rc.1](https://github.com/wjy-Jerry/ModelServe/releases/tag/v0.2.0-rc.1)
 
+The inference performance experiment replays a fixed burst of 144 Agent requests.
+Prefix caching raised median throughput from **186 to 287 output tokens/s** and
+reduced P95 arrival-to-first-text from **12.42 to 5.83 s**. The 64 MiB KV pool
+saved **204 MiB** of sampled peak device memory and triggered **60 preemptions per
+trial**. The branch also verifies FIFO cancellation handoff and real shared-state
+recovery. [Experiment results](docs/v03-performance.md) ·
+[vLLM source analysis](docs/v03-scheduler.md) · [Reproduction](docs/v03-reproduce.md).
+
 | v0.2 experiment | Measured result |
 |---|---|
 | WSL2 vLLM 0.10.2 CUDA | **382 output tokens/s** at four clients and **4.29 SLO-qualified requests/s** on the fixed-arrival mixed workload. |

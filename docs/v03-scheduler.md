@@ -53,6 +53,15 @@ updates request state and handles completions. Active sequences can change
 at every iteration. This makes continuously scheduled batches different from
 a static client-side batch and from a gateway's concurrency guard.
 
+[GPUModelRunner._bookkeeping_sync](https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/v1/worker/gpu_model_runner.py#L1868)
+discards sampled output for requests partway through a prefill. In the
+synchronous scheduler path it reads sampled token IDs through
+[`_to_list`](https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/v1/worker/gpu_model_runner.py#L3729),
+which uses a pinned host copy and a CUDA event wait before reading the result.
+The purpose is to avoid synchronizing an entire stream for that host read.
+The profiler exposes host-side wait calls separately from their associated GPU
+copy and kernel activity.
+
 ## Chunked prefill and token budget
 
 The [waiting branch](https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/v1/core/sched/scheduler.py#L414)

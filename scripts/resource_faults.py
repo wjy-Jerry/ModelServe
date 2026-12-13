@@ -4,6 +4,7 @@ import asyncio
 import json
 import os
 from pathlib import Path
+import sys
 import time
 import uuid
 
@@ -89,7 +90,7 @@ async def main_run(args):
         log = args.out / f"gateway-{index}.log"
         with log.open("ab") as stream:
             p = await asyncio.create_subprocess_exec(
-                os.sys.executable, "-m", "modelserve.cli", "serve", "--config", str(config),
+                sys.executable, "-m", "modelserve.cli", "serve", "--config", str(config),
                 "--port", str(ports[index]), env={**env, "MODELSERVE_INSTANCE": f"fault-{index}"},
                 stdout=stream, stderr=stream,
             )

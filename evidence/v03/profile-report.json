@@ -1,0 +1,323 @@
+{
+  "prefill-short": {
+    "input_tokens": 240,
+    "output_tokens": 1,
+    "trace": "prefill-short.pt.trace.json.gz",
+    "frontend_traces": [
+      "prefill-short-frontend-0.pt.trace.json.gz"
+    ],
+    "events_by_category": {
+      "gpu_memcpy": 7,
+      "cuda_runtime": 408,
+      "kernel": 276,
+      "cuda_driver": 25,
+      "gpu_memset": 25
+    },
+    "activity_total_us": {
+      "gpu_memcpy": 8.774,
+      "cuda_runtime": 17308.125,
+      "kernel": 23726.889999999992,
+      "cuda_driver": 254.35,
+      "gpu_memset": 34.639
+    },
+    "top_kernels_by_us": [
+      [
+        "ampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn",
+        9819.510000000002
+      ],
+      [
+        "ampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_tn",
+        5268.942999999999
+      ],
+      [
+        "void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_128x1_tn_align8>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_128x1_tn_align8::Params)",
+        1640.117
+      ],
+      [
+        "ampere_fp16_s16816gemm_fp16_128x128_ldg8_relu_f2f_stages_32x5_tn",
+        1593.307
+      ],
+      [
+        "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x64_32x6_tn_align8>(cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x64_32x6_tn_align8::Params)",
+        1583.8420000000006
+      ],
+      [
+        "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<64, 64, 256, 4, false, false, cutlass::half_t, Flash_kernel_traits<64, 64, 256, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)",
+        1263.5390000000002
+      ],
+      [
+        "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int)",
+        1067.488
+      ],
+      [
+        "void vllm::act_and_mul_kernel<c10::Half, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), true>(c10::Half*, c10::Half const*, int)",
+        895.009
+      ],
+      [
+        "void vllm::rotary_embedding_kernel<c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int)",
+        284.34
+      ],
+      [
+        "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*)",
+        168.31300000000002
+      ]
+    ],
+    "top_cuda_runtime_by_us": [
+      [
+        "cudaMemcpyAsync",
+        14815.154999999999
+      ],
+      [
+        "cudaLaunchKernel",
+        2154.773
+      ],
+      [
+        "cudaMemsetAsync",
+        239.41400000000002
+      ],
+      [
+        "cudaFuncSetAttribute",
+        23.780999999999995
+      ],
+      [
+        "cudaOccupancyMaxActiveBlocksPerMultiprocessor",
+        21.913000000000004
+      ],
+      [
+        "cudaDeviceGetAttribute",
+        20.895000000000003
+      ],
+      [
+        "cudaDeviceSynchronize",
+        16.249
+      ],
+      [
+        "cudaStreamIsCapturing",
+        5.395
+      ],
+      [
+        "cudaEventRecordWithFlags",
+        5.373
+      ],
+      [
+        "cudaEventSynchronize",
+        5.177
+      ]
+    ],
+    "runner_annotation_total_us": {}
+  },
+  "prefill-long": {
+    "input_tokens": 1903,
+    "output_tokens": 1,
+    "trace": "prefill-long.pt.trace.json.gz",
+    "frontend_traces": [
+      "prefill-long-frontend-0.pt.trace.json.gz"
+    ],
+    "events_by_category": {
+      "gpu_memcpy": 7,
+      "cuda_runtime": 432,
+      "kernel": 276,
+      "gpu_memset": 25,
+      "cuda_driver": 1
+    },
+    "activity_total_us": {
+      "gpu_memcpy": 12.789,
+      "cuda_runtime": 146858.936,
+      "kernel": 153279.34199999998,
+      "gpu_memset": 57.925999999999995,
+      "cuda_driver": 11.3
+    },
+    "top_kernels_by_us": [
+      [
+        "ampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn",
+        72535.729
+      ],
+      [
+        "ampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_tn",
+        32928.378
+      ],
+      [
+        "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<64, 64, 256, 4, false, false, cutlass::half_t, Flash_kernel_traits<64, 64, 256, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)",
+        22760.022999999997
+      ],
+      [
+        "void vllm::act_and_mul_kernel<c10::Half, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), true>(c10::Half*, c10::Half const*, int)",
+        10288.019
+      ],
+      [
+        "ampere_fp16_s1688gemm_fp16_128x128_ldg8_relu_f2f_tn",
+        8395.231999999998
+      ],
+      [
+        "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int)",
+        1941.942
+      ],
+      [
+        "void vllm::rotary_embedding_kernel<c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int)",
+        1668.595
+      ],
+      [
+        "void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_128x1_tn_align8>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_128x1_tn_align8::Params)",
+        1659.031
+      ],
+      [
+        "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*)",
+        635.676
+      ],
+      [
+        "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::Half>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::Half>, std::array<char*, 1ul>)",
+        247.76299999999992
+      ]
+    ],
+    "top_cuda_runtime_by_us": [
+      [
+        "cudaMemcpyAsync",
+        143985.887
+      ],
+      [
+        "cudaLaunchKernel",
+        2524.7509999999993
+      ],
+      [
+        "cudaMemsetAsync",
+        220.551
+      ],
+      [
+        "cudaOccupancyMaxActiveBlocksPerMultiprocessor",
+        44.86999999999999
+      ],
+      [
+        "cudaFuncSetAttribute",
+        24.022000000000002
+      ],
+      [
+        "cudaDeviceSynchronize",
+        16.672
+      ],
+      [
+        "cudaDeviceGetAttribute",
+        13.635999999999996
+      ],
+      [
+        "cudaStreamIsCapturing",
+        10.594
+      ],
+      [
+        "cudaEventRecordWithFlags",
+        9.172
+      ],
+      [
+        "cudaEventSynchronize",
+        8.781
+      ]
+    ],
+    "runner_annotation_total_us": {}
+  },
+  "short-plus-decode": {
+    "input_tokens": 240,
+    "output_tokens": 17,
+    "trace": "short-plus-decode.pt.trace.json.gz",
+    "frontend_traces": [
+      "short-plus-decode-frontend-0.pt.trace.json.gz"
+    ],
+    "events_by_category": {
+      "gpu_memcpy": 503,
+      "cuda_runtime": 6920,
+      "kernel": 4692,
+      "cuda_driver": 41,
+      "gpu_memset": 41
+    },
+    "activity_total_us": {
+      "gpu_memcpy": 940.5029999999986,
+      "cuda_runtime": 90895.85099999982,
+      "kernel": 154071.68299999926,
+      "cuda_driver": 442.51100000000014,
+      "gpu_memset": 47.07699999999999
+    },
+    "top_kernels_by_us": [
+      [
+        "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+        71673.73000000003
+      ],
+      [
+        "void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_128x1_tn_align8>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_128x1_tn_align8::Params)",
+        27199.982
+      ],
+      [
+        "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+        17180.28
+      ],
+      [
+        "ampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn",
+        9811.478000000001
+      ],
+      [
+        "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<64, 64, 256, 4, false, false, cutlass::half_t, Flash_kernel_traits<64, 64, 256, 4, cutlass::half_t> >, false, false, false, false, true, false, false, false>(flash::Flash_fwd_params)",
+        6605.593000000019
+      ],
+      [
+        "ampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_tn",
+        5262.380999999999
+      ],
+      [
+        "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int)",
+        4115.6940000000295
+      ],
+      [
+        "void vllm::act_and_mul_kernel<c10::Half, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), true>(c10::Half*, c10::Half const*, int)",
+        2730.0760000000005
+      ],
+      [
+        "ampere_fp16_s16816gemm_fp16_128x128_ldg8_relu_f2f_stages_32x5_tn",
+        1591.759
+      ],
+      [
+        "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x64_32x6_tn_align8>(cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x64_32x6_tn_align8::Params)",
+        1583.1950000000004
+      ]
+    ],
+    "top_cuda_runtime_by_us": [
+      [
+        "cudaLaunchKernel",
+        44907.878
+      ],
+      [
+        "cudaMemcpyAsync",
+        44447.81199999999
+      ],
+      [
+        "cudaFuncSetAttribute",
+        505.25199999999967
+      ],
+      [
+        "cudaMemsetAsync",
+        475.49199999999996
+      ],
+      [
+        "cudaDeviceGetAttribute",
+        334.3280000000007
+      ],
+      [
+        "cudaEventSynchronize",
+        85.08699999999999
+      ],
+      [
+        "cudaEventRecordWithFlags",
+        67.148
+      ],
+      [
+        "cudaStreamIsCapturing",
+        37.413
+      ],
+      [
+        "cudaOccupancyMaxActiveBlocksPerMultiprocessor",
+        20.452000000000005
+      ],
+      [
+        "cudaDeviceSynchronize",
+        14.989
+      ]
+    ],
+    "runner_annotation_total_us": {}
+  }
+}

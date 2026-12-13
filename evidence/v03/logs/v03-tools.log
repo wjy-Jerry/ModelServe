@@ -1,0 +1,16 @@
+�FO*g\��P0R WSL0NAT !j_
+N�v WSL
+
+Using CPython 3.12.3 interpreter at: /tmp/modelserve-v02-1000/vllm/bin/python
+Resolved 7 packages in 253ms
+Downloading asyncpg (3.4MiB)
+ Downloaded asyncpg
+Prepared 5 packages in 239ms
+Installed 7 packages in 42ms
+ + asyncpg==0.31.0
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==8.4.2
+ + redis==7.1.0

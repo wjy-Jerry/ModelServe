@@ -73,16 +73,24 @@ def main():
                 if candidates:
                     break
                 time.sleep(.25)
-            if len(candidates) != 1:
-                raise RuntimeError(f"Expected exactly one CUDA trace for {label}, found {candidates}")
-            recorded, = candidates
-            report = aggregate(recorded)
-            if not report["events_by_category"].get("kernel"):
-                raise RuntimeError("No CUDA kernel events were recorded")
+            profiles = [(path, aggregate(path)) for path in sorted(candidates)]
+            workers = [(path, report) for path, report in profiles
+                       if report["events_by_category"].get("kernel")]
+            if len(workers) != 1:
+                raise RuntimeError(f"Expected one GPU worker trace for {label}, found {len(workers)}")
+            recorded, report = workers[0]
             name = label + (".pt.trace.json.gz" if recorded.suffix == ".gz" else ".pt.trace.json")
             recorded.rename(args.traces / name)
+            frontend_names = []
+            for index, (path, _) in enumerate(profiles):
+                if path == recorded:
+                    continue
+                compression = ".gz" if path.suffix == ".gz" else ""
+                frontend = f"{label}-frontend-{index}.pt.trace.json{compression}"
+                path.rename(args.traces / frontend)
+                frontend_names.append(frontend)
             reports[label] = {"input_tokens": len(row["prompt"]), "output_tokens": budget,
-                              "trace": name, **report}
+                              "trace": name, "frontend_traces": frontend_names, **report}
             args.out.write_text(json.dumps(reports, indent=2) + "\n", encoding="utf-8")
 
 

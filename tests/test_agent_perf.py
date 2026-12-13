@@ -42,7 +42,7 @@ def test_metrics_aggregate_replicas_and_ignore_gauges():
 
 def test_expected_identifier_boundary():
     req = {"id": "a", "size": "short", "tenant": "interactive", "turn": 2, "expected": "DOCK-A0"}
-    run = {"summary": {}, "requests": [{"id": "a", "generated_text": " DOCK-A01 "}]}
+    run = {"summary": {}, "requests": [{"id": "a", "status": "ok", "generated_text": " DOCK-A01 "}]}
     qualify(run, [req])
     assert not run["requests"][0]["exact_id"]
     assert run["summary"]["expected_id_prefix"] == 0

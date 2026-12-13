@@ -1,0 +1,10 @@
+�FO*g\��P0R WSL0NAT !j_
+N�v WSL
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/tmp/modelserve-v02-1000/sglang/lib/python3.12/site-packages/sgl_kernel/__init__.py", line 9, in <module>
+    _preload_cuda_library()
+  File "/tmp/modelserve-v02-1000/sglang/lib/python3.12/site-packages/sgl_kernel/load_utils.py", line 220, in _preload_cuda_library
+    raise RuntimeError("Could not find CUDA lib directory.")
+RuntimeError: Could not find CUDA lib directory.

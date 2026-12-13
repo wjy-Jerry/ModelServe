@@ -1,0 +1,9 @@
+�FO*g\��P0R WSL0NAT !j_
+N�v WSL
+
+Using Python 3.12.3 environment at: /tmp/modelserve-v02-1000/sglang
+  × No solution found when resolving dependencies:
+  ╰─▶ Because sglang==0.5.5 depends on transformers==4.57.1 and you require
+      sglang==0.5.5, we can conclude that you require transformers==4.57.1.
+      And because you require transformers==4.57.6, we can conclude that your
+      requirements are unsatisfiable.

@@ -1,0 +1,49 @@
+[
+  {
+    "case": "overload",
+    "statuses": [
+      503,
+      503,
+      503,
+      503,
+      503,
+      504
+    ],
+    "lease_during_load": 1
+  },
+  {
+    "case": "cancel",
+    "upstream_closed": true,
+    "leases": 0,
+    "pending": 0
+  },
+  {
+    "case": "redis_outage",
+    "live": 200,
+    "readiness": 503,
+    "request": 503,
+    "recovered": true,
+    "leases": 0,
+    "pending": 0
+  },
+  {
+    "case": "postgres_outage",
+    "live": 200,
+    "readiness": 503,
+    "request": 503,
+    "recovered": true,
+    "leases": 0,
+    "pending": 0
+  },
+  {
+    "case": "gateway_crash",
+    "lease_at_exit": 1,
+    "surviving_gateway_recovery_s": 6.923316388999865,
+    "pending": 0,
+    "leases": 0,
+    "restarted": true,
+    "attempt": "uncertain",
+    "conservative_reserved_tokens": 8,
+    "duplicate_status": 409
+  }
+]

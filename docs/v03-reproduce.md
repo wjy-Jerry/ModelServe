@@ -36,7 +36,8 @@ python -m scripts.summarize_agent_runs --baseline runtime/agent-performance/base
   runtime/agent-performance/budget-1536.json runtime/agent-performance/budget-3072.json \
   runtime/agent-performance/chunk-off.json runtime/agent-performance/kv-64.json \
   runtime/agent-performance/kv-40.json runtime/agent-performance/dispatch-{fifo,shortest}.json \
-  runtime/agent-performance/graphs.json runtime/agent-performance/prefix-graphs.json
+  runtime/agent-performance/graphs.json runtime/agent-performance/prefix-graphs.json \
+  runtime/agent-performance/seqs-8.json
 ```
 
 Include completed arms only in the aggregation command. The SGLang arm uses a
@@ -48,6 +49,11 @@ python3.12 -m venv runtime/sglang-venv
 source runtime/sglang-venv/bin/activate
 python -m pip install 'sglang==0.5.5'
 python -m pip install -e .
+export CUDA_HOME="$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')/nvidia/cuda_runtime"
+# If libnuma.so.1 is absent, add the Ubuntu libnuma1 library in the lab directory.
+mkdir -p runtime/sglang-system
+(cd runtime/sglang-system && apt-get download libnuma1 && dpkg-deb -x libnuma1_*.deb .)
+export LD_LIBRARY_PATH="$PWD/runtime/sglang-system/usr/lib/x86_64-linux-gnu:/usr/lib/wsl/lib"
 bash scripts/sglang_agent.sh /path/to/qwen runtime/agent-performance
 ```
 
@@ -59,10 +65,14 @@ those headers were extracted into a temporary directory and exposed through
 
 ```bash
 python -m scripts.fused_residual_norm --out runtime/agent-performance/fused-norm.json
+python -m pip install matplotlib
+python -m scripts.plot_agent_runs --summary runtime/agent-performance/summary.json \
+  --out runtime/agent-performance/agent-performance.png
 
 # Terminal 1
 export VLLM_TORCH_PROFILER_DIR="$PWD/runtime/agent-performance/traces"
 export VLLM_TORCH_PROFILER_WITH_STACK=0
+export VLLM_CUSTOM_SCOPES_FOR_PROFILING=1
 bash scripts/vllm_wsl.sh /path/to/qwen --max-num-batched-tokens 3072 --kv-cache-memory-bytes 268435456
 # Terminal 2
 python -m scripts.profile_vllm_trace \

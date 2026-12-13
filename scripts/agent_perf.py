@@ -84,9 +84,10 @@ def qualify(result, rows):
     for output in result["requests"]:
         request = by_id[output["id"]]
         answer = output["generated_text"].strip()
+        expected = request["expected"]
         output.update(size=request["size"], tenant=request["tenant"], turn=request["turn"],
-                      exact_id=answer.startswith(request["expected"]) and
-                      (len(answer) == len(request["expected"]) or not answer[len(request["expected"])].isalnum()))
+                      exact_id=output["status"] == "ok" and answer.startswith(expected) and
+                      (len(answer) == len(expected) or not answer[len(expected)].isalnum()))
     result["requests"].sort(key=lambda row: row["id"])
     result["summary"]["expected_id_prefix"] = sum(row["exact_id"] for row in result["requests"])
 

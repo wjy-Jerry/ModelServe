@@ -44,9 +44,13 @@ def summarize(data, baseline):
             "workload_sha256": data["workload_sha256"], "repeats": len(trials),
             "token_sequence_matches_vs_reference": matching, "token_comparable_requests": comparable}
     scalar = ("requests", "successful", "within_slo", "throughput_tok_per_s", "throughput_req_per_s",
-              "goodput_req_per_s", "error_rate", "oom_rate", "timeout_rate", "gpu_peak_mib", "expected_id_prefix")
+              "goodput_req_per_s", "error_rate", "oom_rate", "timeout_rate", "gpu_peak_mib")
     for key in scalar:
         base[key] = spread([trial["summary"][key] for trial in trials])
+    # Older recorded trials can flag a leading ID before an aborted stream.
+    base["expected_id_prefix"] = spread([
+        sum(row["status"] == "ok" and row["exact_id"] for row in trial["requests"]) for trial in trials
+    ])
     for key in ("ttft_ms", "tpot_ms", "itl_ms", "arrival_to_completion_ms", "dispatch_lag_ms",
                 "gpu_utilization_pct"):
         base[key] = {p: spread([trial["summary"][key].get(p) for trial in trials])
@@ -56,13 +60,18 @@ def summarize(data, baseline):
         for trial in trials if trial["engine_delta"].get("vllm:prefix_cache_queries", 0)
     ])
     base["preemptions"] = spread([trial["engine_delta"].get("vllm:num_preemptions") for trial in trials])
-    all_first = []
+    all_first, tokens_first = [], []
     for trial in trials:
         first = [row["dispatch_lag_ms"] + row["ttft_ms"] for row in trial["requests"]
                  if row["status"] == "ok" and row["ttft_ms"] is not None]
         all_first.append(percentiles(first))
+        tokens_first.append(percentiles([row["dispatch_lag_ms"] + row["token_first_ms"]
+                                        for row in trial["requests"] if row["status"] == "ok" and
+                                        row["token_first_ms"] is not None]))
     base["arrival_to_text_ms"] = {p: spread([trial.get(p) for trial in all_first])
                                   for p in ("p50", "p95", "p99")}
+    base["arrival_to_token_ms"] = {p: spread([trial.get(p) for trial in tokens_first])
+                                   for p in ("p50", "p95", "p99")}
     base["cohorts"] = {
         group: [cohort(trial, group, data["slo"]) for trial in trials]
         for group in ("short", "long")

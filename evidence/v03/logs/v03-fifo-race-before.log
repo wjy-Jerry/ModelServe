@@ -1,0 +1,9 @@
+�FO*g\��P0R WSL0NAT !j_
+N�v WSL
+
+Downloading cpython-3.11.14-linux-x86_64-gnu (download) (29.1MiB)
+ Downloaded cpython-3.11.14-linux-x86_64-gnu (download)
+Installed Python 3.11.14 in 3.14s
+ + cpython-3.11.14-linux-x86_64-gnu (python3.11)
+warning: `<home>/.local/bin` is not on your PATH. To use installed Python executables, run `export PATH="<home>/.local/bin:$PATH"` or `uv python update-shell`.
+3.11.14 cancellation_propagated False active_after_cancel 1

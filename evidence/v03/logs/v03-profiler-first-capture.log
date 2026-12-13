@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<workspace>/outputs/ModelServe/scripts/profile_vllm_trace.py", line 90, in <module>
+    main()
+  File "<workspace>/outputs/ModelServe/scripts/profile_vllm_trace.py", line 77, in main
+    raise RuntimeError(f"Expected exactly one CUDA trace for {label}, found {candidates}")
+RuntimeError: Expected exactly one CUDA trace for prefill-short, found {PosixPath('<workspace>/work/v03-runs/traces/wjy_21035.1797135836866633840.pt.trace.json.gz'), PosixPath('<workspace>/work/v03-runs/traces/wjy_20235.async_llm.1797135836858051562.pt.trace.json.gz')}

@@ -1,0 +1,1 @@
+{"queue_timeout": 0.35, "request_timeout": 2, "idempotency_ttl": 60, "requests_per_minute": 1000, "models": {"perf-c69d2f1e947a": {"revision": "fixture", "concurrency": 1, "queue": 1, "max_output": 8, "endpoints": [{"base_url": "http://127.0.0.1:18125", "model": "fixture"}]}}}
