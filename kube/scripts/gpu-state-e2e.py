@@ -22,6 +22,7 @@ def main():
 
     if not k("config", "current-context").strip().startswith("kind-"):
         raise RuntimeError("Use a disposable kind cluster")
+
     def payload(stream):
         return {"model": "qwen", "messages": [{"role": "user", "content": "List three primary colors briefly."}],
                 "max_tokens": 16, "temperature": 0, "stream": stream, "return_token_ids": True,
@@ -31,7 +32,7 @@ def main():
         profiles = []
         for _ in range(3):
             start = time.perf_counter()
-            frames, token_times = [], []
+            frames, frame_times, token_times = [], [], []
             first = usage = None
             with http.stream("POST", "/v1/chat/completions", json=payload(True)) as response:
                 response.raise_for_status()
@@ -42,19 +43,24 @@ def main():
                     text = line[5:].strip()
                     if text == "[DONE]":
                         frames.append(text)
+                        frame_times.append((time.perf_counter() - start) * 1000)
                         break
                     value = json.loads(text)
                     mark = time.perf_counter() - start
                     frames.append(value)
+                    frame_times.append(mark * 1000)
                     assert "error" not in value, value
                     usage = value.get("usage") or usage
                     for choice in value.get("choices", []):
                         if (choice.get("delta") or {}).get("content") and first is None:
                             first = mark
-                        token_times.extend([mark] * len(choice.get("token_ids") or []))
+                        token_ids = choice.get("token_ids") or []
+                        if len(token_ids) == 1:
+                            token_times.append(mark)
             assert frames[-1] == "[DONE]" and first is not None and usage["completion_tokens"] == 16
             profiles.append({"ttft_ms": first*1000, "duration_ms": (time.perf_counter()-start)*1000,
-                             "instance": instance, "usage": usage, "raw": frames, "visible_token_events":len(token_times),
+                             "instance": instance, "usage": usage, "raw": frames, "frame_elapsed_ms": frame_times,
+                             "singleton_token_events": len(token_times),
                              "tpot_ms": (token_times[-1]-token_times[0])*1000/15
                              if len(token_times)==16 else None})
         (args.out / "cuda-streaming.json").write_text(json.dumps(profiles, indent=2)+"\n", encoding="utf-8")

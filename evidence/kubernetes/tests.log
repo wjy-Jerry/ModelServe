@@ -1,0 +1,5 @@
+?   	github.com/wjy-Jerry/ModelServe/kube/api/v1alpha1	[no test files]
+?   	github.com/wjy-Jerry/ModelServe/kube/cmd/modelserve	[no test files]
+ok  	github.com/wjy-Jerry/ModelServe/kube/internal/controller	6.303s
+ok  	github.com/wjy-Jerry/ModelServe/kube/internal/routing	0.017s
+?   	github.com/wjy-Jerry/ModelServe/kube/internal/worker	[no test files]

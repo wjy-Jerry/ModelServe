@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"modelserve_router_requests_total","instance":"10.244.1.27:8080","job":"modelserve","policy":"RoundRobin","result":"ok","service":"gpulab-router"},"value":[1797358904.777,"11"]}]}}

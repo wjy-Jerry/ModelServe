@@ -1,0 +1,12 @@
+GitHub Actions run 49613222721, kind-e2e job 152787963959
+Source cd6feee7f5399983e00d6b2887b7b85e7ebeed30
+
+2026-12-15T18:21:25.9672337Z pod_kill replacement_s=3.13639624999999 responses=[200, 200, 502, 200]
+2026-12-15T18:21:29.4981769Z worker_timeout timeout_status=504 recovered=True
+2026-12-15T18:21:29.5583303Z stream_cancel got_frame=True subsequent_request=ok
+2026-12-15T18:21:37.8405232Z File "kube/scripts/kind-e2e.py", line 127, in run
+    await pressure
+2026-12-15T18:21:37.8407369Z File "kube/scripts/kind-e2e.py", line 118, in load_client
+    await http.post(path, json=payload(delay=450))
+2026-12-15T18:21:37.8429614Z httpx.ReadTimeout
+2026-12-15T18:21:37.8865980Z Process completed with exit code 1.

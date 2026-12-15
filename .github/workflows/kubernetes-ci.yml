@@ -45,14 +45,13 @@ jobs:
       - run: bash kube/scripts/deploy-kind.sh
       - run: |
           mkdir -p runtime/kube-ci
-          kubectl -n modelserve port-forward service/modelserve-router 18180:8080 > runtime/kube-ci/port-forward.log 2>&1 &
-          forward=$!
-          trap 'kill "$forward" 2>/dev/null || true' EXIT
-          for i in {1..20}; do
-            if curl -fsS http://127.0.0.1:18180/health >/dev/null; then break; fi
-            sleep 1
-          done
-          python kube/scripts/kind-e2e.py --out runtime/kube-ci
+          kubectl -n modelserve expose deployment/modelserve-router --name e2e-router --type NodePort --port 8080
+          trap 'kubectl -n modelserve delete service e2e-router --ignore-not-found' EXIT
+          node=$(docker inspect --format '{{(index .NetworkSettings.Networks "kind").IPAddress}}' modelserve-kube-control-plane)
+          port=$(kubectl -n modelserve get service e2e-router -o 'jsonpath={.spec.ports[0].nodePort}')
+          url="http://${node}:${port}"
+          curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 "${url}/health/fixture"
+          python kube/scripts/kind-e2e.py --url "$url" --out runtime/kube-ci
       - if: always()
         run: |
           mkdir -p runtime/kube-ci

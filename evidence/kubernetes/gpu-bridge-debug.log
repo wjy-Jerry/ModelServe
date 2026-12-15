@@ -1,0 +1,44 @@
+* Connected to 172.18.0.1 (172.18.0.1) port 18192
+> GET /health HTTP/1.1
+> Host: 172.18.0.1:18192
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< date: Tue, 15 Dec 2026 18:14:42 GMT
+< server: uvicorn
+< content-length: 0
+< vary: Origin
+<
+* Connection #0 to host 172.18.0.1 left intact
+*   Trying 172.18.0.1:18192...
+* Connected to 172.18.0.1 (172.18.0.1) port 18192 (#0)
+> GET /health HTTP/1.1
+> Host: 172.18.0.1:18192
+> User-Agent: curl/7.88.1
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< date: Tue, 15 Dec 2026 18:14:42 GMT
+< server: uvicorn
+< content-length: 0
+< vary: Origin
+<
+* Connection #0 to host 172.18.0.1 left intact
+*   Trying 172.18.0.1:18192...
+* Connected to 172.18.0.1 (172.18.0.1) port 18192 (#0)
+> GET /health HTTP/1.1
+> Host: 172.18.0.1:18192
+> User-Agent: curl/7.88.1
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< date: Tue, 15 Dec 2026 18:14:43 GMT
+< server: uvicorn
+< content-length: 0
+< vary: Origin
+<
+* Connection #0 to host 172.18.0.1 left intact
+http://172.18.0.1fc00:f853:ccd:e793::1:18192
+error: timed out waiting for the condition on modeldeployments/qwen
+{"conditions":[{"lastTransitionTime":"2026-12-15T18:12:22Z","message":"External worker readiness probe has not passed","observedGeneration":1,"reason":"Probing","status":"False","type":"Ready"}],"desiredReplicas":1,"observedGeneration":1}

@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"vllm:num_requests_running","engine":"0","instance":"172.18.0.1:18192","job":"external-workers","model_name":"qwen-local"},"value":[1797358787.905,"0"]}]}}

@@ -1,0 +1,17 @@
+Linux 5.15.167.4-microsoft-standard-WSL2
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4060 Laptop GPU, 572.83, 8188 MiB
+3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+2.8.0+cu128 12.8 True 0.10.2 4.57.6
+fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe model.safetensors
+NAME                            STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                       CONTAINER-RUNTIME
+modelserve-kube-control-plane   Ready    control-plane   21m   v1.32.2   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.0.3
+modelserve-kube-worker          Ready    <none>          21m   v1.32.2   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.0.3
+modelserve-kube-worker2         Ready    <none>          21m   v1.32.2   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.0.3
+Client Version: v1.32.2
+Kustomize Version: v5.5.0
+Server Version: v1.32.2
+go version go1.24.11 linux/amd64
+v3.17.4+g595a05d
+kind v0.27.0 go1.23.6 linux/amd64
+28.5.2

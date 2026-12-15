@@ -1,0 +1,50 @@
+[
+  {
+    "case": "rolling_update",
+    "before": {
+      "fixture-6977954d97-7w7zr": "modelserve-kube-worker2",
+      "fixture-6977954d97-bvlrz": "modelserve-kube-worker",
+      "fixture-6977954d97-s28z9": "modelserve-kube-worker2"
+    },
+    "after": {
+      "fixture-5cdddd998d-9lsdl": "modelserve-kube-worker",
+      "fixture-5cdddd998d-lxwm4": "modelserve-kube-worker2",
+      "fixture-5cdddd998d-nvlz9": "modelserve-kube-worker"
+    }
+  },
+  {
+    "case": "pod_kill",
+    "replacement_s": 2.990977590000057,
+    "responses": [
+      200,
+      502,
+      200
+    ],
+    "replacement_pods": {
+      "fixture-5cdddd998d-jgqz9": "modelserve-kube-worker",
+      "fixture-5cdddd998d-lxwm4": "modelserve-kube-worker2",
+      "fixture-5cdddd998d-nvlz9": "modelserve-kube-worker"
+    }
+  },
+  {
+    "case": "worker_timeout",
+    "timeout_status": 504,
+    "recovered": true
+  },
+  {
+    "case": "stream_cancel",
+    "got_frame": true,
+    "subsequent_request": "ok"
+  },
+  {
+    "case": "autoscale",
+    "start_replicas": 1,
+    "peak_replicas": 3,
+    "final_replicas": 1,
+    "shrink_after_pressure_s": 25.36568566599999,
+    "load_statuses": {
+      "429": 188,
+      "200": 84
+    }
+  }
+]

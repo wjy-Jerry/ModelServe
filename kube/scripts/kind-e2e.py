@@ -1,6 +1,7 @@
 """Exercise actual Pods and Kubernetes resources in a dedicated kind cluster."""
 import argparse
 import asyncio
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -58,7 +59,7 @@ async def run(args):
         return (status.get("desiredReplicas", 0), status.get("readyReplicas", 0)) == (desired, desired)
 
     path = args.url + "/v1/chat/completions"
-    async with httpx.AsyncClient(timeout=8, trust_env=False) as http:
+    async with httpx.AsyncClient(timeout=12, trust_env=False) as http:
         ok = await http.post(path, json=payload())
         assert ok.status_code == 200, ok.text
         original = await eventually(pods)
@@ -109,13 +110,15 @@ async def run(args):
                                         "targetQueue": 1, "downscaleSeconds": 10}}}
         kubectl(namespace, "patch", "inferenceservice", "fixture", "--type=merge", "-p", json.dumps(cfg))
         start = time.monotonic()
+        load_statuses = Counter()
 
         async def load():
-            await asyncio.gather(*(load_client(i) for i in range(10)))
+            await asyncio.gather(*(load_client() for _ in range(10)))
 
-        async def load_client(_):
+        async def load_client():
             while time.monotonic() - start < 13:
-                await http.post(path, json=payload(delay=450))
+                reply = await http.post(path, json=payload(delay=450))
+                load_statuses[reply.status_code] += 1
                 await asyncio.sleep(.025)
 
         pressure = asyncio.create_task(load())
@@ -125,10 +128,11 @@ async def run(args):
             peak = max(peak, state["status"].get("desiredReplicas", 1))
             await asyncio.sleep(.3)
         await pressure
+        assert load_statuses[200] and set(load_statuses) <= {200, 429, 503}, load_statuses
         assert peak >= 2, "sustained queue pressure failed to scale up"
         await eventually(lambda: scaling(1), limit=62)
         record("autoscale", start_replicas=1, peak_replicas=peak, final_replicas=1,
-               shrink_after_pressure_s=time.monotonic()-start-13)
+               shrink_after_pressure_s=time.monotonic()-start-13, load_statuses=load_statuses)
         kubectl(namespace, "patch", "inferenceservice", "fixture", "--type=merge", "-p",
                 '{"spec":{"autoscaling":null}}')
         kubectl(namespace, "patch", "modeldeployment", "fixture", "--type=merge", "-p",

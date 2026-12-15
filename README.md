@@ -10,6 +10,15 @@ trial**. The branch also verifies FIFO cancellation handoff and real shared-stat
 recovery. [Experiment results](docs/v03-performance.md) ·
 [vLLM source analysis](docs/v03-scheduler.md) · [Reproduction](docs/v03-reproduce.md).
 
+The Kubernetes lab adds a Go/Kubebuilder Operator, `ModelDeployment` and
+`InferenceService` CRDs, a Helm chart, readiness-aware SSE routing, bounded
+queues, and TTFT/queue-driven scaling. On kind, a forced fixture Pod kill
+recovered in **2.99 s** and scaling moved **1 → 3 → 1**. The four-policy
+matrix uses controlled SSE workers, and Round Robin remains the default.
+A separate GPU run verified streams through both the existing Gateway and
+the Go Router to one WSL2 CUDA vLLM worker. [Kubernetes results and methods](docs/kubernetes-experiments.md) ·
+[Architecture](docs/kubernetes-design.md) · [Run the lab](docs/kubernetes-reproduce.md).
+
 | v0.2 experiment | Measured result |
 |---|---|
 | WSL2 vLLM 0.10.2 CUDA | **382 output tokens/s** at four clients and **4.29 SLO-qualified requests/s** on the fixed-arrival mixed workload. |
@@ -128,8 +137,9 @@ GitHub Actions separates CPU gateway contract tests from Redis/PostgreSQL consis
 ## Scope
 
 - **Deployment.** The measured multi-instance deployment has two gateways on one host sharing one physical GPU and one native vLLM process. The GPU container experiment is a separate CUDA passthrough and streaming smoke test.
+- **Kubernetes.** The local kind cluster uses simulated inference workers for multi-instance comparisons and one probed WSL2 CUDA worker for real generation. Router state is process-local. The managed GPU Pod manifest requires a device plugin and a model PVC.
 - **State and outages.** Redis and PostgreSQL each run as a single instance without high-availability replication or automatic promotion. Replica failover and durable replay after restart were tested. New requests fail closed when shared state is unavailable.
 - **API and accounting.** Text chat supports SSE. Completed non-streaming calls can replay with an `Idempotency-Key`. Output quota resets on UTC day boundaries. Usage settlement depends on the upstream report. A request that ends without usage can retain its reserved budget.
-- **Engine coverage.** SGLang 0.5.4 was not validated at runtime. Its pinned Apache TVM FFI dependency blocked setup. The benchmark report covers the measured vLLM, llama.cpp and Transformers configurations.
+- **Engine coverage.** The v0.2 SGLang 0.5.4 dependency blocked runtime verification. A later standalone WSL2 experiment ran SGLang 0.5.5. The Kubernetes CUDA test uses vLLM 0.10.2. [Engine experiments](docs/v03-performance.md)
 
 Third-party runtimes provide the tokenizer, kernels and backend scheduling. The repository ships no model weights or third-party runtime binaries. See [NOTICE](NOTICE.md) for source and weight licenses.

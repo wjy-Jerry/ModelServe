@@ -1,0 +1,78 @@
+Cluster "kind-modelserve-kube" set.
+NAME                            STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                       CONTAINER-RUNTIME
+modelserve-kube-control-plane   Ready    control-plane   7m51s   v1.32.2   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.0.3
+modelserve-kube-worker          Ready    <none>          7m39s   v1.32.2   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.0.3
+modelserve-kube-worker2         Ready    <none>          7m39s   v1.32.2   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.0.3
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  65.24MB
+
+Step 1/5 : FROM scratch
+ --->
+Step 2/5 : COPY ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+ ---> Using cache
+ ---> e53b39d6abfe
+Step 3/5 : COPY modelserve /modelserve
+ ---> Using cache
+ ---> d3c58cb378ed
+Step 4/5 : USER 10001:10001
+ ---> Using cache
+ ---> 1e40c6619fce
+Step 5/5 : ENTRYPOINT ["/modelserve"]
+ ---> Using cache
+ ---> 6e15f40b2f7c
+Successfully built 6e15f40b2f7c
+Successfully tagged modelserve-kube:dev
+node/modelserve-kube-control-plane condition met
+node/modelserve-kube-worker condition met
+node/modelserve-kube-worker2 condition met
+NAME                            STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                       CONTAINER-RUNTIME
+modelserve-kube-control-plane   Ready    control-plane   7m52s   v1.32.2   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.0.3
+modelserve-kube-worker          Ready    <none>          7m40s   v1.32.2   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.0.3
+modelserve-kube-worker2         Ready    <none>          7m40s   v1.32.2   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.0.3
+Image: "modelserve-kube:dev" with ID "sha256:6e15f40b2f7c55d7db9dfe1e55734528a95c4bbbc2edf52ac291743b6e322b99" not yet present on node "modelserve-kube-worker", loading...
+Image: "modelserve-kube:dev" with ID "sha256:6e15f40b2f7c55d7db9dfe1e55734528a95c4bbbc2edf52ac291743b6e322b99" not yet present on node "modelserve-kube-worker2", loading...
+Image: "modelserve-kube:dev" with ID "sha256:6e15f40b2f7c55d7db9dfe1e55734528a95c4bbbc2edf52ac291743b6e322b99" not yet present on node "modelserve-kube-control-plane", loading...
+Release "modelserve" does not exist. Installing it now.
+NAME: modelserve
+LAST DEPLOYED: Wed Dec 16 02:06:08 2026
+NAMESPACE: modelserve
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+inferenceservice.inference.modelserve.io/fixture condition met
+deployment "fixture" successfully rolled out
+Image: "modelserve-gateway:dev" with ID "sha256:1be9e467d920347a8f1f5c7707cf97e00bcbdef6d4bdc50036836947505b50b9" not yet present on node "modelserve-kube-worker", loading...
+Image: "modelserve-gateway:dev" with ID "sha256:1be9e467d920347a8f1f5c7707cf97e00bcbdef6d4bdc50036836947505b50b9" not yet present on node "modelserve-kube-worker2", loading...
+Image: "modelserve-gateway:dev" with ID "sha256:1be9e467d920347a8f1f5c7707cf97e00bcbdef6d4bdc50036836947505b50b9" not yet present on node "modelserve-kube-control-plane", loading...
+Waiting for deployment "modelserve-gateway" rollout to finish: 0 of 1 updated replicas are available...
+deployment "modelserve-gateway" successfully rolled out
+RoundRobin 1 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+LeastOutstanding 1 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+QueueAware 1 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+PrefixAware 1 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+LeastOutstanding 2 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+QueueAware 2 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+PrefixAware 2 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+RoundRobin 2 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+QueueAware 3 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+PrefixAware 3 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+RoundRobin 3 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+LeastOutstanding 3 {'ok': 140, 'http_504': 4} 15.18 goodput req/s
+Traceback (most recent call last):
+  File "/mnt/d/新建文件夹 (2)/2026-12-05/modelserve-llm-inference-serving-infrastructure-ai/outputs/ModelServe/kube/scripts/kind-e2e.py", line 140, in <module>
+    asyncio.run(run(cli.parse_args()))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/d/新建文件夹 (2)/2026-12-05/modelserve-llm-inference-serving-infrastructure-ai/outputs/ModelServe/kube/scripts/kind-e2e.py", line 73, in run
+    assert len(after) == len(original) and not set(after) & set(original)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,22 @@
+[
+  {
+    "store": "postgres",
+    "during_outage": {
+      "liveness": 200,
+      "readiness": 503,
+      "request": 503
+    },
+    "recovered_s": 1.9427768279999782,
+    "durable_replay": true
+  },
+  {
+    "store": "redis",
+    "during_outage": {
+      "liveness": 200,
+      "readiness": 503,
+      "request": 503
+    },
+    "recovered_s": 2.929173578000018,
+    "durable_replay": true
+  }
+]

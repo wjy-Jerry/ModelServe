@@ -1,0 +1,20 @@
+?   	github.com/wjy-Jerry/ModelServe/kube/api/v1alpha1	[no test files]
+?   	github.com/wjy-Jerry/ModelServe/kube/cmd/modelserve	[no test files]
+--- FAIL: TestRealAPIReconcilesRolloutAndEndpointReadiness (3.15s)
+    envtest_test.go:36: unable to install CRDs onto control plane: unable to create CRD instances: unable to create CRD "modeldeployments.inference.modelserve.io": CustomResourceDefinition.apiextensions.k8s.io "modeldeployments.inference.modelserve.io" is invalid: spec.validation.openAPIV3Schema.properties[spec].x-kubernetes-validations[0].rule: Invalid value: apiextensions.ValidationRule{Rule:"(has(self.image) && self.image != ”) != (has(self.externalURL) && self.externalURL != ”)", Message:"Choose image or externalURL", MessageExpression:"", Reason:(*apiextensions.FieldValueErrorReason)(nil), FieldPath:"", OptionalOldSelf:(*bool)(nil)}: compilation failed: ERROR: <input>:1:35: Syntax error: token recognition error at: '”'
+         | (has(self.image) && self.image != ”) != (has(self.externalURL) && self.externalURL != ”)
+         | ..................................＾
+        ERROR: <input>:1:36: Syntax error: mismatched input ')' expecting {'[', '{', '(', '.', '-', '!', 'true', 'false', 'null', NUM_FLOAT, NUM_INT, NUM_UINT, STRING, BYTES, IDENTIFIER}
+         | (has(self.image) && self.image != ”) != (has(self.externalURL) && self.externalURL != ”)
+         | ..................................．^
+        ERROR: <input>:1:87: Syntax error: token recognition error at: '”'
+         | (has(self.image) && self.image != ”) != (has(self.externalURL) && self.externalURL != ”)
+         | ..................................．...................................................＾
+        ERROR: <input>:1:88: Syntax error: mismatched input ')' expecting {'[', '{', '(', '.', '-', '!', 'true', 'false', 'null', NUM_FLOAT, NUM_INT, NUM_UINT, STRING, BYTES, IDENTIFIER}
+         | (has(self.image) && self.image != ”) != (has(self.externalURL) && self.externalURL != ”)
+         | ..................................．...................................................．^
+FAIL
+FAIL	github.com/wjy-Jerry/ModelServe/kube/internal/controller	3.164s
+ok  	github.com/wjy-Jerry/ModelServe/kube/internal/routing	0.019s
+?   	github.com/wjy-Jerry/ModelServe/kube/internal/worker	[no test files]
+FAIL

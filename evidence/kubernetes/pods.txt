@@ -1,0 +1,11 @@
+NAME                                 READY   STATUS    RESTARTS   AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+fixture-5445d8d5b5-b76px             1/1     Running   0          9m15s   10.244.1.28   modelserve-kube-worker2   <none>           <none>
+fixture-5445d8d5b5-d4bdp             1/1     Running   0          9m15s   10.244.2.31   modelserve-kube-worker    <none>           <none>
+gpulab-gateway-b5b754777-9drq2       1/1     Running   0          9m17s   10.244.2.29   modelserve-kube-worker    <none>           <none>
+gpulab-gateway-b5b754777-9klq7       1/1     Running   0          9m17s   10.244.1.26   modelserve-kube-worker2   <none>           <none>
+gpulab-grafana-6949cdb645-cpxzx      1/1     Running   0          2m15s   10.244.1.57   modelserve-kube-worker2   <none>           <none>
+gpulab-otel-65fb547679-sh44b         1/1     Running   0          2m15s   10.244.2.50   modelserve-kube-worker    <none>           <none>
+gpulab-prometheus-78dfcd65ff-dnt5j   1/1     Running   0          2m15s   10.244.1.56   modelserve-kube-worker2   <none>           <none>
+gpulab-router-5d9c7bd45f-rzgqh       1/1     Running   0          9m17s   10.244.1.27   modelserve-kube-worker2   <none>           <none>
+modelserve-postgres-0                1/1     Running   0          117s    10.244.2.51   modelserve-kube-worker    <none>           <none>
+modelserve-redis-0                   1/1     Running   0          113s    10.244.1.58   modelserve-kube-worker2   <none>           <none>

@@ -96,6 +96,8 @@ spec:
       app.kubernetes.io/name: {{ $.Release.Name }}-{{ $svc.name }}
   template:
     metadata:
+      annotations:
+        checksum/monitoring: {{ list $.Values.monitoring ($.Files.Get "files/dashboard.json") | toJson | sha256sum }}
       labels:
         app.kubernetes.io/name: {{ $.Release.Name }}-{{ $svc.name }}
     spec:

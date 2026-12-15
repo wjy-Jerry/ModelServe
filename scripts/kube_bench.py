@@ -46,11 +46,12 @@ async def run(args):
     prompt = sum(row["reported_prompt_tokens"] or 0 for row in valid)
     hit = sum(row["reported_cached_tokens"] or 0 for row in valid)
     summary = summarize(records, elapsed, [], args)
-    summary["rejection_rate"] = sum(row["status"] == "http_429" for row in records) / len(records)
-    summary["fixture_cached_prompt_fraction"] = hit / prompt if prompt else None
     summary["statuses"] = dict(Counter(row["status"] for row in records))
+    summary["rejection_rate"] = summary["statuses"].get("http_429", 0) / len(records)
+    summary["router_timeout_rate"] = summary["statuses"].get("http_504", 0) / len(records)
+    summary["fixture_cached_prompt_fraction"] = hit / prompt if prompt else None
     summary["cohorts"] = {name: summarize([row for row in records if row["size"] == name], elapsed, [], args)
-                          for name in {row["size"] for row in records}}
+                          for name in sorted({row["size"] for row in records})}
     artifact = {"backend": "controlled SSE fixture, no model execution", "policy": args.policy, "repeat": args.repeat,
                 "workload_sha256": sha256(data).hexdigest(), "arrival_time_scale": args.pace,
                 "summary": summary, "requests": records}
