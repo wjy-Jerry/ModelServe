@@ -1,0 +1,4 @@
+INFO 12-16 02:29:36 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(APIServer pid=89595)[0;0m INFO 12-16 02:29:38 [utils.py:328] non-default args: {'model_tag': '/tmp/modelserve-k8s/qwen', 'host': '127.0.0.1', 'port': 18093, 'model': '/tmp/modelserve-k8s/qwen', 'dtype': 'half', 'max_model_len': 3072, 'enforce_eager': True, 'served_model_name': ['qwen-local'], 'generation_config': 'vllm', 'gpu_memory_utilization': 0.56, 'kv_cache_memory_bytes': 268435456, 'enable_prefix_caching': False, 'otlp_traces_endpoint': 'http://127.0.0.1:18188/v1/traces', 'collect_detailed_traces': ['all'], 'max_num_batched_tokens': 512, 'max_num_seqs': 4, 'enable_chunked_prefill': True}
+INFO 12-16 02:29:49 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=89876)[0;0m INFO 12-16 02:29:56 [kv_cache_utils.py:864] GPU KV cache size: 21,840 tokens

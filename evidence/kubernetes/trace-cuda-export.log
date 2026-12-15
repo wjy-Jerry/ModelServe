@@ -1,0 +1,435 @@
+Service: unknown_service:python
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : 44ec17864da377c7
+    ID             : baffcb9acf75aeca
+    Name           : fastapi.dependencies
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.559847394 +0000 UTC
+    End time       : 2026-12-15 18:29:32.56010841 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> code.function.name: Str(vllm.entrypoints.openai.api_server.create_chat_completion)
+
+Service: unknown_service:python
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : 44ec17864da377c7
+    ID             : fbfa1f5b552ecffa
+    Name           : fastapi.endpoint
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.560168396 +0000 UTC
+    End time       : 2026-12-15 18:29:32.563592705 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> code.function.name: Str(vllm.entrypoints.openai.api_server.create_chat_completion)
+
+Service: unknown_service:python
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : 4d6f25ddeeb1ab43
+    ID             : 44ec17864da377c7
+    Name           : POST /v1/chat/completions
+    Kind           : Server
+    Start time     : 2026-12-15 18:29:32.559466203 +0000 UTC
+    End time       : 2026-12-15 18:29:33.022765656 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> server.address: Str(172.18.0.1)
+     -> server.port: Int(18192)
+     -> url.path: Str(/v1/chat/completions)
+     -> url.scheme: Str(http)
+     -> http.request.method: Str(POST)
+     -> network.protocol.version: Str(1.1)
+     -> http.route: Str(/v1/chat/completions)
+     -> http.response.status_code: Int(200)
+
+Service: unknown_service:python
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : 4d6f25ddeeb1ab43
+    ID             : 6c005bdb0f45128e
+    Name           : llm_request
+    Kind           : Server
+    Start time     : 2026-12-15 18:29:32.564163072 +0000 UTC
+    End time       : 2026-12-15 18:29:33.022322666 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> gen_ai.latency.time_to_first_token: Double(0.1242067813873291)
+     -> gen_ai.latency.e2e: Double(0.4579470157623291)
+     -> gen_ai.latency.time_in_queue: Double(0.0001295679999202548)
+     -> gen_ai.usage.prompt_tokens: Int(34)
+     -> gen_ai.usage.completion_tokens: Int(8)
+     -> gen_ai.latency.time_in_model_prefill: Double(0.12247294000007969)
+     -> gen_ai.latency.time_in_model_decode: Double(0.33390527200026554)
+     -> gen_ai.latency.time_in_model_inference: Double(0.45637821200034523)
+     -> gen_ai.request.id: Str(chatcmpl-3eb0137346d84b4aac929606002f65b3)
+     -> gen_ai.request.top_p: Double(1)
+     -> gen_ai.request.max_tokens: Int(8)
+     -> gen_ai.request.temperature: Double(1)
+     -> gen_ai.request.n: Int(1)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 506718f0ee09d81f
+    Name           : POST
+    Kind           : Client
+    Start time     : 2026-12-15 18:29:32.557662234 +0000 UTC
+    End time       : 2026-12-15 18:29:32.564775894 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> http.method: Str(POST)
+     -> http.url: Str(http://gpulab-router:8080/v1/chat/completions)
+     -> http.status_code: Int(200)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : fd2e29e64f15268e
+    Name           : POST /v1/chat/completions http receive
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.548173671 +0000 UTC
+    End time       : 2026-12-15 18:29:32.54818859 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.request)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 4f8033deaae25ad2
+    Name           : POST /v1/chat/completions http receive
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.556278232 +0000 UTC
+    End time       : 2026-12-15 18:29:32.557294841 +0000 UTC
+    Status code    : Unset
+    Status message :
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : df538966780c01e0
+    Name           : POST /v1/chat/completions http receive
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.558021931 +0000 UTC
+    End time       : 2026-12-15 18:29:32.564963803 +0000 UTC
+    Status code    : Unset
+    Status message :
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 3e261881ad1f44c9
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.565208748 +0000 UTC
+    End time       : 2026-12-15 18:29:32.565229535 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.start)
+     -> http.status_code: Int(200)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 73ee896afb250c72
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.689624597 +0000 UTC
+    End time       : 2026-12-15 18:29:32.68967116 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : c9d6dacf9bdfaa54
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.690011111 +0000 UTC
+    End time       : 2026-12-15 18:29:32.690029302 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 2ea4ac0901bb13a1
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.807597318 +0000 UTC
+    End time       : 2026-12-15 18:29:32.807628367 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 305a16a45090adf2
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.923385707 +0000 UTC
+    End time       : 2026-12-15 18:29:32.923405898 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : b006815ae65b3feb
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.967546637 +0000 UTC
+    End time       : 2026-12-15 18:29:32.967567626 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : c3a2d145e2673815
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.981722276 +0000 UTC
+    End time       : 2026-12-15 18:29:32.981771051 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 4d95fc79cec55864
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.995269462 +0000 UTC
+    End time       : 2026-12-15 18:29:32.995506035 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 6449ac2b9de8ea78
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:33.00722824 +0000 UTC
+    End time       : 2026-12-15 18:29:33.007247946 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : d785b5dce33c1881
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:33.023275532 +0000 UTC
+    End time       : 2026-12-15 18:29:33.023294743 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : ad48af946f5b21c1
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:33.023634616 +0000 UTC
+    End time       : 2026-12-15 18:29:33.023646939 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 2c7c4afe4c4070d6
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:33.023817891 +0000 UTC
+    End time       : 2026-12-15 18:29:33.023831143 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 8e09e0873b5d2c61
+    Name           : POST /v1/chat/completions http send
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:33.023921957 +0000 UTC
+    End time       : 2026-12-15 18:29:33.023932552 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.response.body)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : 51ef05a177fc4678
+    ID             : b70619b12853eb20
+    Name           : POST /v1/chat/completions
+    Kind           : Server
+    Start time     : 2026-12-15 18:29:32.54804081 +0000 UTC
+    End time       : 2026-12-15 18:29:33.024003519 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> http.scheme: Str(http)
+     -> http.host: Str(127.0.0.1:8000)
+     -> net.host.port: Int(8000)
+     -> http.flavor: Str(1.1)
+     -> http.target: Str(/v1/chat/completions)
+     -> http.url: Str(http://127.0.0.1:18181/v1/chat/completions)
+     -> http.method: Str(POST)
+     -> http.server_name: Str(127.0.0.1:18181)
+     -> http.user_agent: Str(curl/8.5.0)
+     -> net.peer.ip: Str(127.0.0.1)
+     -> net.peer.port: Int(49552)
+     -> http.route: Str(/v1/chat/completions)
+     -> http.status_code: Int(200)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : f536e2215ccfe8a0
+    Name           : POST /v1/chat/completions http receive
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.565155893 +0000 UTC
+    End time       : 2026-12-15 18:29:33.024100292 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> asgi.event.type: Str(http.disconnect)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : f64e9dfd7ac7bf1d
+    Name           : shared_state.reserve
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.548529075 +0000 UTC
+    End time       : 2026-12-15 18:29:32.555936039 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> modelserve.model: Str(qwen)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : 373ced4c27449b65
+    Name           : redis.admission
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.556060173 +0000 UTC
+    End time       : 2026-12-15 18:29:32.557230794 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> modelserve.model: Str(qwen)
+
+Service: modelserve
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : b70619b12853eb20
+    ID             : cb54bec5a2d142b3
+    Name           : postgres.settle
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:33.024926386 +0000 UTC
+    End time       : 2026-12-15 18:29:33.028843431 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> modelserve.model: Str(qwen)
+
+Service: modelserve-manager
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : c8f5a21bd4b4a8a0
+    ID             : 4d6f25ddeeb1ab43
+    Name           : HTTP POST
+    Kind           : Client
+    Start time     : 2026-12-15 18:29:32.558436282 +0000 UTC
+    End time       : 2026-12-15 18:29:33.022950426 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> http.method: Str(POST)
+     -> http.url: Str(http://172.18.0.1:18192/v1/chat/completions)
+     -> net.peer.name: Str(172.18.0.1)
+     -> net.peer.port: Int(18192)
+     -> http.request_content_length: Int(178)
+     -> http.status_code: Int(200)
+
+Service: modelserve-manager
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : 506718f0ee09d81f
+    ID             : 9e1bb21c8db876e0
+    Name           : inference router
+    Kind           : Server
+    Start time     : 2026-12-15 18:29:32.558304612 +0000 UTC
+    End time       : 2026-12-15 18:29:33.023047713 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> http.method: Str(POST)
+     -> http.scheme: Str(http)
+     -> net.host.name: Str(gpulab-router)
+     -> net.host.port: Int(8080)
+     -> net.sock.peer.addr: Str(10.244.1.26)
+     -> net.sock.peer.port: Int(41846)
+     -> user_agent.original: Str(python-httpx/0.29.0)
+     -> http.target: Str(/v1/chat/completions)
+     -> net.protocol.version: Str(1.1)
+     -> http.request_content_length: Int(172)
+     -> http.response_content_length: Int(2435)
+     -> http.status_code: Int(200)
+
+Service: modelserve-manager
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : c8f5a21bd4b4a8a0
+    ID             : 6bed36b74583c66d
+    Name           : schedule inference
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.558369942 +0000 UTC
+    End time       : 2026-12-15 18:29:32.558380012 +0000 UTC
+    Status code    : Unset
+    Status message :
+
+Service: modelserve-manager
+Trace ID       : ed4025651a531ea0b8b484111ee11bb4
+    Parent ID      : 9e1bb21c8db876e0
+    ID             : c8f5a21bd4b4a8a0
+    Name           : route inference
+    Kind           : Internal
+    Start time     : 2026-12-15 18:29:32.558361559 +0000 UTC
+    End time       : 2026-12-15 18:29:33.023029846 +0000 UTC
+    Status code    : Unset
+    Status message :
+Attributes:
+     -> modelserve.policy: Str(RoundRobin)
+     -> modelserve.alias: Str(qwen)
+     -> modelserve.prefix_hint: Bool(false)

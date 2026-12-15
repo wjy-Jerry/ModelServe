@@ -123,3 +123,29 @@ Grafana's lab-only anonymous Viewer is intended for this local ClusterIP service
 Set `monitoring.extraScrapeTargets` to include the external CUDA /metrics
 address when needed. Existing shared-store secrets and the optional Gateway key
 secret remain Kubernetes-managed.
+
+For an independently instrumented CUDA run, forward the Collector's OTLP
+HTTP port and start a traced vLLM process on a second loopback port. Replace
+the existing TCP relay with one pointing at engine port 18093. Keep the
+Gateway port-forward open.
+
+```bash
+# Collector port-forward terminal
+kubectl -n modelserve-gpu port-forward svc/gpulab-otel 18188:4318
+
+# vLLM environment terminal with the OTLP HTTP exporter installed
+export OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuf
+bash scripts/vllm_wsl.sh /path/to/qwen --port 18093 --kv-cache-memory-bytes 268435456 \
+  --otlp-traces-endpoint http://127.0.0.1:18188/v1/traces --collect-detailed-traces all
+
+# TCP relay terminal
+python kube/scripts/bridge-vllm.py --bridge-ip <kind-bridge-ip> --engine-port 18093
+
+# Client terminal
+trace=$(openssl rand -hex 16)
+curl --fail --no-buffer http://127.0.0.1:18181/v1/chat/completions \
+  -H "traceparent: 00-$trace-51ef05a177fc4678-01" -H 'Content-Type: application/json' \
+  -d '{"model":"qwen","messages":[{"role":"user","content":"Name a primary color."}],"max_tokens":8,"stream":true,"stream_options":{"include_usage":true},"ignore_eos":true}'
+# Wait for the exporters to flush, then collect the matching spans.
+kubectl -n modelserve-gpu logs deploy/gpulab-otel | grep -F -B 6 -A 25 "$trace"
+```

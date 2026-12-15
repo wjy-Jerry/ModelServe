@@ -100,9 +100,16 @@ Prometheus discovered two Gateway Pods, the Router and two fixture Pods,
 and scraped the external CUDA vLLM target. Grafana served the provisioned
 dashboard and returned a live vLLM metric through its Prometheus data source.
 A supplied W3C trace ID connected FastAPI, Go Router
-admission and scheduling, and the controlled Worker. The vLLM worker exports
-its Prometheus counters. CUDA model execution spans were outside this trace
-configuration.
+admission and scheduling, and the controlled Worker. A separate real CUDA
+replay used vLLM's OTLP HTTP exporter. The same trace ID linked FastAPI,
+Go admission and scheduling, and the vLLM `llm_request` span. It recorded
+34 input and 8 output tokens, 0.13 ms engine queue time, 122.47 ms
+prefill, and 333.91 ms decode for that request. The export uses the engine's
+`unknown_service:python` resource name. These vLLM request-phase measurements
+come from the separately instrumented trace. The existing
+[GPU profiling report](v03-performance.md) covers kernel timing.
+[CUDA trace](../evidence/kubernetes/trace-cuda-export.log) ·
+[Raw stream](../evidence/kubernetes/traced-cuda.sse.gz)
 
 The managed GPU example requires a device plugin and model PVC and is provided
 as a manifest. The measured CUDA path uses a probed WSL2 endpoint. This lab
