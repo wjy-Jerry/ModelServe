@@ -5,6 +5,7 @@ from collections import Counter
 import gzip
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import time
 
@@ -34,7 +35,7 @@ async def run(args):
         started = time.perf_counter()
 
         async def replay(row):
-            at = started + row["at_s"]
+            at = started + row["at_s"] * args.pace
             await asyncio.sleep(max(0, at - time.perf_counter()))
             observed = await observe(client, adapter, row, at, args)
             return {**observed, "size": row["size"], "fixture_delay_ms": row["fixture_delay_ms"]}
@@ -51,7 +52,8 @@ async def run(args):
     summary["cohorts"] = {name: summarize([row for row in records if row["size"] == name], elapsed, [], args)
                           for name in {row["size"] for row in records}}
     artifact = {"backend": "controlled SSE fixture, no model execution", "policy": args.policy, "repeat": args.repeat,
-                "workload_sha256": sha256(data).hexdigest(), "summary": summary, "requests": records}
+                "workload_sha256": sha256(data).hexdigest(), "arrival_time_scale": args.pace,
+                "summary": summary, "requests": records}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(artifact, separators=(",", ":")) + "\n", encoding="utf-8")
     print(args.policy, args.repeat, summary["statuses"], f'{summary["goodput_req_per_s"]:.2f} goodput req/s', flush=True)
@@ -65,8 +67,12 @@ def main():
     cli.add_argument("--repeat", required=True, type=int)
     cli.add_argument("--workload", default=Path("evidence/v03/workload.json.gz"), type=Path)
     cli.add_argument("--out", required=True, type=Path)
+    cli.add_argument("--pace", type=float, default=float(os.getenv("KUBE_PACE", "1")))
     cli.set_defaults(cache="off", timeout=9, slo_ttft=300, slo_e2e=1500)
-    asyncio.run(run(cli.parse_args()))
+    args = cli.parse_args()
+    if not 0 < args.pace <= 10:
+        cli.error("pace must be greater than zero and at most 10")
+    asyncio.run(run(args))
 
 
 if __name__ == "__main__":

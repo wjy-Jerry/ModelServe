@@ -49,7 +49,8 @@ async def run(args):
     def pods():
         result = kubectl(namespace, "get", "pods", "-l", "inference.modelserve.io/model=fixture", "-o", "json")
         return {item["metadata"]["name"]: item["spec"].get("nodeName") for item in json.loads(result)["items"]
-                if any(condition["type"] == "Ready" and condition["status"] == "True"
+                if not item["metadata"].get("deletionTimestamp")
+                and any(condition["type"] == "Ready" and condition["status"] == "True"
                        for condition in item.get("status", {}).get("conditions", []))}
 
     def scaling(desired):
@@ -69,8 +70,11 @@ async def run(args):
         kubectl(namespace, "patch", "modeldeployment", "fixture", "--type=merge", "-p", json.dumps(patch))
         await eventually(lambda: read(namespace, "deployment", "fixture")["metadata"]["generation"] > generation)
         kubectl(namespace, "rollout", "status", "deployment/fixture", "--timeout=90s")
-        after = await eventually(pods)
-        assert len(after) == len(original) and not set(after) & set(original)
+        def replaced():
+            current = pods()
+            return current if len(current) == len(original) and not (set(current) & set(original)) else None
+
+        after = await eventually(replaced)
         record("rolling_update", before=original, after=after)
 
         victim = sorted(after)[0]
