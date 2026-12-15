@@ -1,0 +1,36 @@
+{{- if .Values.demo.enabled }}
+apiVersion: inference.modelserve.io/v1alpha1
+kind: ModelDeployment
+metadata:
+  name: fixture
+spec:
+  model: fixture
+  image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
+  imagePullPolicy: {{ .Values.image.pullPolicy }}
+  replicas: {{ .Values.demo.replicas }}
+  args: ["worker", "--listen", ":8000"]
+  port: 8000
+  capacity: 2
+  resources:
+    requests:
+      cpu: 50m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
+  {{- if .Values.monitoring.enabled }}
+  env:
+  - name: OTEL_EXPORTER_OTLP_ENDPOINT
+    value: http://{{ .Release.Name }}-otel:4318
+  {{- end }}
+---
+apiVersion: inference.modelserve.io/v1alpha1
+kind: InferenceService
+metadata:
+  name: fixture
+spec:
+  modelRef: fixture
+  policy: {{ .Values.demo.policy }}
+  queueLimit: 24
+  queueTimeoutMillis: 400
+  requestTimeoutMillis: 3500
+{{- end }}

@@ -1,0 +1,37 @@
+# Requires a device plugin exposing nvidia.com/gpu and a namespaced read-only model PVC.
+apiVersion: inference.modelserve.io/v1alpha1
+kind: ModelDeployment
+metadata:
+  name: qwen
+spec:
+  model: qwen
+  image: vllm/vllm-openai:v0.10.2
+  replicas: 1
+  port: 8000
+  capacity: 4
+  weightsPVC: qwen-weights
+  command: ["python3", "-m", "vllm.entrypoints.openai.api_server"]
+  args: ["--model", "/weights", "--served-model-name", "qwen", "--host", "0.0.0.0",
+         "--port", "8000", "--dtype", "half", "--max-model-len", "3072",
+         "--max-num-seqs", "4", "--max-num-batched-tokens", "512",
+         "--kv-cache-memory-bytes", "268435456", "--enforce-eager"]
+  env:
+  - name: HF_HUB_OFFLINE
+    value: "1"
+  resources:
+    requests:
+      cpu: "2"
+      memory: 2Gi
+      nvidia.com/gpu: "1"
+    limits:
+      memory: 6Gi
+      nvidia.com/gpu: "1"
+---
+apiVersion: inference.modelserve.io/v1alpha1
+kind: InferenceService
+metadata:
+  name: qwen
+spec:
+  modelRef: qwen
+  policy: QueueAware
+  queueLimit: 12

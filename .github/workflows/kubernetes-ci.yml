@@ -1,0 +1,65 @@
+name: Kubernetes inference
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  control-plane:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: kube/go.mod
+          cache-dependency-path: kube/go.sum
+      - working-directory: kube
+        run: |
+          go install sigs.k8s.io/controller-tools/cmd/controller-gen@v0.17.3
+          go install sigs.k8s.io/controller-runtime/tools/setup-envtest@v0.0.0-20261123162629-ad0c7bcc3310
+          export KUBEBUILDER_ASSETS="$(setup-envtest use 1.32.x -p path)"
+          controller-gen object paths=./api/...
+          controller-gen crd paths=./api/... output:crd:dir=helm/modelserve/crds
+          git diff --exit-code -- api helm/modelserve/crds
+          go test -race ./...
+  kind-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: kube/go.mod
+          cache-dependency-path: kube/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.17.4
+      - uses: helm/kind-action@v1.12.0
+        with:
+          version: v0.27.0
+          cluster_name: modelserve-kube
+      - run: python -m pip install -e '.[test]'
+      - run: helm lint kube/helm/modelserve --set demo.enabled=true --set gateway.enabled=true --set monitoring.enabled=true
+      - run: docker build -t modelserve-kube:dev kube
+      - run: bash kube/scripts/deploy-kind.sh
+      - run: |
+          mkdir -p runtime/kube-ci
+          kubectl -n modelserve port-forward service/modelserve-router 18180:8080 > runtime/kube-ci/port-forward.log 2>&1 &
+          forward=$!
+          trap 'kill "$forward" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:18180/health >/dev/null; then break; fi
+            sleep 1
+          done
+          python kube/scripts/kind-e2e.py --out runtime/kube-ci
+      - if: always()
+        run: |
+          mkdir -p runtime/kube-ci
+          kubectl -n modelserve get pods,deployment,modeldeployment,inferenceservice -o wide > runtime/kube-ci/resources.log || true
+          kubectl -n modelserve logs deploy/modelserve-router > runtime/kube-ci/router.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kind-e2e-observations
+          path: runtime/kube-ci

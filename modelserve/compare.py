@@ -20,6 +20,8 @@ class StreamEvent:
     token_ids: list[int] | None = None
     count: int | None = None
     done: bool = False
+    prompt_tokens: int | None = None
+    cached_tokens: int | None = None
 
 
 class Adapter:
@@ -54,8 +56,11 @@ class Adapter:
             count = (value.get("timings") or {}).get("predicted_n", value.get("tokens_predicted"))
             return StreamEvent(value.get("content") or "", value.get("tokens"), count if done else None, done)
         choice = (value.get("choices") or [{}])[0]
-        return StreamEvent(choice.get("text") or "", choice.get("token_ids"),
-                           (value.get("usage") or {}).get("completion_tokens"))
+        usage = value.get("usage") or {}
+        return StreamEvent(choice.get("text") or (choice.get("delta") or {}).get("content") or "",
+                           choice.get("token_ids"), usage.get("completion_tokens"),
+                           prompt_tokens=usage.get("prompt_tokens"),
+                           cached_tokens=(usage.get("prompt_tokens_details") or {}).get("cached_tokens"))
 
 
 async def observe(client, adapter, row, scheduled, options):
@@ -63,6 +68,7 @@ async def observe(client, adapter, row, scheduled, options):
     marks, text_marks, text_parts, generated_ids = [], [], [], []
     exact_events = 0
     status, count, done, message = "ok", None, False, None
+    prompt_tokens, cached_tokens = None, None
     try:
         route, payload = adapter.request(row, options.cache == "on")
         async with asyncio.timeout(options.timeout):
@@ -85,6 +91,10 @@ async def observe(client, adapter, row, scheduled, options):
                         generated_ids.extend(event.token_ids)
                     if event.count is not None:
                         count = event.count
+                    if event.prompt_tokens is not None:
+                        prompt_tokens = event.prompt_tokens
+                    if event.cached_tokens is not None:
+                        cached_tokens = event.cached_tokens
                     if event.done:
                         done = True
                         break
@@ -108,6 +118,7 @@ async def observe(client, adapter, row, scheduled, options):
     return {
         "id": row["id"], "input_tokens": len(row["prompt"]), "planned_output": row["output"],
         "output": count or 0, "status": status, "error": message,
+        "reported_prompt_tokens": prompt_tokens, "reported_cached_tokens": cached_tokens,
         "generated_text": "".join(text_parts), "generated_ids": generated_ids,
         "dispatch_lag_ms": to_ms(dispatch), "ttft_ms": first, "e2e_ms": to_ms(e2e),
         "arrival_to_completion_ms": to_ms(e2e + dispatch),

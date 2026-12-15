@@ -1,0 +1,26 @@
+image:
+  repository: modelserve-kube
+  tag: dev
+  pullPolicy: IfNotPresent
+gateway:
+  enabled: false
+  image: modelserve-gateway:dev
+  replicas: 1
+  existingStateSecret: ""
+  keySecret: ""
+  models:
+    fixture:
+      revision: fixture
+      maxOutput: 64
+      concurrency: 32
+      queue: 64
+monitoring:
+  enabled: false
+  prometheus: prom/prometheus:v3.5.1
+  grafana: grafana/grafana:12.1.1
+  collector: otel/opentelemetry-collector:0.140.0
+  extraScrapeTargets: []
+demo:
+  enabled: false
+  policy: RoundRobin
+  replicas: 3

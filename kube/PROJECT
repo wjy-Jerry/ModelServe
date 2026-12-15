@@ -1,0 +1,23 @@
+domain: modelserve.io
+layout:
+- go.kubebuilder.io/v4
+projectName: modelserve
+repo: github.com/wjy-Jerry/ModelServe/kube
+resources:
+- api:
+    crdVersion: v1
+    namespaced: true
+  controller: true
+  domain: modelserve.io
+  group: inference
+  kind: ModelDeployment
+  version: v1alpha1
+- api:
+    crdVersion: v1
+    namespaced: true
+  controller: true
+  domain: modelserve.io
+  group: inference
+  kind: InferenceService
+  version: v1alpha1
+version: "3"

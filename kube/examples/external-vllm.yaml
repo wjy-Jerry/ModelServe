@@ -1,0 +1,18 @@
+# Substitute the private worker address reachable from your cluster.
+apiVersion: inference.modelserve.io/v1alpha1
+kind: ModelDeployment
+metadata:
+  name: qwen
+spec:
+  model: qwen-local
+  externalURL: http://172.18.0.1:18192
+  capacity: 4
+---
+apiVersion: inference.modelserve.io/v1alpha1
+kind: InferenceService
+metadata:
+  name: qwen
+spec:
+  modelRef: qwen
+  policy: RoundRobin
+  queueLimit: 12

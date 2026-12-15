@@ -1,0 +1,95 @@
+{{- if .Values.gateway.enabled }}
+{{- if and (gt (int .Values.gateway.replicas) 1) (not .Values.gateway.existingStateSecret) }}
+{{- fail "Multiple gateways require a Redis/PostgreSQL state secret" }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-gateway
+data:
+  config.json: |
+    {{- $models := dict }}
+    {{- range $name, $entry := .Values.gateway.models }}
+    {{- $backend := dict "base_url" (printf "http://%s-router:8080" $.Release.Name) "model" $name "kind" "openai" "health_path" (printf "/health/%s" $name) }}
+    {{- $_ := set $models $name (dict "revision" $entry.revision "max_output" $entry.maxOutput "concurrency" $entry.concurrency "queue" $entry.queue "endpoints" (list $backend)) }}
+    {{- end }}
+    {{ dict "db" "/tmp/modelserve.sqlite" "models" $models | toJson }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-gateway
+spec:
+  replicas: {{ .Values.gateway.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Release.Name }}-gateway
+  template:
+    metadata:
+      annotations:
+        modelserve/config: {{ toJson .Values.gateway.models | sha256sum | quote }}
+      labels:
+        app.kubernetes.io/name: {{ .Release.Name }}-gateway
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: gateway
+        image: {{ .Values.gateway.image | quote }}
+        imagePullPolicy: IfNotPresent
+        command: ["modelserve","serve","--host","0.0.0.0","--config","/settings/config.json"]
+        ports:
+        - name: http
+          containerPort: 8000
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        env:
+        - name: MODELSERVE_INSTANCE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        {{- if .Values.monitoring.enabled }}
+        - name: MODELSERVE_OTLP
+          value: "1"
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://{{ .Release.Name }}-otel:4318/v1/traces
+        {{- end }}
+        {{- if or .Values.gateway.existingStateSecret .Values.gateway.keySecret }}
+        envFrom:
+        {{- with .Values.gateway.existingStateSecret }}
+        - secretRef:
+            name: {{ . }}
+        {{- end }}
+        {{- with .Values.gateway.keySecret }}
+        - secretRef:
+            name: {{ . }}
+        {{- end }}
+        {{- end }}
+        volumeMounts:
+        - name: settings
+          mountPath: /settings
+          readOnly: true
+      volumes:
+      - name: settings
+        configMap:
+          name: {{ .Release.Name }}-gateway
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-gateway
+  labels:
+    modelserve-metrics: "true"
+spec:
+  selector:
+    app.kubernetes.io/name: {{ .Release.Name }}-gateway
+  ports:
+  - name: http
+    port: 8000
+    targetPort: http
+{{- end }}
